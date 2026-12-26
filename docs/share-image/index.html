@@ -1,0 +1,404 @@
+<!doctype html>
+<!-- The source of public/share.png. The devices are copies of the first screens of src/components/Watch.astro and WorkoutPhone.astro. To render the image again,
+     run this in the root folder of the project (it needs a connection, for the font):
+     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --hide-scrollbars --virtual-time-budget=5000 --window-size=1200,630 --screenshot=public/share.png docs/share-image/index.html -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Share image</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&display=block" />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        position: relative;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: #7cc6f7;
+        color: #0a1f44;
+        font-family: "Familjen Grotesk", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .name {
+        position: absolute;
+        left: 48px;
+        top: 52px;
+        font-size: 42px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1;
+      }
+      h1 {
+        position: absolute;
+        left: 43px;
+        bottom: 62px;
+        font-size: 87px;
+        font-weight: 700;
+        letter-spacing: -0.045em;
+        line-height: 0.92;
+        white-space: nowrap;
+      }
+      .watch {
+        --pt: 1.52px;
+        position: absolute;
+        z-index: 1;
+        left: 610px;
+        top: 138px;
+        width: calc(197 * var(--pt));
+        font: 400 calc(13 * var(--pt)) / 1.2 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      .strap {
+        position: absolute;
+        z-index: -1;
+        left: calc(23.5 * var(--pt));
+        width: calc(150 * var(--pt));
+        height: 400px;
+        background: #fff;
+      }
+      .strap.top {
+        bottom: calc(100% - 13 * var(--pt));
+        border-radius: 0 0 calc(23 * var(--pt)) calc(23 * var(--pt));
+      }
+      .strap.end {
+        top: calc(100% - 13 * var(--pt));
+        border-radius: calc(23 * var(--pt)) calc(23 * var(--pt)) 0 0;
+      }
+      .crown,
+      .side {
+        position: absolute;
+        z-index: -1;
+        background: #9aa3b0;
+      }
+      .crown {
+        right: calc(-6.5 * var(--pt));
+        top: calc(49 * var(--pt));
+        width: calc(12 * var(--pt));
+        height: calc(37 * var(--pt));
+        border-radius: calc(4.5 * var(--pt));
+        background: repeating-linear-gradient(#7d8794 0 calc(1.2 * var(--pt)), #b7bfc9 calc(1.2 * var(--pt)) calc(2.7 * var(--pt)));
+      }
+      .side {
+        right: calc(-1.8 * var(--pt));
+        top: calc(117 * var(--pt));
+        width: calc(7 * var(--pt));
+        height: calc(47 * var(--pt));
+        border-radius: calc(3.6 * var(--pt));
+      }
+      .case {
+        padding: calc(5 * var(--pt));
+        border-radius: calc(43 * var(--pt));
+        background: linear-gradient(100deg, #dfe3e9, #a9b2be 45%, #ced4dc);
+      }
+      .screen {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: calc(5 * var(--pt));
+        height: calc(223 * var(--pt));
+        padding: calc(30 * var(--pt)) calc(8 * var(--pt)) calc(17 * var(--pt));
+        border-radius: calc(38 * var(--pt));
+        background: #000;
+        color: #fff;
+      }
+      .time {
+        position: absolute;
+        top: calc(13 * var(--pt));
+        right: calc(22 * var(--pt));
+        font-size: calc(15 * var(--pt));
+        line-height: 1;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: calc(24 * var(--pt));
+        color: #9a9aa2;
+        font-weight: 600;
+      }
+      .menu,
+      .tile {
+        border: 1px solid #ffffff1f;
+        border-radius: calc(6 * var(--pt));
+        background: #191c22;
+      }
+      .menu {
+        display: grid;
+        place-items: center;
+        width: calc(28 * var(--pt));
+        height: calc(23 * var(--pt));
+      }
+      .menu i {
+        width: calc(2.8 * var(--pt));
+        height: calc(2.8 * var(--pt));
+        border-radius: 50%;
+        background: #fff;
+        box-shadow:
+          calc(-4.6 * var(--pt)) 0 #fff,
+          calc(4.6 * var(--pt)) 0 #fff;
+      }
+      .tiles {
+        flex: 1;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: calc(5 * var(--pt));
+      }
+      .tile {
+        display: flex;
+        flex-direction: column;
+        padding: calc(2 * var(--pt)) calc(7 * var(--pt)) calc(6 * var(--pt));
+      }
+      .tile b {
+        margin-block: auto;
+        font-size: calc(var(--size) * var(--pt));
+        line-height: 1;
+      }
+      .tile p {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: #9a9aa2;
+        font-size: calc(11 * var(--pt));
+        font-weight: 500;
+      }
+      .tile svg {
+        width: calc(11 * var(--pt));
+        fill: #b8ff2c;
+      }
+      .done {
+        display: grid;
+        place-items: center;
+        height: calc(34 * var(--pt));
+        border-radius: calc(6 * var(--pt));
+        background: #b8ff2c;
+        color: #0b0f05;
+        font-weight: 700;
+      }
+      .phone {
+        --pt: 0.63px;
+        position: absolute;
+        left: 894px;
+        top: 33px;
+        width: calc(424 * var(--pt));
+        padding: calc(11 * var(--pt));
+        border-radius: calc(66 * var(--pt));
+        background: #10131a;
+        box-shadow: 0 0 0 calc(3 * var(--pt)) #8b93a1;
+        color: #8e98a8;
+        font: 500 calc(17 * var(--pt)) / 1.2 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      .phone .screen {
+        gap: calc(12 * var(--pt));
+        height: calc(874 * var(--pt));
+        padding: calc(66 * var(--pt)) calc(16 * var(--pt)) calc(42 * var(--pt));
+        border-radius: calc(55 * var(--pt));
+        background:
+          radial-gradient(circle calc(340 * var(--pt)) at 50% 0, rgb(184 255 44 / 0.14), rgb(184 255 44 / 0.03) 55%, transparent),
+          #090b0f;
+        color: inherit;
+      }
+      .status {
+        position: absolute;
+        left: calc(44 * var(--pt));
+        top: calc(22 * var(--pt));
+        color: #f5f7fa;
+        font-weight: 600;
+      }
+      .island {
+        position: absolute;
+        left: 50%;
+        top: calc(12 * var(--pt));
+        translate: -50% 0;
+        width: calc(124 * var(--pt));
+        height: calc(36 * var(--pt));
+        border-radius: 99px;
+        background: #000;
+      }
+      .day {
+        display: flex;
+        align-items: center;
+        gap: calc(12 * var(--pt));
+      }
+      .day svg {
+        width: calc(36 * var(--pt));
+        padding: calc(8 * var(--pt));
+        border-radius: 50%;
+        background: #ffffff14;
+        stroke: #f5f7fa;
+      }
+      .day svg,
+      .stepper svg,
+      .figure {
+        fill: none;
+        stroke-width: 3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .set {
+        display: flex;
+        align-items: center;
+        gap: calc(9 * var(--pt));
+        color: #b8ff2c;
+        font-size: calc(22 * var(--pt));
+      }
+      .set svg {
+        width: calc(20 * var(--pt));
+        margin-left: auto;
+        fill: #ff453a;
+      }
+      .set b,
+      .phone h2,
+      .stepper b {
+        color: #f5f7fa;
+      }
+      .segments {
+        display: flex;
+        gap: calc(6 * var(--pt));
+      }
+      .segments i {
+        flex: 1;
+        height: calc(12 * var(--pt));
+        border-radius: 99px;
+        background: #ffffff29;
+      }
+      .segments i:first-child {
+        background: #b8ff2c;
+      }
+      .segments i:nth-child(2) {
+        background: rgb(184 255 44 / 0.28);
+        box-shadow: inset 0 0 0 calc(2 * var(--pt)) #b8ff2c;
+      }
+      .phone h2 {
+        font-size: calc(34 * var(--pt));
+        letter-spacing: -0.01em;
+      }
+      .figure {
+        flex: 1;
+        min-height: 0;
+      }
+      .floor {
+        stroke: rgb(255 255 255 / 0.16);
+        stroke-width: 1.5;
+      }
+      .bench,
+      .prop {
+        fill: rgb(255 255 255 / 0.08);
+        stroke: rgb(255 255 255 / 0.22);
+        stroke-width: 2;
+      }
+      .limb,
+      .head {
+        stroke: rgb(255 255 255 / 0.95);
+        stroke-width: 3.2;
+      }
+      .back {
+        stroke: rgb(255 255 255 / 0.52);
+      }
+      .dumbbell {
+        fill: #b8ff2c;
+        stroke: #b8ff2c;
+        stroke-width: 2.2;
+      }
+      .joint {
+        fill: #b8ff2c;
+      }
+      .stepper {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: calc(86 * var(--pt));
+        font-weight: 600;
+      }
+      .stepper svg {
+        width: calc(72 * var(--pt));
+        padding: calc(22 * var(--pt));
+        border-radius: calc(6 * var(--pt));
+        background: #ffffff14;
+        stroke: #b8ff2c;
+      }
+      .stepper b {
+        font-size: calc(var(--size) * var(--pt));
+        line-height: 1;
+      }
+      .phone .done {
+        height: calc(76 * var(--pt));
+        font-size: calc(26 * var(--pt));
+      }
+    </style>
+  </head>
+  <body>
+    <p class="name">Christian Vilen</p>
+    <h1>I take products<br />from idea<br />to release.</h1>
+    <div class="watch">
+      <div class="strap top"></div>
+      <div class="strap end"></div>
+      <div class="crown"></div>
+      <div class="side"></div>
+      <div class="case">
+        <div class="screen">
+          <p class="time">9:41</p>
+          <div class="row"><span>Set 2/3</span><span class="menu"><i></i></span></div>
+          <strong>Dumbbell bench press</strong>
+          <div class="tiles">
+            <div class="tile">
+              <b style="--size: 30.2">12.5</b>
+              <p>kg / hand <svg viewBox="0 0 16 16"><path d="M2 14l.7-3.2 8.2-8.2a1.1 1.1 0 0 1 1.6 0l.9.9a1.1 1.1 0 0 1 0 1.6l-8.2 8.2z" /></svg></p>
+            </div>
+            <div class="tile">
+              <b style="--size: 38">10</b>
+              <p>8–10 reps <svg viewBox="0 0 16 16"><path d="M2 14l.7-3.2 8.2-8.2a1.1 1.1 0 0 1 1.6 0l.9.9a1.1 1.1 0 0 1 0 1.6l-8.2 8.2z" /></svg></p>
+            </div>
+          </div>
+          <div class="done">Done</div>
+        </div>
+      </div>
+    </div>
+    <div class="phone">
+      <div class="screen">
+        <p class="status">9:41</p>
+        <div class="island"></div>
+        <p class="day"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" /></svg> Day A</p>
+        <p class="set">
+          Set 2 of 3
+          <svg viewBox="0 0 16 16"><path d="M8 14.5C3.2 11 1 8.4 1 5.6A3.6 3.6 0 0 1 4.7 2C6.1 2 7.3 2.7 8 3.9 8.7 2.7 9.9 2 11.3 2A3.6 3.6 0 0 1 15 5.6C15 8.4 12.8 11 8 14.5z" /></svg>
+          <b>129</b>
+        </p>
+        <div class="segments"><i></i><i></i><i></i></div>
+        <div>
+          <h2>Dumbbell bench press</h2>
+          <p>Last time 11.25 kg / hand × 10</p>
+        </div>
+        <svg class="figure" viewBox="0 0 370 260">
+          <path class="floor" d="M18 216.4H352" />
+          <path class="bench" d="M108.2 170.800h115.2v10.8h-115.2z" />
+          <path class="prop" d="M127.4 181.6V216.4M204.2 181.6V216.4" />
+          <path class="limb back" d="M209 163.6L242.6 173.2V216.4M146.6 161.2L148.4 142.6L151.4 107.8" />
+          <path class="limb" d="M146.6 161.2L137 161.2L156.2 163.6M137 161.2L209 163.6L249.8 175.6V216.4M156.2 163.6L158.6 145L161 110.2" />
+          <circle class="head" cx="117.8" cy="154" r="13.44" />
+          <path class="dumbbell" opacity="0.72" d="M140.6 107.8h21.6M136.57 102.26h6.55v11.09h-6.55zM159.68 102.26h6.55v11.09h-6.55z" />
+          <path class="dumbbell" d="M150.2 110.2h21.6M146.17 104.66h6.55v11.09h-6.55zM169.28 104.66h6.55v11.09h-6.55z" />
+          <circle class="joint" cx="156.2" cy="163.6" r="3.2" />
+          <circle class="joint" cx="158.6" cy="145" r="3.2" />
+        </svg>
+        <div class="stepper">
+          <svg viewBox="0 0 24 24"><path d="M3 12h18" /></svg>
+          <p><b style="--size: 45">12.5</b> kg per hand</p>
+          <svg viewBox="0 0 24 24"><path d="M3 12h18M12 3v18" /></svg>
+        </div>
+        <div class="stepper" style="font-size: calc(22 * var(--pt))">
+          <svg viewBox="0 0 24 24"><path d="M3 12h18" /></svg>
+          <p><b style="--size: 72">10</b> reps</p>
+          <svg viewBox="0 0 24 24"><path d="M3 12h18M12 3v18" /></svg>
+        </div>
+        <p style="font-size: calc(16 * var(--pt))">Up next: Seated cable row<br />3 × 10–12 reps, 45 kg</p>
+        <div class="done">Done</div>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,39 @@
+---
+/** A turning circle with the aurora colours. The parent gives it a shape with a mask or with overflow: hidden.
+    It turns only inside an element that aurora.ts marks with data-aurora-running. */
+interface Props {
+	seconds?: number;
+}
+const { seconds = 14 } = Astro.props;
+---
+<div class="ring" style={`animation-duration:${seconds}s`}></div>
+
+<style>
+  .ring {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 125%;
+    aspect-ratio: 1;
+    margin: -62.5% 0 0 -62.5%;
+    /* The four colours of the dictation pill in the Mysli app. The lilac at 88% is added, because mint and pink mix to grey without it. */
+    background: conic-gradient(
+      from 180deg,
+      #ff6b8b,
+      #ffa45b 25%,
+      #7b8cff 50%,
+      #5de4c7 75%,
+      #b9a6f0 88%,
+      #ff6b8b
+    );
+    animation: turn 14s linear infinite paused;
+  }
+  :global([data-aurora-running]) .ring {
+    animation-play-state: running;
+  }
+  @keyframes turn {
+    to {
+      rotate: 1turn;
+    }
+  }
+</style>

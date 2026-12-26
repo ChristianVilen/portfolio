@@ -1,0 +1,117 @@
+---
+import { lineStyle } from "../data/line-style";
+import type { Project } from "../data/projects";
+import ApprovalCard from "./ApprovalCard.astro";
+import Aurora from "./Aurora.astro";
+import AuroraToggle from "./AuroraToggle.astro";
+import MotorcyclePhoto from "./MotorcyclePhoto.astro";
+import OpeningBowl from "./OpeningBowl.astro";
+import OpeningPhone from "./OpeningPhone.astro";
+import ProjectLinks from "./ProjectLinks.astro";
+
+interface Props {
+	project: Project;
+}
+const { project } = Astro.props;
+const { title, titleLine, summary, platforms, status } = project.data;
+
+const openings: Record<string, { Art: typeof MotorcyclePhoto; hasAurora?: boolean }> = {
+	mysli: { Art: OpeningBowl, hasAurora: true },
+	swolemate: { Art: OpeningPhone },
+	motori: { Art: MotorcyclePhoto },
+	rekku: { Art: ApprovalCard },
+};
+const opening = openings[project.id];
+if (!opening) throw new Error(`No art for the project "${project.id}" in ProjectOpening.astro`);
+const { Art, hasAurora = false } = opening;
+---
+<div class="band" data-aurora-scene={hasAurora ? "" : undefined}>
+  {hasAurora && <Aurora calm />}
+  <div class="stand wrap">
+    <div class="@container"><h1 class="display-line on-edge" style={lineStyle(titleLine)}>{title}</h1></div>
+    <div class="art">
+      <div class="@container">
+        <Art priority />
+      </div>
+    </div>
+  </div>
+</div>
+<div class="facts wrap">
+  <div>
+    <ul>
+      <li>{platforms.join(", ")}</li>
+      <li>{status}</li>
+    </ul>
+    {hasAurora && <AuroraToggle />}
+  </div>
+  <div>
+    <p class="summary">{summary}</p>
+    <ProjectLinks project={project} withCase={false} />
+  </div>
+</div>
+
+<style>
+  .band {
+    position: relative;
+    isolation: isolate;
+    overflow-x: clip;
+    background: var(--band);
+  }
+  .stand {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    column-gap: clamp(24px, 5vw, 80px);
+    align-items: end;
+    min-height: clamp(25rem, 40vw, 36rem);
+    padding-top: var(--header-height);
+  }
+  h1 {
+    position: relative;
+    top: var(--overlap);
+    --largest: 17rem;
+  }
+  /* Cuts the light of the bowl and the lower part of the phone at the edge. */
+  .art {
+    justify-self: end;
+    width: 90%;
+    clip-path: inset(-100vh -100vw 0);
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 1.5rem clamp(24px, 4vw, 72px);
+    padding-top: clamp(3.5rem, 7vw, 6rem);
+  }
+  .facts ul {
+    font-weight: 600;
+    line-height: 1.6;
+  }
+  .summary {
+    font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.22;
+    max-width: 26em;
+    text-wrap: pretty;
+  }
+  @media (max-width: 760px) {
+    .stand {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 2.5rem;
+      min-height: 0;
+      padding-top: calc(var(--header-height) + 2rem);
+    }
+    /* On phones only the product stands on the edge, and the name stays in the colour. */
+    h1 {
+      --largest: 8rem;
+      color: var(--band-ink);
+      background: none;
+    }
+    .art {
+      justify-self: center;
+    }
+    .facts {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

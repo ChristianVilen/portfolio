@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christian Vilen, full-stack developer</title>
+<meta name="description" content="Christian Vilen takes products from idea to release: Mysli, Swolemate, Motori and Rekku.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<style>
+:root {
+	--ground: #e6ecf0;
+	--ink: #14202b;
+	--ink-soft: #445462;
+	--gutter: clamp(1.25rem, 5vw, 4.5rem);
+	--font: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+	--font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+	--font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img, svg { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+	overflow-x: clip;
+	background: var(--ground);
+	color: var(--ink);
+	font: 400 1.125rem/1.5 var(--font);
+	-webkit-font-smoothing: antialiased;
+}
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 3px; }
+.wrap { width: min(100% - 2 * var(--gutter), 84rem); margin-inline: auto; }
+.visually-hidden {
+	position: absolute; width: 1px; height: 1px; overflow: hidden;
+	clip-path: inset(50%); white-space: nowrap;
+}
+.skip { position: absolute; left: 1rem; top: -6rem; z-index: 50; padding: .75rem 1rem; background: #fff; }
+.skip:focus { top: 1rem; }
+
+/* Constant across the scenes: heading, text, links */
+.name { font-size: clamp(2.75rem, 5.2vw, 4.75rem); font-weight: 650; line-height: 1; letter-spacing: -.04em; }
+.lead { margin-top: 1.25rem; font-size: clamp(1.25rem, 1.75vw, 1.5rem); font-weight: 500; line-height: 1.32; letter-spacing: -.012em; text-wrap: pretty; }
+.body { margin-top: 1rem; max-width: 34em; text-wrap: pretty; }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.6rem; margin-top: 1.6rem; font-weight: 600; }
+.links a {
+	display: inline-flex; align-items: center; min-height: 2.75rem; color: inherit;
+	text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .3em;
+}
+.links a:hover { text-decoration-thickness: 3px; }
+.links .case { padding: 0 1.2rem; background: var(--btn); color: var(--btn-ink); border-radius: 4px; text-decoration: none; }
+.links .case:hover { text-decoration: underline; text-decoration-thickness: 1.5px; }
+
+/* Opening */
+.opening { display: flex; flex-direction: column; min-height: clamp(36rem, calc(100svh - 12.5rem), 48rem); padding-bottom: clamp(2.5rem, 5vh, 3.5rem); }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 2rem; padding-block: 1.5rem; font-weight: 600; }
+.top a { display: inline-flex; align-items: center; min-height: 2.75rem; color: inherit; text-decoration: none; }
+.top a:hover { text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 1.5px; }
+.top ul { display: flex; gap: clamp(1.1rem, 2.5vw, 2.25rem); }
+h1 { margin-top: auto; margin-left: -.045em; font-size: clamp(3.1rem, 9.3vw, 8.75rem); font-weight: 650; line-height: .94; letter-spacing: -.052em; }
+h1 span { display: block; }
+.opening .lead { max-width: 33em; margin-top: clamp(1.5rem, 3vw, 2.25rem); color: var(--ink-soft); }
+
+/* Mysli: the Mac desktop */
+.mysli {
+	--btn: #fff; --btn-ink: #2b3691;
+	position: relative; overflow: hidden; color: #fff;
+	background: #3d4ab8;
+}
+.menubar {
+	position: relative; z-index: 5;
+	display: flex; align-items: center; justify-content: space-between;
+	height: 2.25rem; padding-inline: clamp(.8rem, 1.6vw, 1.4rem);
+	background: #f7f7f5; color: #1f2324;
+	font: 500 .875rem/1 var(--font-ui);
+}
+.menubar > div { display: flex; align-items: center; height: 100%; gap: clamp(.9rem, 1.4vw, 1.35rem); }
+.menubar b { font-weight: 700; }
+.menubar svg { height: 1.05rem; width: auto; }
+.status-item { display: flex; align-items: center; height: 1.75rem; padding-inline: .6rem; border-radius: 5px; }
+.status-item:hover { background: #dfe2f4; }
+.status-item[aria-expanded="true"] { background: #3d4ab8; color: #fff; }
+.status-item:focus-visible { outline-color: #3d4ab8; outline-offset: 1px; }
+.desk { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 1.5rem; padding-block: clamp(2.5rem, 5vw, 4.25rem) 0; }
+
+.menu {
+	position: absolute; z-index: 4; top: 2.55rem; right: clamp(5.5rem, 9.4vw, 9.5rem);
+	width: 18rem; padding: .4rem;
+	background: #fdfdfb; color: #1f2324; border-radius: 9px;
+	box-shadow: 0 0 0 1px #14205a33, 0 18px 40px -8px #10184f99;
+	font: 400 .875rem/1.2 var(--font-ui);
+}
+.menu[hidden] { display: none; }
+.menu li { display: flex; justify-content: space-between; gap: 1rem; padding: .42rem .65rem; border-radius: 5px; }
+.menu li.on { background: #3d4ab8; color: #fff; }
+.menu li.rule { height: 1px; margin: .35rem .65rem; padding: 0; background: #d9dddc; border-radius: 0; }
+.menu kbd { font: inherit; color: #596264; letter-spacing: .06em; }
+
+.window {
+	grid-column: 1 / 9; position: relative; z-index: 1;
+	background: #fffefb; color: #34403f; border-radius: 11px;
+	box-shadow: 0 0 0 1px #14205a33, 0 30px 60px -18px #10184fb3;
+	font: 400 .9375rem/1.5 var(--font-ui);
+}
+.win-bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 2.75rem; padding-inline: 1rem; border-bottom: 1px solid #dbe1df; background: #f0f3f2; border-radius: 11px 11px 0 0; font-weight: 600; color: #272b2c; }
+.dots { display: flex; gap: .45rem; }
+.dots i { width: .75rem; height: .75rem; border-radius: 50%; background: #cdd5d3; }
+.dots i:first-child { background: #c95362; }
+.panes { display: grid; grid-template-columns: 1.12fr 1fr; }
+.pane { padding: 1.4rem 1.5rem 1.5rem; min-width: 0; }
+.pane + .pane { background: #f7f7f5; border-left: 1px solid #dbe1df; border-radius: 0 0 11px 0; display: flex; flex-direction: column; }
+.win-title { font-size: 1.4rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; color: #272b2c; }
+.win-meta { color: #5a6465; font-size: .875rem; }
+.win-sub { margin-top: 1.15rem; font-weight: 650; color: #272b2c; }
+.from { margin-top: .9rem; font-size: .84rem; color: #343f9c; }
+.from b { font-weight: 600; }
+.list li { position: relative; margin-top: .3rem; padding-left: 1.15rem; }
+.list li::before { content: ""; position: absolute; left: .1rem; top: .5em; width: 7px; height: 7px; border-radius: 50%; background: #b4233c; }
+.list.todo li { display: flex; justify-content: space-between; gap: 1rem; padding-left: 1.5rem; }
+.list.todo li::before { top: .3em; left: 0; width: .85rem; height: .85rem; border-radius: 3px; background: none; border: 1.5px solid #8b9a96; }
+.list.todo span { color: #5a6465; }
+.diff { margin-top: .9rem; padding-block: .5rem; background: #e6f3e9; color: #24452d; border-radius: 5px; font: .8rem/1.7 var(--font-mono); overflow-wrap: anywhere; transition: background-color .3s; }
+.diff li { padding: 0 .7rem 0 1.7rem; text-indent: -1rem; }
+.diff li::before { content: "+"; display: inline-block; width: 1rem; text-indent: 0; color: #2c6b3c; }
+.save { margin-top: auto; padding-top: 1.1rem; }
+.save p { font-size: .875rem; color: #4d5958; }
+.save button { margin-top: .6rem; min-height: 2.5rem; padding: 0 1rem; background: #3d4ab8; color: #fff; font-weight: 600; border-radius: 6px; }
+.save button:hover { background: #2f3b9f; }
+.save button:focus-visible { outline-color: #3d4ab8; outline-offset: 2px; }
+.saved .diff { background: #e9ecea; color: #45585a; }
+.saved .save p { color: #245c33; font-weight: 600; }
+
+.mysli .copy { grid-column: 1 / 7; align-self: end; padding-block: clamp(3rem, 6vw, 5rem) clamp(3rem, 6vw, 5.5rem); }
+.bowl { grid-column: 7 / 13; align-self: end; margin: -9rem -3.5rem -1.25rem -3.5rem; z-index: 0; }
+.bowl svg { width: 100%; height: auto; overflow: visible; }
+
+/* Swolemate: the watch */
+.swole { --btn: #b8ff2c; --btn-ink: #0b0d08; position: relative; overflow: hidden; background: #08090b; color: #f4f6f8; }
+.swole .wrap { display: grid; grid-template-columns: minmax(0, 3.5fr) minmax(0, 5.6fr) minmax(0, 2.9fr); column-gap: clamp(1.5rem, 3.6vw, 3.5rem); min-height: 62rem; }
+.swole .copy { padding-top: clamp(4rem, 9vw, 8rem); }
+.swole .note { margin-top: 1.2rem; max-width: 22em; font-size: 1rem; color: #aab2bd; }
+.wrist { position: relative; isolation: isolate; display: grid; place-items: center; container-type: inline-size; }
+.strap {
+	position: absolute; inset: 0; margin-inline: auto; width: 72cqw;
+	background: linear-gradient(90deg, #6f9c12 0, #a3e620 7%, #b8ff2c 20%, #c1ff4a 50%, #b8ff2c 80%, #a0e21d 93%, #6b9710 100%);
+}
+.strap::after {
+	content: ""; position: absolute; left: 50%; bottom: 0; width: 8cqw; height: calc(50% - 60cqw); margin-left: -4cqw;
+	background: radial-gradient(ellipse 50% 42% at 50% 50%, #3c5608 0 92%, #0000 100%) 0 0 / 100% 11cqw repeat-y;
+}
+.watch {
+	position: relative; width: 94cqw; padding: 2.1cqw; border-radius: 25cqw;
+	background: linear-gradient(120deg, #8b9096 0, #34383d 16%, #1d2024 50%, #3a3f45 84%, #9a9fa6 100%);
+	box-shadow: 0 0 0 .3cqw #000, 0 7cqw 9cqw -2cqw #1a2a00cc, 0 -5cqw 8cqw -3cqw #1a2a0099;
+}
+.watch::before { /* crown */
+	content: ""; position: absolute; z-index: -1; right: -3.1cqw; top: 24%; width: 5cqw; height: 15cqw; border-radius: 1.6cqw;
+	background: repeating-linear-gradient(#5c6168 0 .55cqw, #23262a .55cqw 1.1cqw);
+}
+.watch::after { /* side button */
+	content: ""; position: absolute; z-index: -1; right: -1.1cqw; top: 53%; width: 3cqw; height: 22cqw; border-radius: 1.4cqw;
+	background: linear-gradient(#6a6f76, #2b2e33);
+}
+.glass { padding: 6cqw 5.4cqw; background: #000; border-radius: 23cqw; overflow: hidden; }
+.face { position: relative; container-type: inline-size; }
+.face img { width: 100%; height: auto; }
+.t-time {
+	position: absolute; left: 2.6%; top: 13.2%; width: 30%; height: 11%; display: none; align-items: center;
+	background: #000; font: 700 13.6cqw/1 ui-rounded, var(--font-ui); font-family: var(--font-ui); letter-spacing: -.02em; font-variant-numeric: tabular-nums;
+}
+.t-bar { position: absolute; left: 2.9%; right: 4.8%; top: 25.4%; height: 2%; display: none; background: #2b2c2e; border-radius: 9px; overflow: hidden; box-shadow: 0 0 0 .6cqw #000; }
+.t-bar i { display: block; height: 100%; width: 10%; background: #b8ff2c; border-radius: inherit; }
+.js .t-time { display: flex; }
+.js .t-bar { display: block; }
+.t-start { position: absolute; left: 2.9%; right: 4.8%; top: 78.6%; height: 14.2%; border-radius: 2.6cqw; }
+.t-start:hover { background: #ffffff40; }
+.t-start:focus-visible { outline-color: #fff; outline-offset: 3px; }
+.t-pause { min-height: 2.75rem; margin-top: 1.25rem; font-size: 1rem; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .3em; }
+html:not(.js) .t-pause, html:not(.js) .t-start { display: none; }
+.pocket { align-self: end; padding-bottom: clamp(3rem, 6vw, 5.5rem); }
+.pocket p { margin-bottom: 1.4rem; font-size: 1.0625rem; color: #d5dae1; text-wrap: pretty; }
+
+.phone { position: relative; width: 100%; padding: 3%; background: #000; border-radius: 15% / 7.2%; box-shadow: 0 0 0 2px #5d636b; overflow: hidden; }
+.phone > img { width: 100%; height: auto; border-radius: 13% / 6%; }
+
+/* Motori: the photo, and the same motorcycle for sale on the phone */
+.motori { --btn: #15181a; --btn-ink: #fff; position: relative; overflow: hidden; background: #cfdbe3; color: #15181a; }
+.motori .shot { position: absolute; inset: 0 38% 0 0; }
+.motori .shot img { width: 100%; height: 100%; object-fit: cover; object-position: 100% 60%; }
+.motori .wrap { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 1.5rem; align-items: center; min-height: 43rem; }
+.listing {
+	grid-column: 7 / 10; justify-self: end; width: 100%; max-width: 18.5rem; padding: .55rem;
+	background: #15181a; border-radius: 2.5rem; box-shadow: 0 28px 50px -16px #0c1a26b3;
+	font-family: var(--font-ui);
+}
+.screen { background: #fff; border-radius: 2rem; overflow: hidden; font-size: .9375rem; line-height: 1.4; }
+.l-top { display: flex; align-items: center; justify-content: space-between; padding: .9rem 1.1rem .7rem; }
+.l-top img { height: 1.5rem; width: auto; }
+.lang { display: flex; font-size: .8125rem; font-weight: 600; }
+.lang button { min-width: 2.4rem; min-height: 2rem; border-radius: 4px; color: #4b514e; }
+.lang button[aria-pressed="true"] { background: #15181a; color: #fff; }
+.lang button:focus-visible { outline-offset: 1px; outline-width: 2px; }
+.l-photo { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 78% 75%; }
+.l-body { padding: 1rem 1.1rem 1.2rem; }
+.l-title { font-weight: 650; }
+.l-price { font-size: 1.75rem; font-weight: 750; letter-spacing: -.03em; line-height: 1.2; }
+.l-body dl { margin-top: .7rem; }
+.l-body dl div { display: flex; justify-content: space-between; padding-block: .38rem; border-top: 1px solid #e3e1da; }
+.l-body dt { color: #5a605d; }
+.l-body dd { font-weight: 600; }
+.l-cta { margin-top: .7rem; padding: .7rem; text-align: center; font-weight: 700; background: #d6f83c; border-radius: 6px; }
+.l-sample { margin-top: .7rem; text-align: center; font-size: .8125rem; color: #5a605d; }
+.motori .copy { grid-column: 10 / 13; padding-left: .75rem; }
+
+/* Rekku: one agent needs you */
+.rekku { --btn: #c6d0f5; --btn-ink: #232634; position: relative; overflow: hidden; background: #292c3c; color: #c6d0f5; }
+.rekku .wrap { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) clamp(16rem, 24vw, 21rem); column-gap: 0; height: 43rem; }
+.rekku .copy { padding-top: clamp(3.5rem, 5.5vw, 5rem); padding-right: 3rem; }
+.rekku .copy > :not(.agents) { max-width: 40rem; }
+.rekku .phone { margin-top: clamp(3.5rem, 5.5vw, 5rem); align-self: start; z-index: 1; box-shadow: 0 0 0 2px #737994; }
+.agents { position: absolute; left: 0; right: clamp(16rem, 24vw, 21rem); bottom: 0; font-weight: 600; letter-spacing: -.015em; font-size: clamp(1.25rem, 2vw, 1.75rem); }
+.agents li { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 1rem; height: 4.5rem; padding-right: 2rem; color: #a5adce; }
+.agents li span:last-child { font-size: .72em; font-weight: 500; letter-spacing: 0; }
+.agents .needs { color: #232634; }
+.agents .needs::before { content: ""; position: absolute; z-index: -1; inset: 0 -4rem 0 -50vw; background: #e5c890; }
+.agents .needs span:last-child { font-weight: 700; }
+.agents ul { position: relative; z-index: 0; }
+
+/* About and contact */
+.about { padding-block: clamp(5rem, 10vw, 9rem) clamp(3rem, 5vw, 4.5rem); }
+.about .big { max-width: 24em; font-size: clamp(1.6rem, 3.1vw, 2.75rem); font-weight: 500; line-height: 1.22; letter-spacing: -.028em; text-wrap: pretty; }
+.about .big + .big { margin-top: 1em; }
+.contact { margin-top: clamp(4.5rem, 9vw, 8rem); }
+.contact h2 { font-size: 1.125rem; font-weight: 600; }
+.mail { display: inline-block; margin: .5rem 0 0 -.04em; color: inherit; font-size: clamp(1.55rem, 6.6vw, 6rem); font-weight: 650; line-height: 1.15; letter-spacing: -.05em; text-decoration: underline; text-decoration-thickness: .045em; text-underline-offset: .13em; }
+.mail:hover { text-decoration-thickness: .09em; }
+.contact .links { margin-top: 1.25rem; }
+
+@media (min-width: 1700px) { .desk { max-width: 84rem; } }
+
+@media (max-width: 1100px) {
+	.menu { right: 4.5rem; width: 16.5rem; }
+	.rekku .wrap { grid-template-columns: minmax(0, 1fr) 20.5rem; }
+	.agents { right: 20.5rem; }
+	.motori .copy { grid-column: 9 / 13; }
+	.listing { grid-column: 6 / 9; min-width: 16rem; }
+	.motori .shot { right: 46%; }
+	.swole .wrap { min-height: 54rem; }
+}
+@media (max-width: 860px) {
+	.opening { min-height: clamp(30rem, calc(100svh - 10rem), 40rem); }
+	.menubar .extra { display: none; }
+	.desk { display: block; padding-top: 1.5rem; }
+	.menu { position: relative; top: auto; right: auto; width: auto; max-width: 18rem; margin: .35rem 1.25rem 0 auto; }
+	.panes { grid-template-columns: 1fr; }
+	.pane { padding: 1.1rem; }
+	.pane + .pane { border-left: 0; border-top: 1px solid #dbe1df; border-radius: 0 0 11px 11px; }
+	.mysli .copy { padding-block: 3rem 1.5rem; }
+	.bowl { max-width: 34rem; margin: 0 auto -1rem; }
+
+	.swole .wrap { display: flex; flex-direction: column; min-height: 0; }
+	.swole .copy { padding-block: 4rem 0; }
+	.wrist { order: -1; width: min(100%, 26rem); margin-inline: auto; padding-block: 5.5rem; }
+	.strap::after { height: 4.4rem; }
+	.pocket { width: min(100%, 26rem); align-self: start; padding-top: 3rem; }
+	.pocket .phone { width: 72%; }
+
+	.motori .shot { position: relative; inset: auto; height: 25rem; }
+	.motori .shot img { object-position: 78% 60%; }
+	.motori .wrap { display: flex; flex-direction: column; align-items: start; min-height: 0; padding-bottom: 4rem; }
+	.listing { align-self: end; margin-top: -9rem; }
+	.motori .copy { padding: 2.5rem 0 0; }
+
+	.rekku .wrap { display: block; height: auto; }
+	.rekku .copy { padding-right: 0; }
+	.agents { position: static; margin-top: 2.5rem; }
+	.agents li { height: 3.75rem; padding-right: 0; }
+	.agents .needs::before { inset-inline: -50vw; }
+	.rekku .phone { width: min(78%, 19rem); margin: 1.5rem auto -8.5rem; }
+}
+@media (max-width: 420px) {
+	.top { font-size: 1rem; }
+	h1 span + span { display: inline; }
+	.mail { font-size: 7.4vw; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+<a class="skip" href="#work">Skip to the projects</a>
+
+<header class="opening wrap">
+	<nav class="top" aria-label="Page">
+		<a href="#">Christian Vilen</a>
+		<ul>
+			<li><a href="#work">Work</a></li>
+			<li><a href="#about">About</a></li>
+			<li><a href="#contact">Contact</a></li>
+		</ul>
+	</nav>
+	<h1><span>I’m Christian.</span> <span>I take products from</span> <span>idea to release.</span></h1>
+	<p class="lead">Full-stack developer at Reaktor. Below are four products I built for the Mac, Apple Watch, iPhone and the web.</p>
+</header>
+
+<main id="work">
+
+<section class="mysli" aria-labelledby="mysli-h">
+	<div class="menubar">
+		<div aria-hidden="true">
+			<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+			<b>Mysli</b><span>File</span><span>Edit</span>
+		</div>
+		<div>
+			<button type="button" class="status-item" id="status" aria-expanded="true" aria-controls="menu" aria-label="Mysli menu">
+				<svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M2 9.6H16C16 13.4 13 15.8 9 15.8 5 15.8 2 13.4 2 9.6Z"/><g transform="rotate(-10 6 5.8)"><rect x="3.2" y="3.4" width="2.4" height="4.8" rx=".8"/><rect x="6.4" y="3.4" width="2.4" height="4.8" rx=".8"/></g><circle cx="13.5" cy="4.5" r="2.6"/></svg>
+			</button>
+			<svg class="extra" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 6c4.600-4 11.400-4 16 0M5 9.500c3-2.500 7-2.500 10 0"/><circle cx="10" cy="13" r="1.200" fill="currentColor" stroke="none"/></svg>
+			<svg class="extra" viewBox="0 0 28 14" aria-hidden="true"><rect x=".7" y=".7" width="23" height="12.600" rx="3.500" fill="none" stroke="currentColor" stroke-width="1.200"/><rect x="2.500" y="2.500" width="16" height="9" rx="2" fill="currentColor"/><path d="M25.500 5v4c1-.3 1.500-1.200 1.500-2s-.5-1.700-1.500-2Z" fill="currentColor"/></svg>
+			<span aria-hidden="true">Fri 13.48</span>
+		</div>
+	</div>
+	<ul class="menu" id="menu">
+		<li class="on"><span>Record Konvio review, in 12 min</span></li>
+		<li><span>Recent Meeting Notes</span><kbd aria-hidden="true">›</kbd></li>
+		<li class="rule" aria-hidden="true"></li>
+		<li><span>Capture Area</span><kbd>⇧⌘4</kbd></li>
+		<li><span>Capture Full Screen</span><kbd>⇧⌘3</kbd></li>
+		<li><span>Clipboard History</span><kbd>⇧⌘C</kbd></li>
+		<li class="rule" aria-hidden="true"></li>
+		<li><span>Keep Awake</span><kbd aria-hidden="true">›</kbd></li>
+		<li class="rule" aria-hidden="true"></li>
+		<li><span>Open Mysli</span></li>
+		<li><span>Settings…</span><kbd>⌘,</kbd></li>
+		<li><span>Quit Mysli</span><kbd>⌘Q</kbd></li>
+	</ul>
+
+	<div class="desk wrap">
+		<div class="window" id="win" role="group" aria-label="Example of a meeting summary in Mysli">
+			<div class="win-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Konvio handoff</span></div>
+			<div class="panes">
+				<div class="pane">
+					<p class="win-title">Summary</p>
+					<p class="win-meta">18 December, 34 minutes, with Aino and Leo</p>
+					<p class="from"><b>Context from your notes:</b> Projects/Konvio.md, Glossary.md</p>
+					<p class="win-sub">Decisions</p>
+					<ul class="list">
+						<li>Move the handoff to Friday.</li>
+						<li>Keep the phase 2 scope from the project plan.</li>
+					</ul>
+					<p class="win-sub">Action items</p>
+					<ul class="list todo">
+						<li>Send the updated timeline <span>Aino</span></li>
+						<li>Book the review with the Konvio team <span>Leo</span></li>
+						<li>Add the new terms to the glossary <span>You</span></li>
+					</ul>
+				</div>
+				<div class="pane">
+					<p class="win-title">Save</p>
+					<p class="win-meta">New page in Work vault, Meetings</p>
+					<ul class="diff" aria-label="Lines to add">
+						<li>tags: [meeting, konvio]</li>
+						<li>project: "[[Konvio]]"</li>
+						<li>Move the handoff to Friday.</li>
+						<li>Keep the phase 2 scope.</li>
+						<li>[ ] Aino: send the updated timeline</li>
+					</ul>
+					<div class="save">
+						<p id="save-note" role="status">Nothing is written until you click Save.</p>
+						<button type="button" id="save">Save to Knowledge Base</button>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="copy">
+			<h2 class="name" id="mysli-h">Mysli</h2>
+			<p class="lead">A macOS menu bar app for AI meeting notes and <span style="white-space:nowrap">hold-to-talk</span> dictation, with a launcher, screenshots, clipboard history, window tiling and Keep Awake.</p>
+			<p class="body">It records and transcribes calls on the Mac. The AI tool you choose writes the summary, with context from your own notes. Mysli is Finnish for muesli: many small things in one bowl. It is written in Swift, free and open source.</p>
+			<p class="links"><a class="case" href="#">Read the case<span class="visually-hidden"> about Mysli</span></a><a href="https://getmysli.app">Visit getmysli.app</a><a href="https://github.com/ChristianVilen/mysli">Code on GitHub<span class="visually-hidden"> for Mysli</span></a></p>
+		</div>
+
+		<div class="bowl">
+			<svg viewBox="0 0 640 480" role="img" aria-label="Paper cut-out illustration of a white bowl full of fruit and nuts. Each piece stands for one tool in Mysli.">
+				<defs>
+					<linearGradient id="b-body" x1="0" y1="0" x2=".25" y2="1"><stop stop-color="#FAFAF7"/><stop offset=".55" stop-color="#E9ECEB"/><stop offset="1" stop-color="#C8CFD0"/></linearGradient>
+					<radialGradient id="b-in"><stop stop-color="#F9FAF8"/><stop offset=".78" stop-color="#E5E9E7"/><stop offset="1" stop-color="#C7CECC"/></radialGradient>
+					<filter id="b-blur"><feGaussianBlur stdDeviation="9"/></filter>
+					<filter id="paper" x="-10%" y="-10%" width="120%" height="125%">
+						<feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" seed="7" result="n"/>
+						<feColorMatrix in="n" values="0 0 0 0 .1  0 0 0 0 .08  0 0 0 0 .1  0 0 0 1.500 -.72" result="g"/>
+						<feComposite in="g" in2="SourceAlpha" operator="in" result="grain"/>
+						<feMerge result="art"><feMergeNode in="SourceGraphic"/><feMergeNode in="grain"/></feMerge>
+						<feDropShadow in="art" dx="3" dy="8" stdDeviation="4" flood-color="#1c2550" flood-opacity=".32"/>
+					</filter>
+					<clipPath id="b-rim"><path d="M0 190H89A231 50 0 0 0 551 190H640V460H0Z"/></clipPath>
+					<g id="b-art">
+						<path d="M61 193C77 304 164 377 318 381c153 4 245-78 260-187Z" fill="#F9F9F3"/>
+						<path d="M66 193c17 111 103 180 253 183 147 3 239-73 255-182" fill="url(#b-body)" stroke="#414A4A" stroke-width="2.200" stroke-linejoin="round"/>
+						<path d="M81 232c36 92 116 136 238 137 121 0 200-45 238-134" fill="none" stroke="#8B9696" opacity=".55"/>
+						<path d="M111 269c38 55 113 85 208 87m34-1c89-5 151-39 184-84" fill="none" stroke="#FAFCF8" stroke-width="3" opacity=".8"/>
+						<path d="M64 193c0-38 108-71 254-72 146-2 258 29 258 69 0 41-112 72-257 73-143 0-255-30-255-70Z" fill="#F4F5F0" stroke="#343D3D" stroke-width="2.100"/>
+						<ellipse cx="320" cy="190" rx="231" ry="50" fill="url(#b-in)" stroke="#A8B3B1" stroke-width="1.200"/>
+						<path d="M77 213c42 29 127 45 242 45 114 0 209-19 244-45" fill="none" stroke="#3d4ab8" stroke-width="3"/>
+						<path d="M93 226c48 26 133 41 224 40 99 0 181-15 227-38" fill="none" stroke="#829DAE" opacity=".7"/>
+					</g>
+				</defs>
+				<g transform="translate(0 40)"><ellipse cx="321" cy="392" rx="235" ry="20" fill="#1c2670" opacity=".6" filter="url(#b-blur)"/><use href="#b-art"/></g>
+				<g stroke-linejoin="round" stroke-linecap="round">
+					<g filter="url(#paper)" transform="translate(152 220) rotate(-17) scale(.746) translate(-90 -90)">
+						<path d="M36 34 137 29 157 45 153 144 134 158 33 151 20 131 24 44Z" fill="#F7F5ED"/><path d="M39 30 134 25 154 42 149 139 131 154 37 148 24 130 27 47Z" fill="#E6BF64" stroke="#303333" stroke-width="2"/><path d="M53 70V53h20m35-1h19v19m-1 38v19h-20m-37-1H51v-20" fill="none" stroke="#303333" stroke-width="5.500"/><path d="m42 34 88-4m20 18-5 89M36 142l85 5" fill="none" stroke="#FFF0B9" stroke-width="2" opacity=".8"/>
+					</g>
+					<g filter="url(#paper)" transform="translate(237 180) rotate(-12) scale(.746) translate(-90 -90)">
+						<g transform="rotate(-20 77 96)"><path d="M43 35C61 15 96 20 110 40c17 27 20 67 3 96-16 25-41 26-60 1C35 115 27 54 43 35Z" fill="#8DA876" stroke="#303333" stroke-width="1.800"/><path d="M65 36c-9 33-3 72 17 100M45 59l23 14m-27 8 31 13m-26 9 33 11m12-68L67 66m34 1L70 88m36 0-32 24" fill="none" stroke="#536F48" stroke-width="1.100" opacity=".65"/></g>
+						<g transform="rotate(14 103 89)"><path d="M64 27C86 10 122 21 136 49c13 27 9 59-8 87-15 23-43 26-59 4C51 116 45 48 64 27Z" fill="#B5CC98" stroke="#303333" stroke-width="1.700"/><path d="M91 29c-9 25-6 70 14 108M68 49 86 62m-25 5 27 15m-24 5 28 17m-24 1 31 18m25-79L88 64m42 0L89 84m44-1-39 22m31 0-25 20" fill="none" stroke="#66834D"/><path d="M69 35c-9 11-11 31-10 44" fill="none" stroke="#E9F0D4" stroke-width="2"/></g>
+					</g>
+					<g filter="url(#paper)" transform="translate(339 175) rotate(8) scale(.746) translate(-90 -90)">
+						<path d="M21 44 150 34 161 139 32 150Z" fill="#F7F7F2"/><path d="M24 39 150 32 157 137 31 146Z" fill="#A9C1D2" stroke="#303333" stroke-width="2"/><path d="M34 47 87 44 90 131 40 136Z" fill="#D0DFE7"/><path d="M97 43 141 39 147 127 101 132Z" fill="#789DB7"/><path d="m91 35 8 102M28 63l122-7" fill="none" stroke="#303333" stroke-width="2.600"/><circle cx="40" cy="52" r="2" fill="#536775"/><circle cx="49" cy="51.500" r="2" fill="#536775"/>
+					</g>
+					<g filter="url(#paper)" transform="translate(442 190) rotate(16) scale(.746) translate(-90 -90)">
+						<path d="M30 51C48 21 87 14 122 31c35 17 45 55 21 86-23 30-64 43-97 25C15 125 11 85 30 51Z" fill="#855C43" stroke="#303333" stroke-width="2"/><path d="M125 33c-8 23-42 26-53 46-15 28 15 36-22 61" fill="none" stroke="#493023" stroke-width="7"/><path d="M119 34c-7 24-39 29-46 48-8 22 4 35-22 52" fill="none" stroke="#BA9673" stroke-width="2" opacity=".85"/><path d="M34 59c-14 22-12 40-2 54m10-64-8 15m108 26c-8 24-20 32-40 43" fill="none" stroke="#DBC2A0" stroke-width="1.400" opacity=".8"/>
+					</g>
+					<g filter="url(#paper)" transform="translate(492 232) rotate(-14) scale(.746) translate(-90 -90)">
+						<path d="M35 51c12-19 37-28 65-24 27 4 49 23 53 49 5 28-11 55-38 66-28 11-62 5-80-17-16-19-14-53 0-74Z" fill="#DF9066" stroke="#303333" stroke-width="2"/><path d="M44 50c12-14 33-20 55-17m44 52c-3 20-16 37-36 45" fill="none" stroke="#FDE2CF" stroke-width="2" opacity=".8"/><circle cx="80" cy="70" r="22" fill="#FBF3EC" stroke="#303333" stroke-width="5"/><path d="m97 86 21 20" fill="none" stroke="#303333" stroke-width="6.500"/>
+					</g>
+					<g filter="url(#paper)" transform="translate(403 265) rotate(9) scale(.889) translate(-90 -90)">
+						<path d="M87 27C125 25 158 43 157 78c-1 34-30 55-66 55-10 0-19-1-27-4L31 153l11-35C28 108 20 94 21 78 22 45 52 28 87 27Z" fill="#F5F2F8"/><path d="M90 31C124 29 152 45 153 77c1 31-27 51-61 52-10 0-20-1-29-5L37 147l9-31C32 106 25 92 26 77 27 48 56 32 90 31Z" fill="#A797C6" stroke="#303333" stroke-width="2"/><path d="M80 58a8 8 0 0 1 16 0v19a8 8 0 0 1-16 0Z" fill="#EFE9F8" stroke="#303333" stroke-width="4.500"/><path d="M72 74c0 13 7 21 16 21s16-8 16-21M88 96v9m-9 1h18" fill="none" stroke="#303333" stroke-width="4.500"/><path d="M113 61c5 7 5 18 0 26m9-34c10 12 10 31-1 43M63 61c-5 7-5 18 0 26m-9-34c-10 12-10 31 1 43" fill="none" stroke="#303333" stroke-width="3.200"/>
+					</g>
+					<g filter="url(#paper)" transform="translate(256 255) rotate(-5) scale(.996) translate(-90 -90)">
+						<path d="M42 38C71 14 119 18 141 49c25 34 16 76-19 96-33 20-79 8-95-24C10 87 17 60 42 38Z" fill="#C95362" stroke="#303333" stroke-width="2"/><path d="M44 48C28 68 27 92 35 110" fill="none" stroke="#F2B1AA" stroke-width="5"/><path d="M50 36c24-12 56-9 73 7m12 72c-11 18-33 27-53 27" fill="none" stroke="#8D3143" stroke-width="1.500" opacity=".6"/><path d="M71 24 74 12 85 22 97 10 100 26 115 28 99 37 89 33 78 39 72 31Z" fill="#879C7D" stroke="#303333" stroke-width="1.600"/>
+					</g>
+				</g>
+				<g transform="translate(0 40)"><g clip-path="url(#b-rim)"><use href="#b-art"/></g></g>
+			</svg>
+		</div>
+	</div>
+</section>
+
+<section class="swole" aria-labelledby="swole-h">
+	<div class="wrap">
+		<div class="copy">
+			<h2 class="name" id="swole-h">Swolemate</h2>
+			<p class="lead">A gym tracker for Apple Watch and iPhone. You log each set on the watch, so the phone can stay in the bag.</p>
+			<p class="body">A rest timer starts between sets. It is written in Swift, with HealthKit.</p>
+			<p class="links"><a class="case" href="#">Read the case<span class="visually-hidden"> about Swolemate</span></a></p>
+			<p class="note">This is a personal project. The code is not public.</p>
+			<button type="button" class="t-pause" id="pause">Pause the rest timer</button>
+		</div>
+		<div class="wrist">
+			<div class="strap" aria-hidden="true"></div>
+			<div class="watch"><div class="glass"><div class="face">
+				<img src="../assets/swolemate-watch-rest.png" width="416" height="496" alt="Swolemate on Apple Watch between two sets. The rest timer runs, the heart rate is 132, and the next set is dumbbell bench press, 12.5 kg per hand, 8 to 10 reps. A large button says Start now.">
+				<span class="t-time" id="time" aria-hidden="true">1:21</span>
+				<span class="t-bar" aria-hidden="true"><i id="bar"></i></span>
+				<button type="button" class="t-start" id="start" aria-label="Start now. Restarts the rest timer in this demo."></button>
+			</div></div></div>
+		</div>
+		<div class="pocket">
+			<p>Claude can suggest changes to the program from the training data in your own iCloud Drive. The phone shows each change, and nothing changes until you tap Apply.</p>
+			<div class="phone"><img src="../assets/swolemate-claude-update.png" width="402" height="874" loading="lazy" alt="Swolemate on iPhone with a list of suggested changes, such as overhead press from 10 to 11 kg per hand. The buttons at the bottom are Reject all and Apply 4 changes."></div>
+		</div>
+	</div>
+</section>
+
+<section class="motori" aria-labelledby="motori-h">
+	<div class="shot"><img src="../assets/motorcycle-finnish-ferry-1200w.webp" width="1200" height="888" loading="lazy" alt="A black motorcycle on the empty deck of a Finnish car ferry, with a helmet on the handlebar and forest across the water."></div>
+	<div class="wrap">
+		<div class="listing" role="group" aria-label="Sample listing on Motori">
+			<div class="screen">
+				<div class="l-top">
+					<img src="../assets/wordmark.png" width="321" height="120" alt="Motori">
+					<div class="lang" role="group" aria-label="Language of the sample">
+						<button type="button" data-lang="fi" aria-pressed="false" aria-label="Finnish">FI</button><button type="button" data-lang="en" aria-pressed="true" aria-label="English">EN</button>
+					</div>
+				</div>
+				<img class="l-photo" src="../assets/motorcycle-finnish-ferry-1200w.webp" width="1200" height="888" loading="lazy" alt="">
+				<div class="l-body" id="l-body" lang="en">
+					<p class="l-price">3 200 €</p>
+					<p class="l-title" data-fi="Musta naked-pyörä" data-en="Black naked bike">Black naked bike</p>
+					<dl>
+						<div><dt data-fi="Vuosi" data-en="Year">Year</dt><dd>1999</dd></div>
+						<div><dt data-fi="Ajettu" data-en="Mileage">Mileage</dt><dd>48 000 km</dd></div>
+						<div><dt data-fi="Sijainti" data-en="Location">Location</dt><dd>Kuopio</dd></div>
+					</dl>
+					<p class="l-cta" data-fi="Lähetä viesti" data-en="Send a message">Send a message</p>
+					<p class="l-sample" data-fi="Esimerkki, ei oikea ilmoitus" data-en="Sample, not a real listing">Sample, not a real listing</p>
+				</div>
+			</div>
+		</div>
+		<div class="copy">
+			<h2 class="name" id="motori-h">Motori</h2>
+			<p class="lead">A marketplace for motorcycles, riding gear and parts in Finland, in Finnish and English.</p>
+			<p class="body">Online and open source. React 19, TanStack Start and Postgres, on a Hetzner server.</p>
+			<p class="links"><a class="case" href="#">Read the case<span class="visually-hidden"> about Motori</span></a><a href="https://motori.fi">Visit motori.fi</a><a href="https://github.com/ChristianVilen/motori">Code on GitHub<span class="visually-hidden"> for Motori</span></a></p>
+		</div>
+	</div>
+</section>
+
+<section class="rekku" aria-labelledby="rekku-h">
+	<div class="wrap">
+		<div class="copy">
+			<h2 class="name" id="rekku-h">Rekku</h2>
+			<p class="lead">An iPhone and iPad app that follows the coding agents that run on your Mac. When one needs you, a push arrives, and you approve the command with a tap.</p>
+			<p class="body">A Swift app and a Go server, with a private connection through Tailscale. There is no Rekku cloud service. It is an unofficial companion to Chasm, open source, and early software.</p>
+			<p class="links"><a class="case" href="#">Read the case<span class="visually-hidden"> about Rekku</span></a><a href="https://github.com/ChristianVilen/rekku">Code on GitHub<span class="visually-hidden"> for Rekku</span></a></p>
+			<div class="agents">
+				<ul aria-label="Example of agents on a Mac">
+					<li><span>Draw the forecast as a chart</span><span>Running</span></li>
+					<li class="needs"><span>Fix the login</span><span>Needs you</span></li>
+					<li><span>Replace the weather icons</span><span>Done</span></li>
+				</ul>
+			</div>
+		</div>
+		<div class="phone"><img src="../assets/approval.png" width="603" height="1311" loading="lazy" alt="Rekku on iPhone. The agent that fixes the login wants to run the command swift test. The buttons are Allow, Always allow swift test, and Deny."></div>
+	</div>
+</section>
+</main>
+
+<footer class="about wrap" id="about">
+	<h2 class="visually-hidden">About</h2>
+	<p class="big">I’m a full-stack developer at Reaktor, where I work on in-flight connectivity for one of the world’s leading airlines. I build new features from the ground up and improve the old code along the way. I talk with teammates and stakeholders early, so that we build the right thing.</p>
+	<p class="big">AI is a big part of how I work. I build agentic workflows, internal tools and validation loops, and I help teams use them day to day.</p>
+	<div class="contact" id="contact">
+		<h2>Get in touch</h2>
+		<a class="mail" href="mailto:christian@getmysli.app">christian@getmysli.app</a>
+		<p class="links"><a href="#">LinkedIn</a></p>
+	</div>
+</footer>
+
+<script>
+(() => {
+	const $ = (id) => document.getElementById(id);
+
+	const status = $("status"), menu = $("menu");
+	const setMenu = (open) => { menu.hidden = !open; status.setAttribute("aria-expanded", String(open)); };
+	status.addEventListener("click", () => setMenu(menu.hidden));
+
+	const win = $("win"), save = $("save"), note = $("save-note");
+	save.addEventListener("click", () => {
+		const saved = win.classList.toggle("saved");
+		save.textContent = saved ? "Undo" : "Save to Knowledge Base";
+		note.textContent = saved ? "Saved to your vault." : "Nothing is written until you click Save.";
+	});
+
+	for (const button of document.querySelectorAll("[data-lang]")) {
+		button.addEventListener("click", () => {
+			const lang = button.dataset.lang;
+			$("l-body").lang = lang;
+			for (const el of $("l-body").querySelectorAll("[data-fi]")) el.textContent = el.dataset[lang];
+			for (const b of document.querySelectorAll("[data-lang]")) b.setAttribute("aria-pressed", String(b === button));
+		});
+	}
+
+	// The rest timer starts at the time in the screenshot, and runs only while the watch is on screen.
+	const rest = 90;
+	let left = 81, visible = false;
+	let paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
+	const draw = () => {
+		$("time").textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`;
+		$("bar").style.width = `${((rest - left) / rest) * 100}%`;
+	};
+	const label = () => { $("pause").textContent = paused ? "Run the rest timer" : "Pause the rest timer"; };
+	$("pause").addEventListener("click", () => { paused = !paused; label(); });
+	$("start").addEventListener("click", () => { left = rest; draw(); });
+	new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }).observe($("time"));
+	setInterval(() => {
+		if (paused || !visible) return;
+		left = left > 0 ? left - 1 : rest;
+		draw();
+	}, 1000);
+	draw();
+	label();
+})();
+</script>
+<script src="../switcher.js"></script>
+</body>
+</html>

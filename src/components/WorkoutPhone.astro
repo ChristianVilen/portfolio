@@ -1,0 +1,571 @@
+---
+import type { PhoneAction } from "../scripts/phone";
+import { BOXES, type FigureBox, figureParts } from "../scripts/stick-figure";
+import {
+	EFFORTS,
+	exerciseAfter,
+	formatClock,
+	formatKg,
+	numberWidth,
+	OPENING_SET,
+	PROGRAM,
+	repRange,
+	setOfText,
+	summaryText,
+} from "../scripts/workout-program";
+import HeartRate from "./HeartRate.astro";
+
+/** A copy of the live workout in the Swolemate iPhone app (Swolemate/Features/LiveWorkout/ in its repository). */
+const { exercise, weight, reps, number } = OPENING_SET;
+const upNext = exerciseAfter(exercise);
+const weightText = formatKg(weight);
+const boxes: FigureBox[] = ["set", "rest"];
+const figures = boxes.map((box) => ({
+	box,
+	...BOXES[box],
+	exercises: PROGRAM.map(({ figure }) => ({ figure, parts: figureParts(figure, box) })),
+}));
+const [setFigure, restFigure] = figures;
+const act = (action: PhoneAction) => ({ "data-act": action });
+const MINUS = "M3 12h18";
+const PLUS = "M3 12h18M12 3v18";
+---
+<div class="phone" data-phone role="group" aria-label="iPhone" inert>
+  <div class="screen">
+    <div class="status" aria-hidden="true">
+      <span>9:41</span>
+      <i class="island"></i>
+      <svg viewBox="0 0 54 14">
+        <path class="wifi" d="M2.5 5.2a10.4 10.4 0 0 1 14 0M5.4 8.3a6.2 6.2 0 0 1 8.2 0M8.4 11.2a2 2 0 0 1 2.2 0" />
+        <rect class="battery" x="26" y="1" width="23" height="12" rx="3.6" />
+        <rect x="28" y="3" width="19" height="8" rx="2" />
+        <path d="M50.6 5v4c1.5-.5 1.5-3.500 0-4z" />
+      </svg>
+    </div>
+    <div class="bar">
+      <span class="close" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" /></svg></span>
+      <p>Day A</p>
+    </div>
+
+    <div class="face" data-face="set">
+      <div class="set-header">
+        <p class="accent" data-set-number>Set {setOfText(OPENING_SET)}</p>
+        <p class="heart"><HeartRate /></p>
+      </div>
+      <div class="segments" aria-hidden="true">
+        {Array.from({ length: exercise.sets }, (_, index) => (
+          <i data-segment={index + 1 < number ? "done" : index + 1 === number ? "current" : "later"}></i>
+        ))}
+      </div>
+      <div>
+        <p class="name" data-exercise>{exercise.name}</p>
+        <p class="secondary" data-last-time>{exercise.lastTime}</p>
+      </div>
+      {setFigure && (
+        <div class="figure">
+          {setFigure.exercises.map(({ figure, parts }) => (
+            <div data-figure={figure} hidden={figure !== exercise.figure}>
+              <svg viewBox={`0 0 ${setFigure.width} ${setFigure.height}`} aria-hidden="true">
+                {parts.map(({ look, d }) => <path class={look} d={d} />)}
+              </svg>
+            </div>
+          ))}
+        </div>
+      )}
+      <div class="stepper">
+        <button type="button" {...act("less-weight")} aria-label="Less weight"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={MINUS} /></svg></button>
+        <p style={`--width:${numberWidth(weightText)};--characters:${exercise.phoneUnit.length}`} data-weight-line><b data-weight>{weightText}</b> <span data-unit>{exercise.phoneUnit}</span></p>
+        <button type="button" {...act("more-weight")} aria-label="More weight"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={PLUS} /></svg></button>
+      </div>
+      <div class="stepper">
+        <button type="button" {...act("less-reps")} aria-label="Less reps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={MINUS} /></svg></button>
+        <p><b data-reps>{reps}</b> <span data-reps-unit>reps</span></p>
+        <button type="button" {...act("more-reps")} aria-label="More reps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={PLUS} /></svg></button>
+      </div>
+      <p class="caption"><span data-up-next>Up next: {upNext.name}</span><br /><span data-up-next-plan>{summaryText(upNext)}</span></p>
+      <button class="primary" type="button" {...act("done")} data-next-step>Done</button>
+    </div>
+
+    <div class="face" data-face="rest" hidden>
+      <div class="rest-header">
+        <b class="clock" role="timer" aria-label="Rest timer" data-clock>{formatClock(exercise.restSeconds)}</b>
+        <div>
+          <p class="rest-state" data-rest-state>Rest</p>
+          <p class="heart"><HeartRate /></p>
+        </div>
+      </div>
+      <div class="progress"><i data-bar></i></div>
+      <div class="efforts" data-efforts>
+        <p class="caption" data-finished-set></p>
+        <div role="group" aria-label="How hard was the last set?">
+          {EFFORTS.map(({ id, name }) => (
+            <button type="button" {...act(id)} data-effort data-next-step={id === "easy" || undefined} aria-pressed="false">{name}</button>
+          ))}
+        </div>
+      </div>
+      <div class="setup">
+        <div>
+          <p class="next-set" data-next-set></p>
+          <p class="next-name" data-exercise>{exercise.name}</p>
+        </div>
+        <div class="plan">
+          {restFigure && (
+            <div class="figure">
+              {restFigure.exercises.map(({ figure, parts }) => (
+                <div data-figure={figure} hidden={figure !== exercise.figure}>
+                  <svg viewBox={`0 0 ${restFigure.width} ${restFigure.height}`} aria-hidden="true">
+                    {parts.map(({ look, d }) => <path class={look} d={d} />)}
+                  </svg>
+                </div>
+              ))}
+            </div>
+          )}
+          <div>
+            <p class="target" data-plan>× {repRange(exercise)}</p>
+            <p class="caption" data-last-time>{exercise.lastTime}</p>
+          </div>
+        </div>
+        <div class="stepper">
+          <button type="button" {...act("less-weight")} aria-label="Less weight"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={MINUS} /></svg></button>
+          <p style={`--width:${numberWidth(weightText)};--characters:${exercise.phoneUnit.length}`} data-weight-line><b data-weight>{weightText}</b> <span data-unit>{exercise.phoneUnit}</span></p>
+          <button type="button" {...act("more-weight")} aria-label="More weight"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={PLUS} /></svg></button>
+        </div>
+      </div>
+      <p class="caption" data-then>Then: {upNext.name}</p>
+      <button class="primary" type="button" {...act("start")} data-start data-next-step>Start now</button>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* --pt is one point of an iPhone with a screen of 402 × 874 points. The sizes are those of the Swift code. */
+  .phone {
+    --pt: var(--phone-pt);
+    --text: #f5f7fa;
+    --secondary: #8e98a8;
+    --green: #30d158;
+    --key: #ffffff14;
+    position: relative;
+    width: calc(424 * var(--pt));
+    padding: calc(11 * var(--pt));
+    border-radius: calc(66 * var(--pt));
+    background: #10131a;
+    box-shadow: 0 0 0 calc(3 * var(--pt)) #8b93a1;
+    font-family: var(--font-device);
+    font-size: calc(17 * var(--pt));
+    line-height: 1.2;
+  }
+  .phone::before {
+    content: "";
+    position: absolute;
+    right: calc(-7 * var(--pt));
+    top: calc(210 * var(--pt));
+    width: calc(6 * var(--pt));
+    height: calc(100 * var(--pt));
+    border-radius: 0 calc(5 * var(--pt)) calc(5 * var(--pt)) 0;
+    background: #8b93a1;
+  }
+  .screen {
+    height: calc(874 * var(--pt));
+    padding: 0 calc(16 * var(--pt)) calc(42 * var(--pt));
+    display: flex;
+    flex-direction: column;
+    border-radius: calc(55 * var(--pt));
+    background: radial-gradient(
+        circle calc(340 * var(--pt)) at 50% 0,
+        rgb(184 255 44 / 0.14),
+        rgb(184 255 44 / 0.03) 55%,
+        transparent
+      )
+      #090b0f;
+    color: var(--text);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  svg {
+    display: block;
+  }
+  .status {
+    position: relative;
+    flex: none;
+    height: calc(66 * var(--pt));
+    padding: calc(22 * var(--pt)) calc(20 * var(--pt)) 0 calc(44 * var(--pt));
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    font-weight: 600;
+  }
+  .status svg {
+    width: calc(76 * var(--pt));
+    margin-top: calc(1 * var(--pt));
+    fill: var(--text);
+  }
+  .status .wifi,
+  .status .battery {
+    fill: none;
+    stroke: var(--text);
+    stroke-width: 2;
+  }
+  .status .battery {
+    stroke-width: 1;
+    opacity: 0.5;
+  }
+  .island {
+    position: absolute;
+    left: 50%;
+    top: calc(12 * var(--pt));
+    translate: -50% 0;
+    width: calc(124 * var(--pt));
+    height: calc(36 * var(--pt));
+    border-radius: 99px;
+    background: #000;
+  }
+  .bar {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: calc(12 * var(--pt));
+    height: calc(36 * var(--pt));
+    color: var(--secondary);
+    font-weight: 500;
+  }
+  .close {
+    display: grid;
+    place-items: center;
+    width: calc(36 * var(--pt));
+    height: calc(36 * var(--pt));
+    border-radius: 50%;
+    background: var(--key);
+    color: var(--text);
+  }
+  .close svg {
+    width: calc(21 * var(--pt));
+  }
+  .close svg,
+  .stepper svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .face {
+    flex: 1;
+    min-height: 0;
+    margin-top: calc(12 * var(--pt));
+    display: flex;
+    flex-direction: column;
+    gap: calc(12 * var(--pt));
+  }
+  .face > * {
+    flex: none;
+  }
+  .set-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: calc(22 * var(--pt));
+    font-weight: 500;
+  }
+  .accent,
+  .next-set {
+    color: var(--color-lime);
+  }
+  .heart {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: calc(9 * var(--pt));
+    font-size: calc(22 * var(--pt));
+    font-weight: 700;
+  }
+  .heart :global(svg) {
+    width: calc(20 * var(--pt));
+    fill: #ff453a;
+  }
+  .segments {
+    display: flex;
+    gap: calc(6 * var(--pt));
+    height: calc(12 * var(--pt));
+  }
+  .segments i {
+    flex: 1;
+    border-radius: calc(6 * var(--pt));
+    background: #ffffff29;
+  }
+  .segments [data-segment="done"] {
+    background: var(--color-lime);
+  }
+  .segments [data-segment="current"] {
+    background: color-mix(in srgb, var(--color-lime) 28%, transparent);
+    box-shadow: inset 0 0 0 calc(2 * var(--pt)) var(--color-lime);
+  }
+  .name {
+    font-size: calc(34 * var(--pt));
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .secondary,
+  .caption {
+    color: var(--secondary);
+    font-weight: 500;
+  }
+  .caption {
+    font-size: calc(16 * var(--pt));
+  }
+
+  .figure {
+    position: relative;
+  }
+  .face > .figure {
+    flex: 1;
+    min-height: 0;
+  }
+  .figure svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .floor {
+    stroke: rgb(255 255 255 / 0.16);
+    stroke-width: 1.5;
+  }
+  .bench,
+  .prop,
+  .pulley {
+    stroke: rgb(255 255 255 / 0.22);
+    stroke-width: 2;
+  }
+  .bench {
+    fill: rgb(255 255 255 / 0.08);
+  }
+  .pulley {
+    stroke-width: 1.6;
+  }
+  .cable {
+    stroke: var(--color-lime);
+    stroke-opacity: 0.8;
+    stroke-width: 1.8;
+  }
+  .limb,
+  .torso,
+  .head {
+    stroke: rgb(255 255 255 / 0.95);
+    stroke-width: 3.2;
+  }
+  .torso {
+    stroke-width: 3.8;
+  }
+  .limb.back {
+    stroke: rgb(255 255 255 / 0.52);
+  }
+  .limb.shoulders {
+    stroke: rgb(255 255 255 / 0.81);
+  }
+  .head {
+    fill: #090b0f;
+  }
+  .dumbbell {
+    fill: var(--color-lime);
+    stroke: var(--color-lime);
+    stroke-width: 2.2;
+  }
+  .dumbbell.far {
+    opacity: 0.72;
+  }
+  .handle,
+  .joint {
+    fill: var(--color-lime);
+  }
+  .halo {
+    fill: var(--color-lime);
+    fill-opacity: 0.24;
+  }
+
+  button {
+    border-radius: calc(6 * var(--pt));
+    background: var(--key);
+    color: var(--color-lime);
+    font-weight: 700;
+    transition: transform 0.12s, background-color 0.12s;
+  }
+  button:hover {
+    background: #ffffff24;
+  }
+  button:active {
+    transform: scale(0.97);
+  }
+  button[aria-disabled="true"] {
+    background: var(--key);
+    opacity: 0.35;
+    transform: none;
+    cursor: default;
+  }
+  button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+    border-radius: calc(6 * var(--pt));
+  }
+  .stepper {
+    --largest: calc(72 * var(--pt));
+    --space: calc(202 * var(--pt));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: calc(86 * var(--pt));
+  }
+  .stepper button {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: calc(72 * var(--pt));
+    height: calc(72 * var(--pt));
+  }
+  .stepper svg {
+    width: calc(29 * var(--pt));
+  }
+  /* As in the app, a long unit and a long number become smaller. 0.57em is more than the width of one character, so that
+     there is space before the unit. */
+  .stepper p {
+    --unit-size: min(calc(22 * var(--pt)), calc(180 * var(--pt)) / var(--characters, 4));
+  }
+  .stepper b {
+    font-size: min(
+      var(--largest),
+      (var(--space) - var(--characters, 4) * 0.57 * var(--unit-size)) / var(--width, 1)
+    );
+    line-height: 1;
+  }
+  .stepper span {
+    color: var(--secondary);
+    font-size: var(--unit-size);
+    font-weight: 600;
+  }
+  .primary {
+    height: calc(76 * var(--pt));
+    background: var(--color-lime);
+    color: #0b0f05;
+    font-size: calc(26 * var(--pt));
+  }
+  .primary:hover {
+    background: #d0ff74;
+  }
+
+  .rest-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: calc(92 * var(--pt));
+  }
+  .clock {
+    font-size: calc(80 * var(--pt));
+    letter-spacing: calc(-2 * var(--pt));
+    line-height: 1;
+  }
+  .rest-state {
+    color: var(--color-lime);
+    font-size: calc(26 * var(--pt));
+    font-weight: 700;
+    text-align: right;
+  }
+  [data-is-ready] :is(.clock, .rest-state) {
+    color: var(--green);
+  }
+  .progress {
+    height: calc(8 * var(--pt));
+    border-radius: 99px;
+    background: #ffffff1f;
+    overflow: hidden;
+  }
+  .progress i {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: 99px;
+    background: var(--color-lime);
+  }
+  [data-is-ready] .progress i {
+    background: var(--green);
+  }
+  .efforts {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .efforts > div {
+    display: flex;
+    gap: calc(8 * var(--pt));
+  }
+  .efforts button {
+    min-width: calc(110 * var(--pt));
+    height: calc(52 * var(--pt));
+    font-size: calc(20 * var(--pt));
+  }
+  .efforts button[aria-pressed="true"] {
+    background: color-mix(in srgb, var(--color-lime) 20%, transparent);
+    box-shadow: inset 0 0 0 calc(2 * var(--pt)) var(--color-lime);
+  }
+  .efforts[data-is-last-set] {
+    display: grid;
+    justify-content: stretch;
+    gap: calc(6 * var(--pt));
+  }
+  /* The app has a note button to the right of the question, and this is the width that is left. */
+  .efforts[data-is-last-set] .caption {
+    max-width: calc(254 * var(--pt));
+    color: var(--text);
+    white-space: normal;
+  }
+  .efforts[data-is-last-set] button {
+    flex: 1;
+  }
+  .face > .setup {
+    flex: 1;
+  }
+  .setup {
+    min-height: 0;
+    padding: calc(12 * var(--pt));
+    display: flex;
+    flex-direction: column;
+    gap: calc(8 * var(--pt));
+    border-radius: calc(6 * var(--pt));
+    background: rgb(21 25 34 / 0.84);
+    box-shadow: inset 0 0 0 calc(1 * var(--pt)) #ffffff1a;
+  }
+  .next-set {
+    font-weight: 500;
+  }
+  .next-name {
+    font-size: calc(26 * var(--pt));
+    font-weight: 700;
+  }
+  .plan {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: calc(130 * var(--pt)) 1fr;
+    align-items: center;
+    gap: calc(12 * var(--pt));
+  }
+  .plan .figure {
+    height: 100%;
+    border-radius: calc(6 * var(--pt));
+    background: #ffffff0d;
+  }
+  .plan .caption {
+    white-space: normal;
+  }
+  .target {
+    font-size: calc(28 * var(--pt));
+    font-weight: 700;
+  }
+  .setup .stepper {
+    --largest: calc(60 * var(--pt));
+    --space: calc(178 * var(--pt));
+    height: calc(72 * var(--pt));
+  }
+</style>

@@ -1,0 +1,32 @@
+---
+import { lineStyle } from "../data/line-style";
+import { contact } from "../data/site";
+---
+<footer class="wrap" id="contact">
+  <h2 class="title">Get in touch</h2>
+  <div class="@container"><a class="display-line mail" style={lineStyle({ em: contact.emailEm })} href={`mailto:${contact.email}`}>{contact.email}</a></div>
+  <a class="linkedin" href={contact.linkedIn}>LinkedIn</a>
+</footer>
+
+<style>
+  footer {
+    padding-block: var(--between) clamp(6rem, 8vw, 8rem);
+  }
+  .mail {
+    line-height: 1.15;
+    margin-top: 0.2em;
+    text-decoration: none;
+  }
+  .mail:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 0.06em;
+    text-underline-offset: 0.12em;
+  }
+  .linkedin {
+    display: inline-block;
+    font-weight: 600;
+    font-size: var(--text-large);
+    padding-block: 0.6rem;
+    margin-top: 1rem;
+  }
+</style>

@@ -1,0 +1,997 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christian Vilen, full-stack developer</title>
+<meta name="description" content="I take products from idea to release. Try a small working piece of each one.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sky: #7cc6f7;
+  --ink: #0a1f44;
+  --paper: #ffffff;
+  --lime: #b8ff2e;
+  --night: #0c0f14;
+  --berry: #b4233c;
+  --page-font: "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --device-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  --gutter: clamp(20px, 5vw, 80px);
+  --gap: clamp(28px, 4vw, 64px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--sky);
+  color: var(--ink);
+  font: 400 1.1875rem/1.5 var(--page-font);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; touch-action: manipulation; }
+a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 2px; }
+a:hover { text-decoration-thickness: 4px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+.sr {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.skip { position: absolute; left: var(--gutter); top: -80px; z-index: 9; background: var(--ink); color: #fff; padding: 12px 16px; }
+.skip:focus { top: 12px; }
+
+.wrap { max-width: 1440px; margin-inline: auto; padding-inline: var(--gutter); }
+h1, h2 { font-weight: 700; letter-spacing: -0.045em; line-height: 0.92; }
+h2 { font-size: clamp(3.5rem, 8.2vw, 7.5rem); margin-left: -0.04em; }
+.lead { font-size: clamp(1.1875rem, 1.65vw, 1.5rem); line-height: 1.4; max-width: 33em; text-wrap: pretty; }
+.facts { margin-top: 0.8em; max-width: 36em; text-wrap: pretty; }
+.links { display: flex; flex-wrap: wrap; gap: 4px 26px; margin-top: 18px; font-weight: 600; }
+.links a { display: inline-block; padding-block: 8px; }
+.links a:first-child { font-weight: 700; }
+
+/* Opening */
+.opening {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: clamp(24px, 5vw, 90px);
+  min-height: max(680px, min(100svh, 940px));
+}
+.site-head { padding-top: 28px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 36px; }
+.site-head > a { font-weight: 700; font-size: 1.25rem; text-decoration: none; }
+.site-head ul { display: flex; flex-wrap: wrap; gap: 0 22px; }
+.site-head li a { display: inline-block; padding-block: 8px; text-decoration-color: transparent; }
+.site-head li a:hover { text-decoration-color: currentColor; }
+.opening-left { display: flex; flex-direction: column; }
+.pitch { margin-block: auto; padding-block: 40px 72px; }
+h1 { font-size: clamp(3.4rem, 8.6vw, 8.25rem); margin-left: -0.04em; text-wrap: balance; }
+.pitch .lead { margin-top: 32px; max-width: 27em; }
+
+/* Watch. Every size is in em, so font-size on .watch scales the whole object. */
+.watch {
+  position: relative;
+  font: 400 17.5px/1.25 var(--device-font);
+  width: 23.6em;
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+}
+.strap { position: absolute; left: 50%; translate: -50% 0; width: 16.6em; background: #fff; }
+.strap-top { top: 0; bottom: calc(50% + 11.6em); border-radius: 0 0 2.6em 2.6em; }
+.strap-end { top: calc(50% + 11.6em); bottom: 1.4em; border-radius: 2.6em 2.6em 6em 6em; }
+.strap-end::after {
+  content: ""; position: absolute; left: 50%; top: 6.2em; translate: -50% 0;
+  width: 1.15em; height: 1.15em; border-radius: 50%; background: var(--sky);
+  box-shadow: 0 2.7em var(--sky);
+}
+.case {
+  position: relative;
+  width: 21.8em;
+  padding: 0.55em;
+  border-radius: 5.1em;
+  background: linear-gradient(100deg, #dfe3e9, #a9b2be 45%, #ced4dc);
+}
+.case::before, .case::after { content: ""; position: absolute; z-index: -1; background: #9aa3b0; }
+.case::before { right: -0.72em; top: 5.4em; width: 1.3em; height: 4.1em; border-radius: 0.5em; background: repeating-linear-gradient(#7d8794 0 0.13em, #b7bfc9 0.13em 0.3em); }
+.case::after { right: -0.2em; top: 13em; width: 0.8em; height: 5.2em; border-radius: 0.4em; }
+.screen {
+  position: relative;
+  height: 24.6em;
+  padding: 1.75em 1.35em 1.3em;
+  border-radius: 4.55em;
+  background: #000;
+  color: #fff;
+}
+.face { height: 100%; display: flex; flex-direction: column; }
+.face-top { display: flex; justify-content: space-between; align-items: baseline; padding: 0 1.9em; color: #b3b8c2; font-weight: 500; }
+.face-top b { color: #fff; font-weight: 600; }
+.exercise { font-size: 1.38em; font-weight: 700; line-height: 1.12; letter-spacing: -0.01em; }
+.watch button { border-radius: 0.8em; font-weight: 700; transition: transform 0.12s, background-color 0.12s; }
+.watch button:active { transform: scale(0.96); }
+.watch :focus-visible { outline-color: #fff; outline-offset: 2px; border-radius: 0.8em; }
+.go { background: var(--lime); color: #0c1400; min-height: 3.3em; font-size: 1.2em; width: 100%; margin-top: auto; }
+.watch .go { border-radius: 0.9em 0.9em 2.4em 2.4em; }
+.go:hover { background: #d0ff74; }
+
+.ready .exercise { margin-top: 0.72em; font-size: 1.75em; }
+.target { display: flex; gap: 1.6em; margin-top: 1.1em; }
+.target dt { color: #b3b8c2; }
+.target dd { font-size: 2.15em; font-weight: 700; line-height: 1.05; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.unit { font-size: 0.48em; font-weight: 600; letter-spacing: 0; color: #b3b8c2; }
+
+.last { margin-top: 1em; padding-top: 0.8em; border-top: 1px solid #2b2f37; color: #b3b8c2; font-size: 1.05em; }
+
+.steppers { flex: 1; display: grid; grid-auto-rows: 1fr; gap: 0.55em; margin-block: 0.8em 0.9em; }
+.stepper { display: grid; grid-template-columns: 4.9em 1fr 4.9em; align-items: center; text-align: center; }
+.stepper button { height: 100%; background: #23272f; color: var(--lime); display: grid; place-items: center; }
+.stepper button:hover { background: #343a45; }
+.stepper svg { width: 1.6em; height: 1.6em; }
+.stepper output { font-size: 2.7em; font-weight: 700; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.clock { display: flex; justify-content: space-between; align-items: baseline; padding: 0 0.6em; margin-top: 0.1em; }
+.clock [role="timer"] { font-size: 4.7em; font-weight: 700; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.clock span { color: var(--lime); font-weight: 700; font-size: 1.25em; }
+.bar { height: 0.5em; border-radius: 1em; background: #2b2f37; overflow: hidden; margin: 0.65em 0.4em 1em; }
+.bar i { display: block; height: 100%; width: 100%; border-radius: 1em; background: var(--lime); transform-origin: left; }
+.next { padding-inline: 0.4em; color: #b3b8c2; }
+.next b { display: block; color: #fff; font-size: 1.45em; margin-block: 0.1em; }
+.next strong { color: #fff; font-weight: 600; font-size: 1.1em; }
+
+.finished .exercise { margin-top: 0.5em; padding-left: 0.3em; font-size: 1.6em; }
+.set-log { margin-top: 0.8em; }
+.set-log li { display: flex; justify-content: space-between; padding: 0.46em 0.4em; border-top: 1px solid #2b2f37; font-size: 1.12em; font-weight: 600; font-variant-numeric: tabular-nums; }
+.set-log span { color: #b3b8c2; font-weight: 500; }
+
+/* Project sections */
+.project { padding-top: clamp(96px, 13vw, 190px); }
+
+/* Mysli */
+.mysli-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 20px var(--gap); align-items: start; }
+.window {
+  margin-top: clamp(32px, 4vw, 56px);
+  background: var(--paper);
+  border-radius: 14px;
+  overflow: clip;
+  font: 400 1.0625rem/1.5 var(--device-font);
+  color: #1f2630;
+}
+.window-bar { display: flex; align-items: center; gap: 10px; padding: 12px 20px; background: #e8eef4; font-weight: 600; }
+.window-bar img { width: 26px; height: 26px; }
+.window-bar span { margin-left: auto; font-weight: 400; color: #4b5666; font-size: 0.9375rem; }
+.panes { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.3fr) minmax(0, 0.85fr); }
+.pane { padding: 26px 28px 28px; min-width: 0; }
+.pane + .pane { border-left: 1px solid #dbe3eb; }
+.pane h3 { font-size: 1.0625rem; font-weight: 650; margin-bottom: 14px; }
+.transcript { display: grid; gap: 13px; }
+.transcript b { display: block; font-size: 0.875rem; font-weight: 600; color: #4b5666; }
+.window button { border-radius: 8px; padding: 11px 18px; font-weight: 600; min-height: 46px; transition: transform 0.12s, background-color 0.12s; }
+.window button:active { transform: translateY(2px); }
+.primary { background: var(--berry); color: #fff; }
+.primary:hover { background: #8f1a2e; }
+.secondary { background: #e8eef4; color: #1f2630; }
+.secondary:hover { background: #d5dfe9; }
+.stage { display: grid; height: 100%; }
+.stage > * { grid-area: 1 / 1; min-width: 0; }
+.stage > .off { visibility: hidden; }
+.empty { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 18px; }
+.empty p { font-size: 1.375rem; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em; max-width: 17em; }
+.window .empty button { font-size: 1.125rem; padding: 14px 24px; }
+.summary { display: flex; flex-direction: column; }
+.summary > p { font-size: 1.0625rem; }
+.summary h4 { margin: 20px 0 6px; font-size: 0.9375rem; font-weight: 650; }
+.actions li { display: grid; grid-template-columns: 4em 1fr; padding: 9px 0; border-top: 1px solid #dbe3eb; }
+.actions b { font-weight: 600; color: var(--berry); }
+.decide { margin-top: auto; padding-top: 22px; }
+.decide p { margin-bottom: 12px; font-weight: 500; }
+.decide div { display: flex; flex-wrap: wrap; gap: 10px; }
+.notes { background: #f5f8fb; }
+.files { display: grid; gap: 4px; }
+.files li { display: grid; grid-template-columns: 18px 1fr; gap: 10px; align-items: start; padding: 8px 10px; margin-inline: -10px; border-radius: 8px; overflow-wrap: anywhere; line-height: 1.35; }
+.files svg { width: 18px; height: 20px; }
+.files small { display: block; font-size: 0.875rem; color: #4b5666; margin-top: 3px; }
+.files .new { outline: 2px dashed transparent; outline-offset: -2px; transition: background-color 0.25s; }
+.files .new[data-state="waiting"] { outline-color: #8291a3; }
+.files .new[data-state="saved"] { background: #ffd873; }
+.files .new[data-state="saved"] small { color: #453200; }
+
+/* Swolemate */
+.swole { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 44px var(--gap); align-items: start; }
+.swole h2 { grid-column: 1 / -1; }
+.program { margin-top: 40px; border-top: 3px solid var(--ink); }
+.program-title { display: flex; justify-content: space-between; padding-block: 12px 4px; font-weight: 600; }
+.program dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-block: 6px; }
+.program dd { font-size: clamp(2rem, 3.2vw, 2.9rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1.1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.program dd.changed { background: var(--lime); padding-inline: 0.22em; margin-right: -0.22em; }
+.watch-note { margin-top: 14px; max-width: 34em; }
+.sheet {
+  background: var(--night);
+  color: #f4f6fa;
+  border-radius: 34px;
+  padding: clamp(22px, 3vw, 40px);
+  font: 400 1.0625rem/1.45 var(--device-font);
+}
+.sheet h3 { font-size: clamp(1.5rem, 2.2vw, 2rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+.sheet-intro { margin-top: 8px; color: #b3bac8; max-width: 36em; }
+.changes { margin-top: 22px; }
+.changes li { border-top: 1px solid #333945; }
+.changes label { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 20px; align-items: center; padding-block: 18px; cursor: pointer; }
+.change-name { font-weight: 600; }
+.values { display: block; font-size: clamp(1.4rem, 2.1vw, 1.875rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; margin-block: 2px 3px; }
+.values s { color: #98a1b1; font-weight: 500; margin-right: 0.4em; text-decoration-thickness: 2px; }
+.values ins { text-decoration: none; }
+.why { color: #b3bac8; font-size: 1rem; }
+.changes input {
+  appearance: none; flex: none; margin: 0; width: 62px; height: 36px; border-radius: 18px;
+  background: #474e5b; position: relative; cursor: pointer; transition: background-color 0.18s;
+}
+.changes input::before { content: ""; position: absolute; top: 4px; left: 4px; width: 28px; height: 28px; border-radius: 50%; background: #fff; transition: transform 0.18s; }
+.changes input:checked { background: var(--lime); }
+.changes input:checked::before { transform: translateX(26px); background: var(--night); }
+.changes input:disabled, .changes label:has(:disabled) { cursor: default; }
+.changes label:not(:has(:checked)) .values ins { color: #98a1b1; font-weight: 500; }
+.sheet :focus-visible { outline-color: #fff; border-radius: 18px; }
+.sheet-foot { border-top: 1px solid #333945; padding-top: 20px; }
+.sheet-foot p { margin-bottom: 14px; font-weight: 500; }
+.sheet-foot div { display: flex; flex-wrap: wrap; gap: 12px; }
+.sheet-foot button { flex: 1 1 12em; min-height: 58px; border-radius: 14px; font-weight: 700; font-size: 1.125rem; background: #2a303b; transition: transform 0.12s, background-color 0.12s; }
+.sheet-foot button:hover { background: #3a4250; }
+.sheet-foot button:active { transform: scale(0.98); }
+.sheet-foot .apply { background: var(--lime); color: #0c1400; }
+.sheet-foot .apply:hover { background: #d0ff74; }
+.sheet-foot .apply:disabled { background: #2a303b; color: #a3abb9; cursor: not-allowed; }
+
+/* Motori and Rekku share two rows, so that both pieces start on the same line. */
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) 348px; grid-template-rows: auto auto; column-gap: clamp(40px, 8vw, 130px); }
+.pair > article { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 36px; }
+.pair h2 { font-size: clamp(3rem, 5.4vw, 5rem); }
+.pair .lead { margin-top: 18px; font-size: 1.1875rem; line-height: 1.45; }
+
+.market { background: #f5f5ef; color: #14181a; border-radius: 3px; padding: clamp(18px, 2.4vw, 32px); font-family: var(--device-font); font-size: 1rem; align-self: start; }
+.market-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.market-top img { height: 38px; width: auto; }
+.lang { display: flex; }
+.lang button { background: none; padding: 10px 12px; min-height: 44px; font-weight: 600; }
+.lang [aria-pressed="true"] { box-shadow: inset 0 -4px #14181a; }
+.filters { display: grid; grid-template-columns: auto minmax(180px, 1fr); gap: 16px 36px; align-items: center; margin-top: 18px; }
+.types { display: flex; flex-wrap: wrap; border: 2px solid #14181a; width: fit-content; }
+.types label { position: relative; padding: 9px 13px; font-weight: 600; cursor: pointer; min-height: 42px; }
+.types label + label { border-left: 2px solid #14181a; }
+.types input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.types label:hover { background: #e2e3d8; }
+.types label:has(:checked) { background: #c4f526; }
+.types label:has(:focus-visible) { outline: 3px solid #14181a; outline-offset: 3px; z-index: 1; }
+.price label { display: flex; justify-content: space-between; gap: 10px; font-weight: 600; }
+.price output { font-variant-numeric: tabular-nums; }
+.price input { appearance: none; display: block; width: 100%; height: 30px; margin: 0; background: linear-gradient(#14181a, #14181a) center / 100% 4px no-repeat; cursor: pointer; }
+.price input::-webkit-slider-thumb { appearance: none; width: 28px; height: 28px; border-radius: 50%; background: #c4f526; border: 4px solid #14181a; }
+.price input::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: #c4f526; border: 4px solid #14181a; }
+.count { margin-top: 18px; font-weight: 600; }
+.count span { font-weight: 400; }
+.listings { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 18px; margin-top: 12px; align-content: start; }
+.photo { aspect-ratio: 16 / 10; background-color: #ccd; background-repeat: no-repeat; }
+.listings b { display: block; margin-top: 10px; font-size: 1.375rem; font-weight: 750; letter-spacing: -0.02em; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.listings small { display: block; font-size: 0.9375rem; color: #4c5355; }
+.nothing { padding-block: 24px; font-size: 1.125rem; }
+.nothing button { display: block; margin-top: 14px; background: #14181a; color: #fff; font-weight: 600; padding: 12px 20px; border-radius: 3px; }
+
+.phone {
+  position: relative; width: 348px; height: 716px; max-width: 100%;
+  border: 11px solid #12141c; border-radius: 58px; background: #292c3c; color: #c6d0f5;
+  font: 400 1rem/1.4 var(--device-font); overflow: hidden;
+  display: flex; flex-direction: column;
+}
+.phone-top { display: flex; justify-content: space-between; align-items: center; padding: 14px 26px 0 32px; font-weight: 600; }
+.phone-top i { width: 25px; height: 12px; border-radius: 4px; background: #a6d189; }
+.phone-top::before { content: ""; order: 1; width: 92px; height: 27px; border-radius: 14px; background: #12141c; }
+.phone-top span { order: 0; } .phone-top i { order: 2; }
+.phone h3 { margin: 26px 20px 4px; font-size: 1.75rem; letter-spacing: -0.02em; line-height: 1.2; }
+.need { margin-inline: 20px; color: #e5c890; font-weight: 500; }
+.need[data-clear="true"] { color: #81c8be; }
+.agents { margin: 18px 20px 0; }
+.agents li { display: grid; grid-template-columns: 22px 1fr; gap: 12px; padding-block: 11px; border-top: 1px solid #434861; }
+.agents b { display: block; font-weight: 600; line-height: 1.3; }
+.agents small { font-size: 0.9375rem; color: #b0b8d8; }
+.dot { width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; border: 3px solid #a6d189; border-right-color: transparent; }
+[data-state="needs"] .dot { border: 0; background: #e5c890; color: #292c3c; }
+[data-state="needs"] .dot::before { content: "!"; display: grid; place-items: center; height: 100%; font-weight: 800; }
+[data-state="needs"] small { color: #e5c890; }
+[data-state="done"] .dot { border: 2.5px solid #81c8be; }
+[data-state="done"] .dot::before { content: ""; display: block; width: 5px; height: 9px; margin: 2px 0 0 6px; border: solid #81c8be; border-width: 0 2.5px 2.5px 0; rotate: 42deg; }
+[data-state="stopped"] .dot { border: 2.5px solid #e78284; }
+[data-state="stopped"] .dot::before { content: ""; display: block; width: 7px; height: 7px; margin: 5px; background: #e78284; }
+[data-state="stopped"] small { color: #ee999a; }
+.just-allowed .dot { animation: turn 0.9s linear infinite; }
+@keyframes turn { to { rotate: 360deg; } }
+.approval { margin-top: auto; background: #363a4f; border-radius: 26px 26px 0 0; padding: 20px 18px 24px; display: grid; gap: 10px; transition: transform 0.32s cubic-bezier(.3,.8,.3,1), visibility 0.32s; }
+.approval.away { transform: translateY(100%); visibility: hidden; position: absolute; inset: auto 0 0; }
+.approval p { line-height: 1.35; }
+.approval p b { font-size: 1.125rem; }
+.approval code { display: block; padding: 10px 12px; border-radius: 9px; background: #232634; font: 0.9375rem/1.4 ui-monospace, "SF Mono", Menlo, monospace; }
+.phone button { min-height: 50px; border-radius: 13px; font-weight: 650; transition: transform 0.12s, background-color 0.12s; }
+.phone button:active { transform: scale(0.97); }
+.phone :focus-visible { outline-color: #fff; border-radius: 13px; }
+.allow { background: #8caaee; color: #1b1f30; }
+.allow:hover { background: #a9c0f5; }
+.deny { background: #292c3c; color: #ee999a; }
+.deny:hover { background: #1f2230; }
+.again { margin: auto 20px 26px; background: #414559; color: #dfe6ff; }
+.again:hover { background: #51576d; }
+
+/* About and contact */
+.about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px var(--gap); }
+.about h2 { font-size: clamp(3rem, 5.4vw, 5rem); }
+.about-text { font-size: clamp(1.375rem, 2.3vw, 2.125rem); line-height: 1.3; letter-spacing: -0.015em; display: grid; gap: 0.9em; text-wrap: pretty; }
+.contact { padding-block: clamp(96px, 12vw, 170px) 40px; }
+.contact h2 { font-size: clamp(3rem, 5.4vw, 5rem); }
+.mail { display: inline-block; margin-top: 26px; font-size: clamp(1.7rem, 7.4vw, 6.75rem); font-weight: 700; letter-spacing: -0.045em; line-height: 1.1; text-decoration-thickness: 0.06em; text-underline-offset: 0.12em; }
+.mail:hover { text-decoration-thickness: 0.1em; }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px 40px; margin-top: 44px; }
+.foot a { font-weight: 700; font-size: 1.375rem; padding-block: 8px; }
+
+@media (max-width: 1180px) {
+  .watch { font-size: 15.5px; }
+  .panes { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+  .pane.notes { grid-column: 1 / -1; border-left: 0; border-top: 1px solid #dbe3eb; }
+  .files { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 24px; }
+  .filters { grid-template-columns: minmax(0, 1fr); }
+  .pair { column-gap: 44px; }
+}
+@media (max-width: 900px) {
+  .mysli-head, .swole, .about { grid-template-columns: minmax(0, 1fr); }
+  .pair { display: block; }
+  .pair > article { display: block; }
+  .pair > article + article { margin-top: clamp(96px, 13vw, 190px); }
+  .market, .phone { margin-top: 32px; }
+}
+@media (max-width: 760px) {
+  body { font-size: 1.125rem; }
+  .opening { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .site-head { padding-top: 16px; gap: 0 18px; }
+  .site-head ul { gap: 0 16px; font-size: 1.0625rem; }
+  .pitch { padding-block: 22px 0; }
+  h1 { font-size: clamp(3rem, 14.6vw, 5.5rem); }
+  .pitch .lead { margin-top: 16px; font-size: 1.125rem; }
+  .watch { font-size: min(15.5px, 3.75vw); margin-inline: auto; padding-block: 3.6em 5em; }
+  .strap-top { top: 1.4em; bottom: auto; height: 6em; border-radius: 1.4em 1.4em 0 0; }
+  .strap-end { top: auto; bottom: 0; height: 9em; border-radius: 0 0 5em 5em; }
+  .strap-end::after { top: auto; bottom: 1.6em; box-shadow: none; }
+  .panes { grid-template-columns: minmax(0, 1fr); }
+  .pane { padding: 22px 20px; }
+  .stage > .off { display: none; }
+  .empty { padding-block: 14px; }
+  .pane + .pane { border-left: 0; border-top: 1px solid #dbe3eb; }
+  .files { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .window-bar { padding-inline: 16px; }
+  .sheet { margin-inline: -8px; border-radius: 28px; }
+  .market { margin-inline: -8px; }
+  .listings { gap: 18px 12px; }
+  .listings b { font-size: 1.1875rem; }
+  .types label { padding-inline: 10px; font-size: 0.9375rem; }
+  .phone { margin-inline: auto; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .writing > * { animation: write 0.28s ease-out both; }
+  .writing > :nth-child(2) { animation-delay: 0.25s; }
+  .writing > :nth-child(3) { animation-delay: 0.45s; }
+  .writing > :nth-child(4) { animation-delay: 0.6s; }
+  .writing > :nth-child(5) { animation-delay: 0.95s; }
+  @keyframes write { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#mysli">Skip to the projects</a>
+
+<div class="opening wrap" id="top">
+  <div class="opening-left">
+    <header class="site-head">
+      <a href="#top">Christian Vilen</a>
+      <nav aria-label="Sections">
+        <ul>
+          <li><a href="#mysli">Mysli</a></li>
+          <li><a href="#swolemate">Swolemate</a></li>
+          <li><a href="#motori">Motori</a></li>
+          <li><a href="#rekku">Rekku</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+    <div class="pitch">
+      <h1>I take products from idea to release.</h1>
+      <p class="lead">I’m a full-stack developer at Reaktor. These are four products I made, and you can try a piece of each one here.</p>
+    </div>
+  </div>
+
+  <section class="watch" id="watch" aria-label="Swolemate on a watch, working demo">
+    <div class="strap strap-top"></div>
+    <div class="strap strap-end"></div>
+    <div class="case">
+      <div class="screen">
+        <div class="face ready" data-face="ready">
+          <p class="face-top"><b>Day B</b><span>Set 1/3</span></p>
+          <p class="exercise">Dumbbell overhead press</p>
+          <dl class="target">
+            <div><dt>Per hand</dt><dd><span data-weight>10</span> <span class="unit">kg</span></dd></div>
+            <div><dt>Reps</dt><dd>8–10</dd></div>
+          </dl>
+          <p class="last">Last time 10 kg × 10</p>
+          <button class="go" type="button" data-act="start">Start now</button>
+        </div>
+
+        <div class="face" data-face="log" hidden>
+          <p class="face-top"><b>Overhead press</b><span data-set></span></p>
+          <div class="steppers">
+            <div class="stepper" role="group" aria-label="Weight per hand">
+              <button type="button" data-step="weight" data-by="-1" aria-label="1 kilogram less"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></button>
+              <output><span data-weight>10</span> <span class="unit">kg</span></output>
+              <button type="button" data-step="weight" data-by="1" aria-label="1 kilogram more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></button>
+            </div>
+            <div class="stepper" role="group" aria-label="Reps">
+              <button type="button" data-step="reps" data-by="-1" aria-label="1 rep less"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></button>
+              <output><span data-reps>10</span> <span class="unit">reps</span></output>
+              <button type="button" data-step="reps" data-by="1" aria-label="1 rep more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></button>
+            </div>
+          </div>
+          <button class="go" type="button" data-act="done">Done</button>
+        </div>
+
+        <div class="face" data-face="rest" hidden>
+          <p class="face-top"><b data-logged></b><span data-set></span></p>
+          <p class="clock"><b role="timer" aria-label="Rest time left" data-clock>1:30</b><span data-rest-word>Rest</span></p>
+          <div class="bar"><i data-bar></i></div>
+          <p class="next">Next set<b>Overhead press</b><strong><span data-weight>10</span> kg, 8–10 reps</strong></p>
+          <button class="go" type="button" data-act="start">Start now</button>
+        </div>
+
+        <div class="face finished" data-face="finished" hidden>
+          <p class="face-top"><b>Day B</b><span>Done</span></p>
+          <p class="exercise">Three sets logged</p>
+          <ul class="set-log" data-set-log></ul>
+          <button class="go" type="button" data-act="again">Start again</button>
+        </div>
+      </div>
+    </div>
+    <p class="sr" aria-live="polite" data-watch-status></p>
+  </section>
+</div>
+
+<main>
+  <article class="project wrap" id="mysli">
+    <div class="mysli-head">
+      <h2>Mysli</h2>
+      <div>
+        <p class="lead">A Mac app that records and transcribes your calls on the Mac. The AI tool you chose writes the summary, and nothing goes to your notes until you approve it.</p>
+        <p class="facts">It also does dictation, screenshots, clipboard history, and more. The name is Finnish for muesli: many small things in one bowl. Written in Swift, free and open source.</p>
+        <p class="links">
+          <a href="#" data-soon>Read the case<span class="sr"> about Mysli</span></a>
+          <a href="https://getmysli.app">getmysli.app</a>
+          <a href="https://github.com/ChristianVilen/mysli">Code on GitHub<span class="sr">, Mysli</span></a>
+        </p>
+      </div>
+    </div>
+
+    <section class="window" aria-label="Mysli meeting, working demo" data-mysli>
+      <div class="window-bar"><img src="../assets/mysli.svg" alt="">Release planning<span>Sample meeting</span></div>
+      <div class="panes">
+        <div class="pane">
+          <h3>Transcript</h3>
+          <ol class="transcript">
+            <li><b>Aino</b>The new export works, but the help page still shows the old one.</li>
+            <li><b>Leo</b>Then we should not release on Tuesday.</li>
+            <li><b>You</b>Can we do Thursday? I can write the help page tomorrow.</li>
+            <li><b>Aino</b>Thursday is fine. I will test the export with a big file before that.</li>
+            <li><b>Leo</b>Good. I will tell support about the new date.</li>
+          </ol>
+        </div>
+        <div class="pane">
+          <div class="stage">
+            <div class="empty" data-empty>
+              <p>The call has ended and the transcript is ready. Next, a short summary with action items.</p>
+              <button type="button" class="primary" data-write>Write summary</button>
+            </div>
+            <div class="summary off" data-summary>
+              <h3>Summary</h3>
+              <p>The release moves from Tuesday to Thursday, because the help page still shows the old export.</p>
+              <h4>Action items</h4>
+              <ul class="actions">
+                <li><b>You</b>Write the help page tomorrow</li>
+                <li><b>Aino</b>Test the export with a big file</li>
+                <li><b>Leo</b>Tell support about the new date</li>
+              </ul>
+              <div class="decide">
+                <p data-decide-text>This is a draft. It is not in your notes yet.</p>
+                <div>
+                  <button type="button" class="primary" data-approve>Approve and save</button>
+                  <button type="button" class="secondary" data-discard>Discard</button>
+                  <button type="button" class="secondary" data-mysli-again hidden>Start again</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="pane notes">
+          <h3>Your notes</h3>
+          <ul class="files">
+            <li><svg viewBox="0 0 18 20" aria-hidden="true"><path d="M2 1h9l5 5v13H2z" fill="none" stroke="#4b5666" stroke-width="1.6"/></svg><span>Export project.md</span></li>
+            <li><svg viewBox="0 0 18 20" aria-hidden="true"><path d="M2 1h9l5 5v13H2z" fill="none" stroke="#4b5666" stroke-width="1.6"/></svg><span>Support contacts.md</span></li>
+            <li class="new" data-new hidden><svg viewBox="0 0 18 20" aria-hidden="true"><path d="M2 1h9l5 5v13H2z" fill="none" stroke="#4b5666" stroke-width="1.6"/></svg><span>Release planning.md<small data-new-text></small></span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="sr" aria-live="polite" data-mysli-status></p>
+    </section>
+  </article>
+
+  <article class="project wrap swole" id="swolemate">
+    <h2>Swolemate</h2>
+    <div>
+      <p class="lead">The watch at the top is from this app, a gym tracker for Apple Watch and iPhone. You log each set on your wrist, so the phone can stay in the bag.</p>
+      <p class="facts">Your training data goes to your own iCloud Drive, where Claude can suggest changes to the program. This is a personal project, written in Swift with HealthKit. The code is not public yet.</p>
+      <p class="links"><a href="#" data-soon>Read the case<span class="sr"> about Swolemate</span></a></p>
+
+      <div class="program">
+        <p class="program-title"><span>Your program, day B</span><span data-revision>Version 4</span></p>
+        <dl>
+          <div><dt>Overhead press, per hand</dt><dd data-program="weight">10 kg</dd></div>
+          <div><dt>Rest between sets</dt><dd data-program="rest">90 s</dd></div>
+          <div><dt>Lat pulldown</dt><dd data-program="lat">45 kg</dd></div>
+        </dl>
+        <p class="watch-note"><span data-watch-note>The watch uses this program. Sets that you log there show up here.</span> <a href="#watch">Go to the watch</a></p>
+      </div>
+    </div>
+
+    <section class="sheet" aria-label="Program changes from Claude, working demo" data-sheet>
+      <h3>Claude suggests three changes</h3>
+      <p class="sheet-intro">Turn off the ones you do not want. The data is a sample.</p>
+      <ul class="changes">
+        <li><label>
+          <span><span class="change-name">Overhead press, per hand</span>
+            <span class="values"><s>10 kg</s><ins>11 kg</ins></span>
+            <span class="why">You did 10 reps in all three sets, with 2 left.</span></span>
+          <input type="checkbox" role="switch" checked data-change="weight" aria-label="Overhead press, per hand, 10 to 11 kilograms">
+        </label></li>
+        <li><label>
+          <span><span class="change-name">Rest between sets</span>
+            <span class="values"><s>90 s</s><ins>105 s</ins></span>
+            <span class="why">A heavier press needs a little more rest.</span></span>
+          <input type="checkbox" role="switch" checked data-change="rest" aria-label="Rest between sets, 90 to 105 seconds">
+        </label></li>
+        <li><label>
+          <span><span class="change-name">Lat pulldown</span>
+            <span class="values"><s>45 kg</s><ins>50 kg</ins></span>
+            <span class="why">This is a larger jump, so look at it first.</span></span>
+          <input type="checkbox" role="switch" checked data-change="lat" aria-label="Lat pulldown, 45 to 50 kilograms">
+        </label></li>
+      </ul>
+      <div class="sheet-foot">
+        <p aria-live="polite" data-sheet-text>Nothing changes until you press Apply.</p>
+        <div>
+          <button type="button" data-reject>Reject all</button>
+          <button type="button" class="apply" data-apply>Apply 3 changes</button>
+          <button type="button" data-sheet-again hidden>Start again</button>
+        </div>
+      </div>
+    </section>
+  </article>
+
+  <div class="project wrap pair">
+    <article id="motori">
+      <div>
+        <h2>Motori</h2>
+        <p class="lead">A marketplace for motorcycles, riding gear, and parts in Finland, in Finnish and English. Built with React 19, TanStack Start, and Postgres, and open source.</p>
+        <p class="links">
+          <a href="#" data-soon>Read the case<span class="sr"> about Motori</span></a>
+          <a href="https://motori.fi">motori.fi</a>
+          <a href="https://github.com/ChristianVilen/motori">Code on GitHub<span class="sr">, Motori</span></a>
+        </p>
+      </div>
+      <section class="market" aria-label="Motori search, working demo" data-market>
+        <div class="market-top">
+          <img src="../assets/wordmark.png" alt="motori" width="321" height="120">
+          <div class="lang" role="group" aria-label="Language of the demo">
+            <button type="button" data-lang="fi" aria-pressed="false" lang="fi">Suomi</button>
+            <button type="button" data-lang="en" aria-pressed="true">English</button>
+          </div>
+        </div>
+        <div data-translated>
+          <div class="filters">
+            <fieldset>
+              <legend class="sr" data-t="type">Type</legend>
+              <div class="types">
+                <label><input type="radio" name="type" value="all" checked><span data-t="all">All</span></label>
+                <label><input type="radio" name="type" value="bike"><span data-t="bike">Motorcycles</span></label>
+                <label><input type="radio" name="type" value="gear"><span data-t="gear">Gear</span></label>
+                <label><input type="radio" name="type" value="part"><span data-t="part">Parts</span></label>
+              </div>
+            </fieldset>
+            <div class="price">
+              <label for="price"><span data-t="price">Price up to</span><output for="price" data-price></output></label>
+              <input type="range" id="price" min="0" max="6" value="6" step="1">
+            </div>
+          </div>
+          <p class="count"><b role="status" data-count>4 listings</b> <span data-t="sample">Sample data, not real listings</span></p>
+          <ul class="listings">
+            <li data-type="bike" data-eur="5900"><div class="photo" style="background-image:url(../assets/yamaha-r6-graffiti-sunset-1200w.webp);background-size:cover;background-position:50% 70%"></div><b></b><span data-t="i1">Yamaha R6</span><small>Tampere</small></li>
+            <li data-type="gear" data-eur="140"><div class="photo" style="background-image:url(../assets/motorcycle-finnish-ferry-1200w.webp);background-size:400%;background-position:88% 33%"></div><b></b><span data-t="i2">Full-face helmet, size M</span><small>Turku</small></li>
+            <li data-type="bike" data-eur="3400"><div class="photo" style="background-image:url(../assets/kawasaki-tank-closeup-1200w.webp);background-size:cover;background-position:50% 74%"></div><b></b><span data-t="i3">Kawasaki sport bike</span><small>Oulu</small></li>
+            <li data-type="part" data-eur="180"><div class="photo" style="background-image:url(../assets/motorcycle-finnish-ferry-1200w.webp);background-size:360%;background-position:62% 80%"></div><b></b><span data-t="i4">Used silencer</span><small>Lahti</small></li>
+          </ul>
+          <div class="nothing" data-nothing hidden><span data-t="none">No listing matches. Raise the price or choose another type.</span><button type="button" data-show-all data-t="reset">Show all listings</button></div>
+        </div>
+      </section>
+    </article>
+
+    <article id="rekku">
+      <div>
+        <h2>Rekku</h2>
+        <p class="lead">An iPhone and iPad app for the coding agents on your Mac. When one needs you, you approve its command with a tap. Early, open source, and an unofficial companion to Chasm.</p>
+        <p class="links">
+          <a href="#" data-soon>Read the case<span class="sr"> about Rekku</span></a>
+          <a href="https://github.com/ChristianVilen/rekku">Code on GitHub<span class="sr">, Rekku</span></a>
+        </p>
+      </div>
+      <div>
+        <section class="phone" aria-label="Rekku on a phone, working demo" data-rekku>
+          <div class="phone-top" aria-hidden="true"><span>9.41</span><i></i></div>
+          <h3>Demo Mac</h3>
+          <p class="need" aria-live="polite" data-need>1 agent needs you</p>
+          <ul class="agents">
+            <li data-state="needs" data-agent><i class="dot"></i><div><b>Fix the login</b><small aria-live="polite" data-agent-text>Waits for your approval</small></div></li>
+            <li data-state="running"><i class="dot"></i><div><b>Add a dark mode</b><small>Working, 6 min</small></div></li>
+            <li data-state="done"><i class="dot"></i><div><b>Replace the icons</b><small>Done</small></div></li>
+          </ul>
+          <div class="approval" data-approval>
+            <p><b>Fix the login</b><br>I found the bug. I want to run the tests.</p>
+            <code>swift test --filter Login</code>
+            <button type="button" class="allow" data-allow>Allow</button>
+            <button type="button" class="deny" data-deny>Deny</button>
+          </div>
+          <button type="button" class="again" data-rekku-again hidden>Start again</button>
+        </section>
+      </div>
+    </article>
+  </div>
+
+  <section class="project wrap about" id="about">
+    <h2>About me</h2>
+    <div class="about-text">
+      <p>I’m a full-stack developer at Reaktor, where I work on in-flight connectivity for one of the world’s leading airlines. I build new features from the ground up and improve the old code along the way. I talk with teammates and stakeholders early, so that we build the right thing.</p>
+      <p>AI is a big part of how I work. I build agentic workflows, internal tools and validation loops, and I help teams use them day to day.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="contact wrap" id="contact">
+  <h2>Get in touch</h2>
+  <a class="mail" href="mailto:christian@getmysli.app">christian@getmysli.app</a>
+  <div class="foot">
+    <a href="#" data-soon>LinkedIn</a>
+    <p>All names, numbers, and listings in the demos are invented.</p>
+  </div>
+</footer>
+
+<script>
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const setText = (sel, text, root) => $$(sel, root).forEach((el) => { el.textContent = text; });
+
+// The pressed button often disappears, so keyboard focus must move to the next step.
+const focusNext = (el) => el.focus({ preventScroll: true });
+
+$$("[data-soon]").forEach((a) => a.addEventListener("click", (e) => e.preventDefault()));
+
+const program = { weight: 10, rest: 90, lat: 45 };
+
+/* Watch */
+const watch = (() => {
+  const root = $("#watch");
+  const TOTAL = 3;
+  const limits = { weight: [1, 60], reps: [1, 30] };
+  let phase, sets, now, timer;
+
+  const say = (text) => { $("[data-watch-status]").textContent = text; };
+  const clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+
+  function paint() {
+    setText("[data-weight]", now.weight, root);
+    setText("[data-reps]", now.reps, root);
+    setText("[data-set]", `Set ${Math.min(sets.length + 1, TOTAL)}/${TOTAL}`, root);
+    const n = sets.length;
+    $("[data-watch-note]").textContent = n
+      ? `You logged ${n} ${n === 1 ? "set" : "sets"} on the watch: ${sets.map((s) => `${s.weight} kg × ${s.reps}`).join(", ")}.`
+      : "The watch uses this program. Sets that you log there show up here.";
+  }
+
+  function show(next, moveFocus = true) {
+    phase = next;
+    $$("[data-face]", root).forEach((f) => { f.hidden = f.dataset.face !== next; });
+    paint();
+    if (moveFocus) focusNext($(`[data-face="${next}"] .go`, root));
+  }
+
+  function startRest() {
+    const length = program.rest;
+    const end = Date.now() + length * 1000;
+    $("[data-rest-word]").textContent = "Rest";
+    const tick = () => {
+      const left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+      $("[data-clock]").textContent = clock(left);
+      $("[data-bar]").style.transform = `scaleX(${left / length})`;
+      if (left === 0) {
+        clearInterval(timer);
+        $("[data-rest-word]").textContent = "Go";
+        say("Rest is over. Start the next set.");
+      }
+    };
+    clearInterval(timer);
+    timer = setInterval(tick, 250);
+    tick();
+  }
+
+  function done() {
+    const set = { ...now };
+    sets.push(set);
+    if (sets.length === TOTAL) {
+      $("[data-set-log]").replaceChildren(...sets.map((s, i) => {
+        const li = document.createElement("li");
+        const label = document.createElement("span");
+        label.textContent = `Set ${i + 1}`;
+        li.append(label, `${s.weight} kg × ${s.reps}`);
+        return li;
+      }));
+      show("finished");
+      say("All three sets are logged.");
+      return;
+    }
+    $("[data-logged]").textContent = `${set.weight} kg × ${set.reps}`;
+    startRest();
+    show("rest");
+    say(`Set ${sets.length} logged, ${set.weight} kilograms, ${set.reps} reps. The rest timer runs for ${program.rest} seconds.`);
+  }
+
+  function reset(moveFocus) {
+    clearInterval(timer);
+    sets = [];
+    now = { weight: program.weight, reps: 10 };
+    show("ready", moveFocus);
+  }
+
+  root.addEventListener("click", (e) => {
+    const button = e.target.closest("button");
+    if (!button) return;
+    const { act, step, by } = button.dataset;
+    if (step) {
+      const [min, max] = limits[step];
+      now[step] = Math.min(max, Math.max(min, now[step] + Number(by)));
+      paint();
+      say(step === "weight" ? `${now.weight} kilograms` : `${now.reps} reps`);
+    }
+    if (act === "start") { clearInterval(timer); show("log"); say(`Set ${sets.length + 1}. Change the weight or the reps, then press Done.`); }
+    if (act === "done") done();
+    if (act === "again") reset(true);
+  });
+
+  reset(false);
+  return {
+    // An open set keeps the numbers that the visitor entered.
+    programChanged() {
+      if (phase === "log" || phase === "finished") return;
+      now.weight = program.weight;
+      paint();
+    },
+  };
+})();
+
+/* Mysli */
+(() => {
+  const root = $("[data-mysli]");
+  const empty = $("[data-empty]", root);
+  const summary = $("[data-summary]", root);
+  const file = $("[data-new]", root);
+  const fileText = $("[data-new-text]", root);
+  const say = (text) => { $("[data-mysli-status]", root).textContent = text; };
+
+  function set(state) {
+    const start = state === "start";
+    const saved = state === "saved";
+    empty.classList.toggle("off", !start);
+    summary.classList.toggle("off", start);
+    summary.classList.toggle("writing", state === "draft");
+    file.hidden = start;
+    file.dataset.state = saved ? "saved" : "waiting";
+    fileText.textContent = saved ? "Saved now" : "Waits for your approval";
+    $("[data-decide-text]", root).textContent = saved
+      ? "You approved it, so it is in your notes."
+      : "This is a draft. It is not in your notes yet.";
+    $("[data-approve]", root).hidden = saved;
+    $("[data-discard]", root).hidden = saved;
+    $("[data-mysli-again]", root).hidden = !saved;
+  }
+  const on = (sel, state, next, text) => $(sel, root).addEventListener("click", () => {
+    set(state);
+    focusNext($(next, root));
+    say(text);
+  });
+  on("[data-write]", "draft", "[data-approve]", "The summary is ready. It has three action items. It is a draft and is not saved.");
+  on("[data-approve]", "saved", "[data-mysli-again]", "Saved to your notes as Release planning.");
+  on("[data-discard]", "start", "[data-write]", "Draft discarded. Nothing was saved.");
+  on("[data-mysli-again]", "start", "[data-write]", "Back at the start.");
+  set("start");
+})();
+
+/* Swolemate program changes */
+(() => {
+  const root = $("[data-sheet]");
+  const before = { ...program };
+  const after = { weight: 11, rest: 105, lat: 50 };
+  const units = { weight: "kg", rest: "s", lat: "kg" };
+  const switches = $$("[data-change]", root);
+  const apply = $("[data-apply]", root);
+  const reject = $("[data-reject]", root);
+  const again = $("[data-sheet-again]", root);
+  const text = $("[data-sheet-text]", root);
+  const plural = (n) => `${n} ${n === 1 ? "change" : "changes"}`;
+  const chosen = () => switches.filter((s) => s.checked).map((s) => s.dataset.change);
+
+  function paintProgram() {
+    let changed = false;
+    for (const key of Object.keys(before)) {
+      const el = $(`[data-program="${key}"]`);
+      el.textContent = `${program[key]} ${units[key]}`;
+      const isNew = program[key] !== before[key];
+      el.classList.toggle("changed", isNew);
+      changed ||= isNew;
+    }
+    $("[data-revision]").textContent = changed ? "Version 5" : "Version 4";
+    watch.programChanged();
+  }
+  function paintApply() {
+    const n = chosen().length;
+    apply.disabled = n === 0;
+    apply.textContent = n === 0 ? "No changes chosen" : `Apply ${plural(n)}`;
+  }
+  function finish(finished) {
+    switches.forEach((s) => { s.disabled = finished; });
+    apply.hidden = reject.hidden = finished;
+    again.hidden = !finished;
+  }
+
+  switches.forEach((s) => s.addEventListener("change", paintApply));
+  apply.addEventListener("click", () => {
+    const keys = chosen();
+    keys.forEach((key) => { program[key] = after[key]; });
+    paintProgram();
+    finish(true);
+    text.textContent = `${plural(keys.length)} applied to your program.${keys.includes("weight") ? " The watch now suggests 11 kg." : ""}`;
+    focusNext(again);
+  });
+  reject.addEventListener("click", () => {
+    switches.forEach((s) => { s.checked = false; });
+    finish(true);
+    text.textContent = "All changes rejected. Your program is the same as before.";
+    focusNext(again);
+  });
+  again.addEventListener("click", () => {
+    Object.assign(program, before);
+    switches.forEach((s) => { s.checked = true; });
+    finish(false);
+    paintProgram();
+    paintApply();
+    text.textContent = "Nothing changes until you press Apply.";
+    focusNext(apply);
+  });
+})();
+
+/* Motori */
+(() => {
+  const root = $("[data-market]");
+  const words = {
+    en: { type: "Type", all: "All", bike: "Motorcycles", gear: "Gear", part: "Parts", price: "Price up to", sample: "Sample data, not real listings", one: "listing", many: "listings", none: "No listing matches. Raise the price or choose another type.", reset: "Show all listings", i1: "Yamaha R6", i2: "Full-face helmet, size M", i3: "Kawasaki sport bike", i4: "Used silencer" },
+    fi: { type: "Tyyppi", all: "Kaikki", bike: "Pyörät", gear: "Varusteet", part: "Osat", price: "Hinta enintään", sample: "Esimerkkejä, ei oikeita ilmoituksia", one: "ilmoitus", many: "ilmoitusta", none: "Ei osumia. Nosta hintaa tai valitse toinen tyyppi.", reset: "Näytä kaikki", i1: "Yamaha R6", i2: "Umpikypärä, koko M", i3: "Kawasaki-sporttipyörä", i4: "Käytetty äänenvaimennin" },
+  };
+  const stops = [100, 150, 200, 1000, 3500, 5000, 6000];
+  const slider = $("#price");
+  const items = $$(".listings li", root);
+  let lang = "en";
+  const euro = (n) => `${n.toLocaleString(lang === "fi" ? "fi-FI" : "en-GB")} €`;
+
+  function paint() {
+    const t = words[lang];
+    const type = $("input[name=type]:checked", root).value;
+    const max = stops[slider.value];
+    let count = 0;
+    $$("[data-t]", root).forEach((el) => { el.textContent = t[el.dataset.t]; });
+    items.forEach((li) => {
+      const price = Number(li.dataset.eur);
+      $("b", li).textContent = euro(price);
+      li.hidden = !((type === "all" || li.dataset.type === type) && price <= max);
+      if (!li.hidden) count += 1;
+    });
+    $("[data-price]", root).textContent = euro(max);
+    slider.setAttribute("aria-valuetext", euro(max));
+    $("[data-count]", root).textContent = `${count} ${count === 1 ? t.one : t.many}.`;
+    $("[data-nothing]", root).hidden = count > 0;
+  }
+
+  // Keep the height of the full list, so the page below does not jump when the list gets shorter.
+  const list = $(".listings", root);
+  const holdHeight = () => {
+    list.parentElement.style.minHeight = "";
+    const hidden = items.map((li) => li.hidden);
+    const nothing = $("[data-nothing]", root);
+    const nothingHidden = nothing.hidden;
+    items.forEach((li) => { li.hidden = false; });
+    nothing.hidden = true;
+    list.parentElement.style.minHeight = `${list.parentElement.offsetHeight}px`;
+    items.forEach((li, i) => { li.hidden = hidden[i]; });
+    nothing.hidden = nothingHidden;
+  };
+
+  root.addEventListener("input", paint);
+  $$("[data-lang]", root).forEach((b) => b.addEventListener("click", () => {
+    lang = b.dataset.lang;
+    $("[data-translated]", root).lang = lang;
+    $$("[data-lang]", root).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    paint();
+    holdHeight();
+  }));
+  $("[data-show-all]", root).addEventListener("click", () => {
+    const all = $("input[value=all]", root);
+    all.checked = true;
+    slider.value = slider.max;
+    paint();
+    focusNext(all);
+  });
+  paint();
+  holdHeight();
+  addEventListener("resize", holdHeight);
+})();
+
+/* Rekku */
+(() => {
+  const root = $("[data-rekku]");
+  const agent = $("[data-agent]", root);
+  const again = $("[data-rekku-again]", root);
+  const need = $("[data-need]", root);
+  let timer;
+
+  function set(state, agentText, needText) {
+    agent.dataset.state = state;
+    agent.classList.toggle("just-allowed", state === "running");
+    $("[data-agent-text]", root).textContent = agentText;
+    need.textContent = needText;
+    need.dataset.clear = String(state !== "needs");
+    $("[data-approval]", root).classList.toggle("away", state !== "needs");
+    again.hidden = state === "needs";
+  }
+  $("[data-allow]", root).addEventListener("click", () => {
+    set("running", "Runs the login tests", "No agent needs you");
+    focusNext(again);
+    timer = setTimeout(() => set("done", "Done, the tests pass", "No agent needs you"), 2600);
+  });
+  $("[data-deny]", root).addEventListener("click", () => {
+    set("stopped", "Stopped. You denied the command", "No agent needs you");
+    focusNext(again);
+  });
+  again.addEventListener("click", () => {
+    clearTimeout(timer);
+    set("needs", "Waits for your approval", "1 agent needs you");
+    focusNext($("[data-allow]", root));
+  });
+})();
+</script>
+<script src="../switcher.js"></script>
+</body>
+</html>

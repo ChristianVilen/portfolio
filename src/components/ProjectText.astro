@@ -1,0 +1,51 @@
+---
+import type { Project } from "../data/projects";
+import ProjectLinks from "./ProjectLinks.astro";
+
+interface Props {
+	project: Project;
+	stacked?: boolean;
+}
+const { project, stacked = false } = Astro.props;
+---
+<div class:list={["text", stacked ? "stacked" : "beside"]}>
+  <h3 class="title">{project.data.title}</h3>
+  <div>
+    <p class="says"><slot /></p>
+    <p class="proof"><slot name="proof" /></p>
+    <ProjectLinks project={project} />
+  </div>
+</div>
+
+<style>
+  .says {
+    font-size: var(--text-large);
+    line-height: 1.38;
+    max-width: 31em;
+    text-wrap: pretty;
+  }
+  .proof {
+    margin-top: 1em;
+    max-width: 36em;
+    color: var(--color-ink-soft);
+    text-wrap: pretty;
+  }
+  .beside {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 1rem clamp(24px, 4vw, 72px);
+  }
+  .stacked h3 {
+    margin-top: 1.6rem;
+    font-size: clamp(1.875rem, 2.6vw, 2.5rem);
+  }
+  .stacked .says {
+    margin-top: 0.8em;
+    font-size: clamp(1.1875rem, 1.45vw, 1.375rem);
+  }
+  @media (max-width: 760px) {
+    .beside {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

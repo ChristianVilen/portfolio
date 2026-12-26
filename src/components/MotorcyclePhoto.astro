@@ -1,0 +1,23 @@
+---
+import { Image } from "astro:assets";
+import photo from "../assets/motorcycle-forest-road-1600w.webp";
+
+interface Props {
+	priority?: boolean;
+}
+const { priority } = Astro.props;
+---
+<Image
+  src={photo}
+  width={620}
+  priority={priority}
+  alt="A motorcycle parked beside a road that winds into a forest in autumn colours"
+/>
+
+<style>
+  img {
+    width: 100%;
+    max-width: none;
+    height: auto;
+  }
+</style>

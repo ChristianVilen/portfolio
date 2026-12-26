@@ -1,0 +1,67 @@
+---
+import { getProjects } from "../data/projects";
+
+const projects = await getProjects();
+---
+<header class="wrap">
+  <a class="name" href="/">Christian Vilen</a>
+  <nav aria-label="Main">
+    <ul>
+      {projects.map(({ id, data }) => <li><a href={`/#${id}`}>{data.title}</a></li>)}
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<style>
+  /* The header has no background: it lies on the coloured top of each page, which leaves --header-height free. */
+  header {
+    position: absolute;
+    z-index: 2;
+    inset: 0 0 auto;
+    padding-top: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 36px;
+    color: var(--band-ink, var(--color-ink));
+  }
+  .name {
+    font-weight: 700;
+    font-size: 1.25rem;
+    text-decoration: none;
+  }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 22px;
+  }
+  li a {
+    display: inline-block;
+    padding-block: 8px;
+    text-decoration-color: transparent;
+  }
+  li a:hover {
+    text-decoration-color: currentColor;
+  }
+  @media (max-width: 760px) {
+    header {
+      padding-top: 16px;
+      gap: 0 18px;
+    }
+    .name {
+      flex-basis: 100%;
+    }
+    ul {
+      gap: 0 clamp(10px, 4vw, 16px);
+      font-size: clamp(1rem, 4.4vw, 1.0625rem);
+    }
+  }
+  /* Keeps the menu on one row down to 320px. A second row would cover the title of the page. */
+  @media (max-width: 350px) {
+    ul {
+      gap: 0 10px;
+      font-size: 0.9375rem;
+    }
+  }
+</style>

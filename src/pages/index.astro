@@ -1,0 +1,45 @@
+---
+import About from "../components/About.astro";
+import Motori from "../components/Motori.astro";
+import Mysli from "../components/Mysli.astro";
+import Opening from "../components/Opening.astro";
+import Rekku from "../components/Rekku.astro";
+import Swolemate from "../components/Swolemate.astro";
+import Layout from "../layouts/Layout.astro";
+---
+<Layout
+  title="Christian Vilen, full-stack developer"
+  description="I take products from idea to release, on any platform."
+  skipLink={{ href: "#mysli", label: "Skip to the projects" }}
+>
+  <Opening />
+  <Mysli />
+  <Swolemate />
+  <div class="pair wrap">
+    <Motori />
+    <div class="lower"><Rekku /></div>
+  </div>
+  <About />
+</Layout>
+
+<style>
+  .pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    gap: clamp(40px, 8vw, 120px);
+    padding-top: var(--between);
+    align-items: start;
+  }
+  .lower {
+    margin-top: clamp(0px, 15vw, 220px);
+  }
+  @media (max-width: 760px) {
+    .pair {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 7rem;
+    }
+    .lower {
+      margin-top: 0;
+    }
+  }
+</style>

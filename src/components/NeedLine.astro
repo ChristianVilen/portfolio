@@ -1,0 +1,47 @@
+---
+import { type LineSize, lineStyle } from "../data/line-style";
+
+/** One line of a need sentence. Its size makes it as wide as the nearest parent with the class @container. */
+interface Props extends LineSize {
+	/** For a sentence that has other line breaks on phones. */
+	only?: "wide" | "narrow";
+	/** The line stands on the edge between the colour --band above it and the white page. */
+	standsOnEdge?: boolean;
+	class?: string;
+}
+const { em, tails, only, standsOnEdge = false, class: className } = Astro.props;
+---
+<span
+  class:list={["display-line", "line", only, standsOnEdge && ["on-edge", "band"], className]}
+  style={lineStyle({ em, tails })}><slot />{" "}</span>
+
+<style>
+  .line + .line {
+    margin-top: 0.13em;
+  }
+  .narrow {
+    display: none;
+  }
+  .band {
+    position: relative;
+  }
+  .band::before {
+    content: "";
+    position: absolute;
+    z-index: -4;
+    left: 50%;
+    bottom: var(--edge);
+    width: 110vw;
+    height: 100vh;
+    translate: -50% 0;
+    background: var(--band);
+  }
+  @media (max-width: 760px) {
+    .wide {
+      display: none;
+    }
+    .narrow {
+      display: block;
+    }
+  }
+</style>

@@ -1,0 +1,53 @@
+---
+import { Image } from "astro:assets";
+import portrait from "../assets/christian-vilen.webp";
+---
+<section class="wrap" id="about" aria-labelledby="about-title">
+  <h2 class="title" id="about-title">About me</h2>
+  <div class="row">
+    <Image src={portrait} width={440} alt="Christian Vilen, with round glasses and a green vest, arms crossed" />
+    <div>
+      <p class="lead">I’m a full-stack developer at Reaktor, where I work on <span class="whitespace-nowrap">in-flight</span> connectivity for one of the world’s leading airlines. I build new features from the ground up and improve the old code along the way. I talk with teammates and stakeholders early, so that we build the right thing.</p>
+      <p class="more">AI is a big part of how I work. I build agentic workflows, internal tools and validation loops, and I help teams use them day to day.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  section {
+    padding-top: var(--between);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 2rem clamp(24px, 4vw, 72px);
+    align-items: end;
+    margin-top: clamp(2rem, 4vw, 3.5rem);
+  }
+  img {
+    width: 100%;
+    height: auto;
+  }
+  .lead {
+    font-size: clamp(1.625rem, 3vw, 2.875rem);
+    line-height: 1.16;
+    letter-spacing: -0.03em;
+    font-weight: 500;
+    text-wrap: pretty;
+  }
+  .more {
+    font-size: var(--text-large);
+    line-height: 1.42;
+    margin-top: 1.6em;
+    max-width: 31em;
+    text-wrap: pretty;
+  }
+  @media (max-width: 760px) {
+    .row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    img {
+      max-width: 20rem;
+    }
+  }
+</style>

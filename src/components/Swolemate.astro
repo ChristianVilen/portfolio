@@ -1,0 +1,82 @@
+---
+import { getProject } from "../data/projects";
+import GymBag from "./GymBag.astro";
+import NeedLine from "./NeedLine.astro";
+import ProjectText from "./ProjectText.astro";
+
+const project = await getProject("swolemate");
+/* From the y of "My" to the stem of the p in "phone". */
+const tails = { start: 0.88, end: 1.69 };
+---
+<section id="swolemate" data-project="swolemate" aria-labelledby="swolemate-need">
+  <div class="wrap">
+    <div class="@container">
+      <div class="gym">
+        <h2 id="swolemate-need">
+          <span class="night">
+            <NeedLine em={6.895} tails={tails} only="wide" standsOnEdge>My phone should</NeedLine>
+            <NeedLine em={4.015} tails={tails} only="narrow" standsOnEdge>My phone</NeedLine>
+          </span>
+          <NeedLine em={2.725} only="narrow">should</NeedLine>
+          <span class="column @container"><NeedLine em={4.038}>stay in the</NeedLine></span>
+          <NeedLine em={3.723} class="print">gym bag.</NeedLine>
+        </h2>
+        <GymBag />
+      </div>
+    </div>
+    <div class="text">
+      <ProjectText project={project}>
+        You log each set on Apple Watch, like the one at the top of this page, and a rest timer starts between sets. Claude can suggest changes to the program, and nothing changes until you tap Apply.
+        <Fragment slot="proof">
+          {project.data.status} for Apple Watch and iPhone, in Swift and HealthKit. The code is not public yet.
+        </Fragment>
+      </ProjectText>
+    </div>
+  </div>
+</section>
+
+<style>
+  section {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    padding-top: clamp(1rem, 3vw, 2.75rem);
+  }
+  .night {
+    display: block;
+    --band: var(--color-night);
+    --band-ink: #fff;
+  }
+  /* These sizes put the words on the parts of the bag in GymBag.astro. Change them together. */
+  .gym {
+    position: relative;
+    padding-bottom: 6.75cqi;
+  }
+  .column {
+    display: block;
+    width: 57%;
+    margin-top: 3.2cqi;
+  }
+  .night + :global(.line) {
+    margin-top: 0.2em;
+  }
+  .gym :global(.print) {
+    margin: 9.9cqi 0 0 10cqi;
+    font-size: calc(66.6cqi / var(--em));
+  }
+  .text {
+    margin-top: clamp(2.5rem, 5vw, 5rem);
+  }
+  @media (max-width: 760px) {
+    .gym {
+      padding-bottom: 15.3cqi;
+    }
+    .column {
+      width: 100%;
+    }
+    .gym :global(.print) {
+      margin: 104.5cqi 0 0 14.9cqi;
+      font-size: calc(70.2cqi / var(--em));
+    }
+  }
+</style>

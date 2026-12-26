@@ -1,0 +1,56 @@
+---
+import type { Project } from "../data/projects";
+
+interface Props {
+	project: Project;
+	withCase?: boolean;
+}
+const { project, withCase = true } = Astro.props;
+const { title, links } = project.data;
+---
+{(withCase || links?.site || links?.code) && (
+  <div class="links">
+    {withCase && <a class="case" href={`/projects/${project.id}/`} aria-label={`Read the case: ${title}`}>Read the case</a>}
+    {(links?.site || links?.code) && (
+      <div class="outside">
+        {links.site && <a href={links.site}>{new URL(links.site).hostname}</a>}
+        {links.code && <a href={links.code} aria-label={`Code on GitHub: ${title}`}>Code on GitHub</a>}
+      </div>
+    )}
+  </div>
+)}
+
+<style>
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1.8rem;
+    margin-top: 1.7rem;
+    font-weight: 600;
+  }
+  /* The links out of the site go to the next line together, so that no link stands alone there on phones. */
+  .outside {
+    display: flex;
+    gap: 1.8rem;
+    white-space: nowrap;
+  }
+  .outside a {
+    padding-block: 0.7rem;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 4px;
+  }
+  .outside a:hover {
+    text-decoration-color: currentColor;
+  }
+  .case {
+    background: var(--accent);
+    color: var(--color-ink);
+    padding: 0.8rem 1.3rem;
+    text-decoration: none;
+  }
+  .case:hover {
+    background: var(--button-hover, var(--color-ink));
+    color: var(--button-hover-ink, #fff);
+  }
+</style>

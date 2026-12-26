@@ -1,0 +1,33 @@
+---
+import NeedLine from "../components/NeedLine.astro";
+import Layout from "../layouts/Layout.astro";
+---
+<Layout title="Page not found, Christian Vilen" description="This page is not here." noindex>
+  <div class="sky">
+    <div class="wrap">
+      <h1 class="@container">
+        <NeedLine em={8.343} only="wide" standsOnEdge>This page is not here.</NeedLine>
+        <NeedLine em={3.912} only="narrow">This page</NeedLine>
+        <NeedLine em={4.277} only="narrow" standsOnEdge>is not here.</NeedLine>
+      </h1>
+      <p>The address is wrong, or I moved the page. <a href="/">Go to the first page</a> to see what I make.</p>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .sky {
+    --band: var(--color-sky);
+    --band-ink: var(--color-ink);
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    padding-top: clamp(16rem, 32vw, 28rem);
+  }
+  p {
+    margin-top: clamp(3.5rem, 6vw, 5.5rem);
+    max-width: 28em;
+    font-size: var(--text-large);
+    line-height: 1.38;
+  }
+</style>

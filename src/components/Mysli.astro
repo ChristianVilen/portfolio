@@ -1,0 +1,111 @@
+---
+import { getProject } from "../data/projects";
+import Aurora from "./Aurora.astro";
+import AuroraToggle from "./AuroraToggle.astro";
+import Bowl from "./Bowl.astro";
+import DictationPill from "./DictationPill.astro";
+import NeedLine from "./NeedLine.astro";
+import ProjectText from "./ProjectText.astro";
+
+const project = await getProject("mysli");
+---
+<section id="mysli" data-project="mysli" data-aurora-scene aria-labelledby="mysli-need">
+  <Aurora class="mysli-aurora" />
+  <div class="wrap">
+    <div class="@container">
+      <h2 id="mysli-need">
+        <NeedLine em={4.41} only="wide">I can listen,</NeedLine>
+        <NeedLine em={7.425} only="wide">or I can take notes.</NeedLine>
+        <NeedLine em={1.9} only="narrow">I can</NeedLine>
+        <NeedLine em={2.355} only="narrow">listen,</NeedLine>
+        <NeedLine em={2.907} only="narrow">or I can</NeedLine>
+        <NeedLine em={4.363} only="narrow">take notes.</NeedLine>
+      </h2>
+      <div class="bowl-row">
+        <div class="bowl">
+          <Bowl label="A white bowl filled with drawn pieces: a tomato for meetings, a speech bubble for dictation, and one piece each for screenshots, clipboard, windows, Keep Awake and the launcher">
+            <div class="pill"><DictationPill /></div>
+          </Bowl>
+        </div>
+        <div class="toggle"><AuroraToggle /></div>
+      </div>
+    </div>
+    <div class="text">
+      <ProjectText project={project}>
+        Mysli is a macOS menu bar app that records and transcribes your calls on the Mac. The AI tool you choose writes the summary, and nothing is saved to your notes until you approve it. The same app has hold-to-talk dictation, screenshots, clipboard history, window tiling, a launcher and Keep Awake.
+        <Fragment slot="proof">
+          Mysli is Finnish for muesli: many small things in one bowl. {project.data.status}, for macOS 26 or later.
+        </Fragment>
+      </ProjectText>
+    </div>
+  </div>
+</section>
+
+<style>
+  section {
+    --color-ink-soft: #b4c3de;
+    --button-hover: #fff;
+    --button-hover-ink: var(--color-ink);
+    position: relative;
+    isolation: isolate;
+    overflow-x: clip;
+    padding-block: clamp(14rem, 27vw, 27rem) clamp(4.5rem, 7vw, 7rem);
+    color: #fff;
+    background: linear-gradient(
+      var(--color-sky),
+      #4d8fca 6vw,
+      #1f4c8a 13vw,
+      #0d2a5a 20vw,
+      var(--color-night) 30vw
+    );
+  }
+  section :global(.mysli-aurora) {
+    height: clamp(720px, 100vw, 1560px);
+  }
+  .bowl {
+    position: relative;
+    z-index: 1;
+    width: 74%;
+    /* The highest leaf touches the baseline of the sentence, but covers no letter. */
+    margin: -1.75% auto 0;
+  }
+  .bowl-row {
+    position: relative;
+  }
+  .toggle {
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    bottom: 0;
+    translate: 0 34%;
+  }
+  .pill {
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    bottom: 0;
+    translate: -50% 34%;
+  }
+  .text {
+    margin-top: clamp(4.5rem, 8vw, 8rem);
+  }
+  @media (max-width: 760px) {
+    section :global(.mysli-aurora) {
+      height: 1060px;
+      opacity: 0.85;
+    }
+    .bowl {
+      width: 95%;
+      margin-top: -2.2%;
+    }
+    .toggle {
+      position: static;
+      margin-top: 2.25rem;
+      translate: none;
+      text-align: center;
+    }
+    .text {
+      margin-top: 2.5rem;
+    }
+  }
+</style>

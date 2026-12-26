@@ -1,0 +1,52 @@
+---
+import { lineStyle } from "../data/line-style";
+import type { Project } from "../data/projects";
+
+interface Props {
+	project: Project;
+}
+const { project } = Astro.props;
+const { title, titleLine } = project.data;
+---
+<nav data-project={project.id} aria-label="Next project">
+  <a href={`/projects/${project.id}/`}>
+    <span class="wrap">
+      <span class="label">Next project</span>
+      <span class="@container"><span class="display-line on-edge name" style={lineStyle(titleLine)}>{title}</span></span>
+    </span>
+  </a>
+</nav>
+
+<style>
+  nav {
+    margin-top: var(--between);
+    background: var(--band);
+  }
+  a,
+  a > span,
+  a > span > span {
+    display: block;
+  }
+  a {
+    color: var(--band-ink);
+    text-decoration: none;
+  }
+  a:focus-visible {
+    outline-offset: -8px;
+  }
+  .label {
+    padding-block: clamp(2rem, 4vw, 3.5rem) clamp(3rem, 6vw, 6rem);
+    font-size: var(--text-large);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+  a:hover .label {
+    text-decoration-thickness: 4px;
+  }
+  .name {
+    position: relative;
+    top: var(--overlap);
+    --largest: 17rem;
+  }
+</style>

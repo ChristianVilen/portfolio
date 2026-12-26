@@ -1,0 +1,42 @@
+---
+/** Hidden until aurora.ts shows it, because it does nothing without JavaScript. */
+---
+<button type="button" data-aurora-toggle hidden>
+  <svg viewBox="0 0 16 16" aria-hidden="true">
+    <path class="pause" d="M4 2.5h3v11H4zM9 2.5h3v11H9z" />
+    <path class="play" d="M4.5 2l9 6-9 6z" />
+  </svg>
+  <span data-aurora-label>Pause the aurora</span>
+</button>
+
+<style>
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55em;
+    min-height: 44px;
+    color: var(--color-ink-soft);
+    font-size: 0.9375rem;
+    white-space: nowrap;
+  }
+  button:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+  }
+  svg {
+    width: 0.9em;
+    fill: currentColor;
+  }
+  .play,
+  [data-paused] .pause {
+    display: none;
+  }
+  [data-paused] .play {
+    display: inline;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    button {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,22 @@
+/* The colours of each project.
+   --accent: buttons and underlines. --band and --band-ink: the coloured part of the case page. */
+[data-project="mysli"] {
+  --accent: var(--color-rose);
+  --band: var(--color-night);
+  --band-ink: #fff;
+}
+[data-project="swolemate"] {
+  --accent: var(--color-lime);
+  --band: var(--color-lime);
+  --band-ink: var(--color-ink);
+}
+[data-project="motori"] {
+  --accent: var(--color-sky);
+  --band: var(--color-sky);
+  --band-ink: var(--color-ink);
+}
+[data-project="rekku"] {
+  --accent: var(--color-amber);
+  --band: var(--color-slate);
+  --band-ink: #fff;
+}

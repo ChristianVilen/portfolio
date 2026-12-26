@@ -1,0 +1,124 @@
+/* Without source(), Tailwind also reads class names from prototypes/ into the build. */
+@import "tailwindcss" source("../");
+@import "./projects.css";
+
+@theme {
+  --color-sky: #7cc6f7;
+  --color-ink: #0a1f44;
+  --color-ink-soft: #4c5b7a;
+  --color-night: #071634;
+  --color-lime: #b8ff2c;
+  --color-amber: #f0c566;
+  --color-rose: #ff8ba3;
+  --color-slate: #2b2d42;
+
+  --font-sans: var(--font-familjen);
+  --font-device: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+}
+
+:root {
+  --gutter: clamp(20px, 5vw, 80px);
+  --between: clamp(8.5rem, 16vw, 15rem);
+  --header-height: 5.75rem;
+  --text-large: clamp(1.25rem, 1.8vw, 1.625rem);
+  --text-title: clamp(2.25rem, 3.8vw, 3.5rem);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: #fff;
+    color: var(--color-ink);
+    font-size: 1.1875rem;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  a {
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 2px;
+  }
+  a:hover {
+    text-decoration-thickness: 4px;
+  }
+  button {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  @media (max-width: 760px) {
+    body {
+      font-size: 1.125rem;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+}
+
+@utility wrap {
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+@utility title {
+  font-size: var(--text-title);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+/* At this line-height, Familjen Grotesk has its baseline exactly on the bottom edge of the line box. So a line can stand
+   on the thing below it without an offset.
+   The line is as wide as the nearest parent with the class @container. --em is the width of its words in em, at weight 700
+   and this letter-spacing. --largest is an optional limit for the font size. */
+@utility display-line {
+  display: block;
+  white-space: nowrap;
+  /* display-line moves the line 0.045em to the left. The 0.05 makes the text wider by about the same amount, so that it
+     still ends at the right edge. */
+  font-size: min(100cqi / (var(--em) - 0.05), var(--largest, 9999px));
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.8;
+  margin-left: -0.045em;
+}
+
+/* For a display-line whose baseline is the edge between a colour and the white page. The letters have the colour --band-ink,
+   and the tails of p and y are dark below the edge. Only the part from --tails-start to --tails-end (in em) gets the dark colour:
+   round letters go a little below the baseline too, and must not get a dark line there. The browser rounds the baseline to
+   whole pixels, so without --overlap a thin line can stay under the letters. The padding keeps the background under the
+   whole of the last letter. */
+@utility on-edge {
+  --tail: 0.26em;
+  --overlap: max(0.005em, 1px);
+  --edge: calc(var(--tail) + var(--overlap));
+  padding: 0 0.1em var(--tail) 0;
+  margin-right: -0.1em;
+  margin-bottom: calc(-1 * var(--tail));
+  @media not (forced-colors: active) {
+    color: transparent;
+    background:
+      linear-gradient(var(--color-ink), var(--color-ink)) calc(var(--tails-start, 0) * 1em) 100% /
+        calc((var(--tails-end, 0) - var(--tails-start, 0)) * 1em) var(--edge) no-repeat text,
+      linear-gradient(var(--band-ink), var(--band-ink)) text;
+  }
+}
