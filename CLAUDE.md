@@ -29,13 +29,16 @@ Christian's portfolio site, at `christian.getmysli.app`. Astro and Tailwind, on 
 - `prototypes/`: old HTML design prototypes. `d-mix` in its night version is the one the user chose. They are not part of the build.
 - `.github/workflows/deploy.yml`: deploy to GitHub Pages, started by hand.
 
-## First publication
+## Publishing
 
-Do these steps once. GitHub ignores a `CNAME` file when a workflow deploys the site.
+A push does not publish the site. Run the workflow: `gh workflow run deploy.yml --repo ChristianVilen/portfolio`.
 
-1. In the repository settings, open Pages and set the source to "GitHub Actions".
-2. Set the custom domain `christian.getmysli.app` on the same page. Without it, the links and styles break, because the build has no `base`.
-3. In Cloudflare, add a CNAME record from `christian` to `christianvilen.github.io`.
+The address is set in two places outside this repository. GitHub ignores a `CNAME` file when a workflow deploys the site.
+
+- GitHub, Settings, Pages: the custom domain `christian.getmysli.app`. Without it, the links and styles break, because the build has no `base`.
+- Cloudflare: a CNAME record from `christian` to `christianvilen.github.io`, set to "DNS only".
+
+If GitHub does not make a certificate, remove the custom domain and set it again.
 
 ## Rules
 
