@@ -14,7 +14,12 @@ export interface Exercise {
 	sets: number;
 	restSeconds: number;
 	lastTime: string;
+	/** The number of exercises of Day A that are finished before this one. */
+	finishedBefore: number;
 }
+
+/* The demo has only the second and the third exercise of Day A. */
+const DAY_EXERCISES = 5;
 
 const BENCH_PRESS: Exercise = {
 	name: "Dumbbell bench press",
@@ -28,6 +33,7 @@ const BENCH_PRESS: Exercise = {
 	sets: 3,
 	restSeconds: 90,
 	lastTime: "Last time 11.25 kg / hand × 10",
+	finishedBefore: 1,
 };
 
 const CABLE_ROW: Exercise = {
@@ -42,6 +48,7 @@ const CABLE_ROW: Exercise = {
 	sets: 3,
 	restSeconds: 90,
 	lastTime: "Last time 42.5 kg × 12",
+	finishedBefore: 2,
 };
 
 export const PROGRAM = [BENCH_PRESS, CABLE_ROW];
@@ -89,6 +96,9 @@ export const formatClock = (seconds: number) =>
 export const setNumberText = ({ number, exercise }: WorkoutSet) => `Set ${number}/${exercise.sets}`;
 
 export const setOfText = ({ number, exercise }: WorkoutSet) => `${number} of ${exercise.sets}`;
+
+export const workoutListText = ({ finishedBefore }: Exercise) =>
+	`${finishedBefore} of ${DAY_EXERCISES}`;
 
 export const repUnit = (reps: number) => (reps === 1 ? "rep" : "reps");
 

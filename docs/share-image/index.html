@@ -100,25 +100,62 @@
         flex-direction: column;
         gap: calc(5 * var(--pt));
         height: calc(223 * var(--pt));
-        padding: calc(30 * var(--pt)) calc(8 * var(--pt)) calc(17 * var(--pt));
+        padding: calc(31.5 * var(--pt)) calc(10 * var(--pt)) calc(15 * var(--pt)) calc(6 * var(--pt));
         border-radius: calc(38 * var(--pt));
         background: #000;
         color: #fff;
       }
+      .watch .screen * {
+        letter-spacing: 0.03em;
+      }
+      .watch .screen .time,
+      .watch .screen .tile b {
+        letter-spacing: normal;
+      }
       .time {
         position: absolute;
-        top: calc(13 * var(--pt));
-        right: calc(22 * var(--pt));
+        top: calc(15.5 * var(--pt));
+        right: calc(14 * var(--pt));
         font-size: calc(15 * var(--pt));
         line-height: 1;
+      }
+      .watch .screen::before,
+      .watch .screen::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        background: #fff;
+      }
+      .watch .screen::before {
+        left: calc(179 * var(--pt));
+        top: calc(57.5 * var(--pt));
+        width: calc(6 * var(--pt));
+        height: calc(6 * var(--pt));
+        box-shadow:
+          0 calc(-8 * var(--pt)) #5c5c5c,
+          0 calc(8 * var(--pt)) #5c5c5c;
+      }
+      .watch .screen::after {
+        left: calc(91 * var(--pt));
+        top: calc(215.5 * var(--pt));
+        width: calc(5 * var(--pt));
+        height: calc(5 * var(--pt));
+        box-shadow:
+          calc(-9 * var(--pt)) 0 #3c3c3c,
+          calc(9 * var(--pt)) 0 #3c3c3c;
       }
       .row {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        height: calc(24 * var(--pt));
+        height: calc(22 * var(--pt));
         color: #9a9aa2;
+        font-size: calc(14 * var(--pt));
         font-weight: 600;
+      }
+      .watch strong {
+        min-height: calc(32 * var(--pt));
+        margin-top: calc(-0.5 * var(--pt));
       }
       .menu,
       .tile {
@@ -130,7 +167,7 @@
         display: grid;
         place-items: center;
         width: calc(28 * var(--pt));
-        height: calc(23 * var(--pt));
+        height: calc(22 * var(--pt));
       }
       .menu i {
         width: calc(2.8 * var(--pt));
@@ -150,7 +187,7 @@
       .tile {
         display: flex;
         flex-direction: column;
-        padding: calc(2 * var(--pt)) calc(7 * var(--pt)) calc(6 * var(--pt));
+        padding: calc(2 * var(--pt)) calc(7 * var(--pt)) calc(5 * var(--pt));
       }
       .tile b {
         margin-block: auto;
@@ -205,18 +242,30 @@
       }
       .status {
         position: absolute;
-        left: calc(44 * var(--pt));
+        left: calc(64 * var(--pt));
         top: calc(22 * var(--pt));
         color: #f5f7fa;
         font-weight: 600;
       }
+      .signal {
+        position: absolute;
+        left: calc(277 * var(--pt));
+        top: calc(26 * var(--pt));
+        width: calc(85 * var(--pt));
+        fill: #f5f7fa;
+      }
+      .wifi {
+        fill: none;
+        stroke: #f5f7fa;
+        stroke-width: 2.8;
+      }
       .island {
         position: absolute;
         left: 50%;
-        top: calc(12 * var(--pt));
+        top: calc(14 * var(--pt));
         translate: -50% 0;
-        width: calc(124 * var(--pt));
-        height: calc(36 * var(--pt));
+        width: calc(95 * var(--pt));
+        height: calc(37 * var(--pt));
         border-radius: 99px;
         background: #000;
       }
@@ -225,12 +274,28 @@
         align-items: center;
         gap: calc(12 * var(--pt));
       }
-      .day svg {
+      .day .close {
         width: calc(36 * var(--pt));
         padding: calc(8 * var(--pt));
         border-radius: 50%;
         background: #ffffff14;
         stroke: #f5f7fa;
+      }
+      .list {
+        display: flex;
+        align-items: center;
+        gap: calc(6 * var(--pt));
+        height: calc(36 * var(--pt));
+        margin-left: auto;
+        padding-inline: calc(12 * var(--pt));
+        border-radius: 99px;
+        background: #ffffff14;
+        color: #f5f7fa;
+        font-weight: 700;
+      }
+      .list svg {
+        width: calc(20 * var(--pt));
+        stroke: currentColor;
       }
       .day svg,
       .stepper svg,
@@ -258,6 +323,7 @@
         color: #f5f7fa;
       }
       .segments {
+        margin-top: calc(-2 * var(--pt));
         display: flex;
         gap: calc(6 * var(--pt));
       }
@@ -275,8 +341,12 @@
         box-shadow: inset 0 0 0 calc(2 * var(--pt)) #b8ff2c;
       }
       .phone h2 {
+        margin-top: calc(-1 * var(--pt));
         font-size: calc(34 * var(--pt));
         letter-spacing: -0.01em;
+      }
+      .phone h2 + p {
+        margin-top: calc(3 * var(--pt));
       }
       .figure {
         flex: 1;
@@ -348,11 +418,11 @@
           <div class="tiles">
             <div class="tile">
               <b style="--size: 30.2">12.5</b>
-              <p>kg / hand <svg viewBox="0 0 16 16"><path d="M2 14l.7-3.2 8.2-8.2a1.1 1.1 0 0 1 1.6 0l.9.9a1.1 1.1 0 0 1 0 1.6l-8.2 8.2z" /></svg></p>
+              <p>kg / hand <svg viewBox="0 0 16 16"><path d="M1.5 14.5l1-3.1 8.6-8.6 2.1 2.1-8.6 8.6zM11.9 2l.7-.7a.8.8 0 0 1 1.1 0l1 1a.8.8 0 0 1 0 1.1l-.7.7z" /></svg></p>
             </div>
             <div class="tile">
               <b style="--size: 38">10</b>
-              <p>8–10 reps <svg viewBox="0 0 16 16"><path d="M2 14l.7-3.2 8.2-8.2a1.1 1.1 0 0 1 1.6 0l.9.9a1.1 1.1 0 0 1 0 1.6l-8.2 8.2z" /></svg></p>
+              <p>8–10 reps <svg viewBox="0 0 16 16"><path d="M1.5 14.5l1-3.1 8.6-8.6 2.1 2.1-8.6 8.6zM11.9 2l.7-.7a.8.8 0 0 1 1.1 0l1 1a.8.8 0 0 1 0 1.1l-.7.7z" /></svg></p>
             </div>
           </div>
           <div class="done">Done</div>
@@ -363,7 +433,17 @@
       <div class="screen">
         <p class="status">9:41</p>
         <div class="island"></div>
-        <p class="day"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" /></svg> Day A</p>
+        <svg class="signal" viewBox="277 26 85 14">
+          <path d="M277 34.5h3.5v5h-3.5zM282.5 32.2h3.5v7.3h-3.5zM288 29.4h3.5v10.1h-3.5zM293.5 26h3.5v13.5h-3.5z" />
+          <path class="wifi" d="M306.8 31.2a12.3 12.3 0 0 1 17.4 0M310.8 35.2a6.6 6.6 0 0 1 9.4 0" />
+          <path d="M315.5 39.6l-2.9-3a4.1 4.1 0 0 1 5.8 0z" />
+          <rect x="333.2" y="26" width="25.8" height="13" rx="4.2" />
+          <path d="M360 30.3c2.6.6 2.6 3.8 0 4.4z" />
+        </svg>
+        <p class="day">
+          <svg class="close" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" /></svg> Day A
+          <span class="list"><svg viewBox="0 0 24 20"><path d="M9 3h13M9 10h13M9 17h13M3 3h.01M3 10h.01M3 17h.01" /></svg>1 of 5</span>
+        </p>
         <p class="set">
           Set 2 of 3
           <svg viewBox="0 0 16 16"><path d="M8 14.5C3.2 11 1 8.4 1 5.6A3.6 3.6 0 0 1 4.7 2C6.1 2 7.3 2.7 8 3.9 8.7 2.7 9.9 2 11.3 2A3.6 3.6 0 0 1 15 5.6C15 8.4 12.8 11 8 14.5z" /></svg>

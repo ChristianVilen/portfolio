@@ -14,6 +14,7 @@ export type WatchAction =
 	| "done"
 	| "start"
 	| "skip"
+	| "undo"
 	| EffortId
 	| `edit-${Field}`
 	| "cancel"
@@ -80,6 +81,10 @@ export function startWatch(
 		find(root, '[data-face="rest"]').toggleAttribute("data-is-ready", isReady);
 		setText(root, "[data-start]", isReady ? "Start next set" : "Start now");
 		setText(root, "[data-rated-exercise]", rest.finished.exercise.name);
+		const { weight, reps } = rest.finished;
+		setText(root, "[data-undo-set]", `${formatKg(weight)} kg × ${reps}`);
+		toggle(root, "[data-undo]", workout.canUndo);
+		find(root, '[data-face="rest"]').toggleAttribute("data-can-undo", workout.canUndo);
 
 		const followsLastSet = isLastSet(rest.finished);
 		toggle(root, "[data-question]", rest.isQuestionOpen);
@@ -166,6 +171,7 @@ export function startWatch(
 		done: () => workout.finishSet(),
 		start: guarded(() => workout.startSet()),
 		skip: guarded(() => workout.skipQuestion()),
+		undo: guarded(() => workout.undo()),
 		easy: guarded(() => workout.rate("easy")),
 		twoLeft: guarded(() => workout.rate("twoLeft")),
 		limit: guarded(() => workout.rate("limit")),

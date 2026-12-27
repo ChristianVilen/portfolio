@@ -11,6 +11,8 @@ import {
 	type WorkoutSet,
 } from "./workout-program";
 
+const UNDO_SECONDS = 5;
+
 export const LIMITS = { weight: { min: 0, max: 500 }, reps: { min: 1, max: 100 } };
 
 export type Field = keyof typeof LIMITS;
@@ -82,6 +84,20 @@ export class Workout {
 		this.#notify(
 			`Set ${number} logged, ${spokenValue("weight", weight, finished)}, ${spokenValue("reps", reps, finished)}. The rest timer runs for ${exercise.restSeconds} seconds.${isLast ? " How hard was the last set?" : ""}`,
 		);
+	}
+
+	get canUndo(): boolean {
+		return this.rest !== undefined && this.rest.elapsedSeconds < UNDO_SECONDS;
+	}
+
+	undo(): void {
+		const { rest } = this;
+		if (!rest || !this.canUndo) return;
+		window.clearInterval(this.#timer);
+		this.current = rest.finished;
+		this.rest = undefined;
+		const { exercise, number } = this.current;
+		this.#notify(`Set ${number} undone. ${exercise.name}, set ${setOfText(this.current)}.`);
 	}
 
 	startSet(): void {

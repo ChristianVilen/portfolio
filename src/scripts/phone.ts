@@ -21,9 +21,10 @@ import {
 	repUnit,
 	setOfText,
 	summaryText,
+	workoutListText,
 } from "./workout-program";
 
-export type PhoneAction = "done" | "start" | EffortId | `${"less" | "more"}-${Field}`;
+export type PhoneAction = "done" | "start" | "undo" | EffortId | `${"less" | "more"}-${Field}`;
 
 /** The return value moves the figure through one rep, when a set is on the screen. */
 export function startPhone(root: HTMLElement, workout: Workout): () => void {
@@ -53,6 +54,7 @@ export function startPhone(root: HTMLElement, workout: Workout): () => void {
 		const { exercise, number, weight, reps } = workout.current;
 		const next = exerciseAfter(exercise);
 		setText(root, "[data-exercise]", exercise.name);
+		setText(root, "[data-exercise-count]", workoutListText(exercise));
 		setText(root, "[data-set-number]", `Set ${setOfText(workout.current)}`);
 		setText(root, "[data-last-time]", exercise.lastTime);
 		setText(root, "[data-weight]", formatKg(weight));
@@ -84,6 +86,9 @@ export function startPhone(root: HTMLElement, workout: Workout): () => void {
 		find(root, "[data-bar]").style.width = `${progress * 100}%`;
 		find(root, '[data-face="rest"]').toggleAttribute("data-is-ready", isReady);
 		setText(root, "[data-rest-state]", isReady ? "Ready" : "Rest");
+		toggle(root, "[data-rest-info]", !workout.canUndo);
+		toggle(root, "[data-undo]", workout.canUndo);
+		setText(root, "[data-done-set]", `Set ${number} done`);
 		setText(root, "[data-start]", isReady ? "Start next set" : "Start now");
 		setText(
 			root,
@@ -131,6 +136,7 @@ export function startPhone(root: HTMLElement, workout: Workout): () => void {
 	const actions: Record<PhoneAction, () => void> = {
 		done: guarded(() => workout.finishSet()),
 		start: guarded(() => workout.startSet()),
+		undo: guarded(() => workout.undo()),
 		easy: guarded(() => workout.rate("easy")),
 		twoLeft: guarded(() => workout.rate("twoLeft")),
 		limit: guarded(() => workout.rate("limit")),
