@@ -14,7 +14,7 @@ The site shows what Christian can do. After ten seconds, a visitor must remember
 ## Pages
 
 - **Home:** opening, Mysli, Swolemate, Motori, Rekku, about, contact. Mysli and Swolemate are the two that Christian is most proud of, so they get the most space.
-- **One case page for each project:** the problem, what I built, one hard decision, and the result.
+- **One case page for each project:** the problem, what I built, and the result. Do not add a section about a hard decision or problem. Christian does not like it.
 
 ## Design
 
@@ -31,7 +31,7 @@ Christian chose prototype D with the night version of Mysli (`prototypes/d-mix/i
 
 ## About text
 
-I'm a full-stack developer at Reaktor, where I work on in-flight connectivity for one of the world's leading airlines. I build new features from the ground up and improve the old code along the way. I talk with teammates and stakeholders early, so that we build the right thing.
+I'm a full-stack developer at Reaktor, where I work on in-flight connectivity for one of the world's leading airlines. I build new features from the ground up and improve the old code along the way. I talk with teammates and stakeholders early.
 
 AI is a big part of how I work. I build agentic workflows, internal tools and validation loops, and I help teams use them day to day.
 

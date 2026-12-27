@@ -12,22 +12,16 @@ links:
 
 ## The problem
 
-A coding agent can work alone for a long time and then stop to ask one question. If you are not at your desk, it waits. You need to see the question and answer it from the phone. But a phone that can approve commands on your Mac must also be safe.
+A coding agent can work alone for a long time and then stop to ask one question. If you are not at your desk, it waits. You should be able to answer from your phone, but nobody else should be able to approve commands on your Mac.
 
 ## What I built
 
-Rekku shows all your agents, with the ones that need you in yellow. You read the chat, allow or deny a command, or dictate the next prompt. The phone does the speech recognition. When you are away from the Mac, you get a push, and the lock screen shows how many agents wait.
+Rekku shows all your agents and marks the ones that need you in yellow. You can read the chat, allow or deny a command, or dictate the next prompt. The speech recognition runs on the phone. When you are away from the Mac, you get a push, and the lock screen shows how many agents are waiting.
 
-The app is written in Swift and talks to a Go server on your own Mac through your private Tailscale network. There is no Rekku cloud service. The server checks both the owner's Tailscale login and a token for each device.
+The app is written in Swift and talks to a Go server on your own Mac through your private Tailscale network. There is no Rekku cloud service. The server checks the owner's Tailscale login and a token for each device.
 
-Small details matter here. When a new approval appears, its buttons ignore taps for half a second. A fast second tap can't approve a command that you haven't read.
-
-## One hard decision
-
-At first, my agents ran in a terminal on the Mac, and Rekku showed that terminal on the phone. After almost two weeks of work on it, I moved my agents to Chasm. There, each agent is a chat and has no terminal.
-
-I could have supported both. Instead, I deleted the code for the terminal and rebuilt the app around the chat. The parts that did not depend on the terminal stayed, such as pairing, pushes, and dictation.
+When a new approval appears, its buttons ignore taps for half a second, so a fast second tap can't approve a command that you haven't read.
 
 ## The result
 
-Rekku went from a design document to open source in two weeks in December 2026. The repository has the reason for each design decision and a security policy. It is early software, and you build it with your own Apple Developer account.
+I went from a design document to an open source app in two weeks, in December 2026. The repository explains the design decisions and has a security policy. For now, you build the app yourself with your own Apple Developer account.

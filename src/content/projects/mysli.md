@@ -15,22 +15,16 @@ links:
 
 ## The problem
 
-It is hard to take good notes and take part in a meeting at the same time. An AI tool can write the notes, but then you have to trust it with the call. You need to know where the audio goes, who said what, and what the tool writes into your own notes.
+It's hard to take part in a meeting and write good notes at the same time. An AI tool can write them for you. But you should know where the audio goes, and you should see the notes before they are saved.
 
 ## What I built
 
-Mysli records a call and transcribes it on the Mac. The audio stays there. The AI tool that you choose writes the summary, with context from your own Markdown notes. You see the page before Mysli saves it to those notes.
+Mysli records a call and transcribes it on the Mac. The audio stays there. Then the AI tool you choose writes a summary, with your own Markdown notes as context. You read it before Mysli saves it.
 
-You can also hold a key and dictate into any app. The rest of the bowl is small tools that I want on every Mac, such as screenshots, clipboard history, and window tiling.
+You can also hold a key and dictate into any app. The other tools are a launcher, screenshots, clipboard history, window tiling, and Keep Awake.
 
-The app is written in Swift. It uses Whisper for speech recognition and removes the echo of the speakers from the microphone recording.
-
-## One hard decision
-
-Mysli knows whose Mac it runs on, so it would be easy to put your name on everything that the microphone hears. I decided against it. In a meeting room, one Mac is often the microphone for everybody, so that voice can be anyone.
-
-Mysli writes "Me" or a room label. For people on a Teams call, it uses a name only when there is enough evidence. An action item without a clear owner says "Unclear". A gap in the notes is easier to fix than a promise with the wrong name on it.
+Mysli is written in Swift and uses Whisper for speech recognition. It also removes the echo of the speakers from the microphone recording.
 
 ## The result
 
-Mysli started in February 2026 as a small screenshot tool called Ku-Ka. Since then it has had more than 70 public releases. It is free and open source, and the app updates itself. You can install it from the website or with Homebrew.
+Mysli started in February 2026 as a small screenshot tool called Ku-Ka. It has had more than 70 public releases since then. You can install it from the website or with Homebrew, and it updates itself.
