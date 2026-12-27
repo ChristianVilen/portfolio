@@ -22,6 +22,10 @@ Christian's portfolio site, at `christian.getmysli.app`. Astro and Tailwind, on 
 - `src/components/Devices.astro`: the watch and the iPhone of the first screen, and their opening move, which is CSS. `devices.ts` starts them with one `Workout` (`workout.ts`), which has the state and all the rules. `watch.ts` and `phone.ts` only draw it and send presses to it.
 - `src/scripts/workout-program.ts`: the data and text formats of the demo. The two components use it too, so that the first screens are complete in the HTML.
 - `src/components/Watch.astro` and `WorkoutPhone.astro`: follow the real screens of the Swolemate apps (`SwolemateWatch/Features/Workout/` and `Swolemate/Features/LiveWorkout/` in its repository). `stick-figure.ts` has a copy of the poses. Do not invent a layout or data.
+- `src/assets/`: the app screenshots are from the real apps with invented data. Never use real training data or real listings.
+  - Swolemate: the simulator, with the launch argument `-demo`. For the rest screen, add `-demo-live-workout rest`.
+  - Rekku: the simulator, with `-demo -demoOpen a-fix-login`.
+  - Motori: the local app in English at 402 px wide, with a separate database. Scroll past the number of listings, because the site must not claim one. The top 62 px are empty, for the status bar.
 - `src/components/AuroraToggle.astro`: the pause button of the aurora. Each page with an aurora needs it. On case pages, `hasAurora` in `ProjectOpening.astro` adds both.
 - `public/share.png`: the link preview image. Its source is `docs/share-image/index.html`, with the render command. Render it again when the first screen changes.
 - `src/styles/projects.css`: the colours of each project. `src/styles/global.css`: shared colours, sizes and type.

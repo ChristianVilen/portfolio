@@ -1,10 +1,11 @@
 ---
+import motoriScreen from "../assets/motori-listings.png";
+import swolemateScreen from "../assets/swolemate-claude-update.png";
 import { lineStyle } from "../data/line-style";
 import type { Project } from "../data/projects";
 import ApprovalCard from "./ApprovalCard.astro";
 import Aurora from "./Aurora.astro";
 import AuroraToggle from "./AuroraToggle.astro";
-import MotorcyclePhoto from "./MotorcyclePhoto.astro";
 import OpeningBowl from "./OpeningBowl.astro";
 import OpeningPhone from "./OpeningPhone.astro";
 import ProjectLinks from "./ProjectLinks.astro";
@@ -15,15 +16,29 @@ interface Props {
 const { project } = Astro.props;
 const { title, titleLine, summary, platforms, status } = project.data;
 
-const openings: Record<string, { Art: typeof MotorcyclePhoto; hasAurora?: boolean }> = {
+type Opening = { hasAurora?: boolean } & (
+	| { Art: typeof OpeningBowl; phone?: never }
+	| { Art?: never; phone: { screen: ImageMetadata; alt: string } }
+);
+const openings: Record<string, Opening> = {
 	mysli: { Art: OpeningBowl, hasAurora: true },
-	swolemate: { Art: OpeningPhone },
-	motori: { Art: MotorcyclePhoto },
+	swolemate: {
+		phone: {
+			screen: swolemateScreen,
+			alt: "Swolemate on iPhone with a Claude Update that raises the overhead press by 1 kg and gives the trap bar more rest",
+		},
+	},
+	motori: {
+		phone: {
+			screen: motoriScreen,
+			alt: "Motori on a phone with search, filters and example listings for a Ducati Scrambler Icon and a Yamaha YZF-R6",
+		},
+	},
 	rekku: { Art: ApprovalCard },
 };
 const opening = openings[project.id];
 if (!opening) throw new Error(`No art for the project "${project.id}" in ProjectOpening.astro`);
-const { Art, hasAurora = false } = opening;
+const { Art, phone, hasAurora = false } = opening;
 ---
 <div class="band" data-aurora-scene={hasAurora ? "" : undefined}>
   {hasAurora && <Aurora calm />}
@@ -31,7 +46,7 @@ const { Art, hasAurora = false } = opening;
     <div class="@container"><h1 class="display-line on-edge" style={lineStyle(titleLine)}>{title}</h1></div>
     <div class="art">
       <div class="@container">
-        <Art priority />
+        {phone ? <OpeningPhone {...phone} priority /> : <Art priority />}
       </div>
     </div>
   </div>

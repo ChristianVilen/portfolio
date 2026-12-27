@@ -1,14 +1,15 @@
 ---
-import updateScreen from "../assets/swolemate-claude-update.png";
 import Phone from "./Phone.astro";
 
 interface Props {
+	screen: ImageMetadata;
+	alt: string;
 	priority?: boolean;
 }
-const { priority } = Astro.props;
+const { screen, alt, priority } = Astro.props;
 ---
 <div class="phone">
-  <Phone screen={updateScreen} width={272} priority={priority} alt="Swolemate on iPhone with a Claude Update that raises the overhead press by 1 kg and gives the trap bar more rest" />
+  <Phone screen={screen} width={272} priority={priority} alt={alt} />
 </div>
 
 <style>
