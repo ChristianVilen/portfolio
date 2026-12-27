@@ -48,7 +48,7 @@ import WorkoutPhone from "./WorkoutPhone.astro";
   }
   @keyframes watch-from-middle {
     from {
-      transform: translate(calc(50cqi - 50%), var(--watch-rise, 0));
+      transform: translateX(calc(50cqi - 50%));
     }
   }
   @keyframes phone-from-behind {
@@ -59,23 +59,10 @@ import WorkoutPhone from "./WorkoutPhone.astro";
 
   @media (max-width: 760px) {
     .devices {
-      --unit: min(0.262vw, 1.3px);
-      --watch-pt: calc(1.4 * var(--unit));
-      --phone-pt: calc(0.66 * var(--unit));
-      --watch-rise: calc(-50 * var(--unit));
-      width: auto;
-      height: calc(560 * var(--unit));
-      margin-inline: calc(-1 * var(--gutter));
-      overflow: clip;
-    }
-    .watch-place {
-      inset-block: auto 0;
-      left: var(--gutter);
-    }
-    .phone-place {
-      top: calc(6 * var(--unit));
-      right: calc(14 * var(--unit));
-      translate: none;
+      --unit: min(0.152vw, 0.76px);
+      justify-self: center;
+      height: calc(660 * var(--unit));
+      margin-block: 1.75rem 2rem;
     }
   }
 </style>
