@@ -2,52 +2,63 @@
 import { Image } from "astro:assets";
 import portrait from "../assets/christian-vilen.webp";
 ---
-<section class="wrap" id="about" aria-labelledby="about-title">
-  <h2 class="title" id="about-title">About me</h2>
-  <div class="row">
-    <Image src={portrait} width={440} alt="Christian Vilen, with round glasses and a green vest, arms crossed" />
-    <div>
-      <p class="lead">I’m a full-stack developer at Reaktor, where I work on <span class="whitespace-nowrap">in-flight</span> connectivity for one of the world’s leading airlines. I build new features from the ground up and improve the old code along the way. I talk with teammates and stakeholders early.</p>
-      <p class="more">AI is a big part of how I work. I build agentic workflows, internal tools and validation loops, and I help teams use them day to day.</p>
+<section class="wrap about" id="about" aria-labelledby="about-title">
+  <div class="grid">
+    <div class="photo">
+      <Image src={portrait} width={320} alt="Christian Vilen, wearing round glasses and a green vest" />
+    </div>
+    <div class="copy">
+      <h2 class="section-title" id="about-title">About me</h2>
+      <p class="lead">
+        I’m a full-stack developer at Reaktor, where I work on <span class="whitespace-nowrap">in-flight</span> connectivity for one of the world’s leading airlines. I build new features from the ground up, improve old code along the way, and talk with teammates and stakeholders early.
+      </p>
+      <p class="more">
+        AI is a big part of how I work. I build agentic workflows, internal tools, and validation loops, and I help teams use them day to day.
+      </p>
     </div>
   </div>
 </section>
 
 <style>
-  section {
-    padding-top: var(--between);
+  .about {
+    padding-top: var(--section-gap);
   }
-  .row {
+  .grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    gap: 2rem clamp(24px, 4vw, 72px);
-    align-items: end;
-    margin-top: clamp(2rem, 4vw, 3.5rem);
+    grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+    gap: clamp(1.75rem, 4vw, 3.5rem);
+    align-items: start;
+    padding-top: clamp(2.5rem, 5vw, 4rem);
+    border-top: 1px solid var(--color-border);
   }
-  img {
+  .photo :global(img) {
     width: 100%;
     height: auto;
+    border-radius: 12px;
+    border: 1px solid var(--color-border);
   }
   .lead {
-    font-size: clamp(1.625rem, 3vw, 2.875rem);
-    line-height: 1.16;
-    letter-spacing: -0.03em;
-    font-weight: 500;
+    margin-top: 1.15rem;
+    font-size: clamp(1.125rem, 1.7vw, 1.375rem);
+    line-height: 1.44;
+    color: var(--color-ink);
+    max-width: 48ch;
     text-wrap: pretty;
   }
   .more {
-    font-size: var(--text-large);
-    line-height: 1.42;
-    margin-top: 1.6em;
-    max-width: 31em;
+    margin-top: 1rem;
+    font-size: 1.03125rem;
+    line-height: 1.58;
+    color: var(--color-ink-soft);
+    max-width: 52ch;
     text-wrap: pretty;
   }
-  @media (max-width: 760px) {
-    .row {
+  @media (max-width: 720px) {
+    .grid {
       grid-template-columns: minmax(0, 1fr);
     }
-    img {
-      max-width: 20rem;
+    .photo {
+      max-width: 180px;
     }
   }
 </style>

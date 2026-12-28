@@ -10,12 +10,16 @@ const { title, links } = project.data;
 ---
 {(withCase || links?.site || links?.code) && (
   <div class="links">
-    {withCase && <a class="case" href={`/projects/${project.id}/`} aria-label={`Read the case: ${title}`}>Read the case</a>}
-    {(links?.site || links?.code) && (
-      <div class="outside">
-        {links.site && <a href={links.site}>{new URL(links.site).hostname}</a>}
-        {links.code && <a href={links.code} aria-label={`Code on GitHub: ${title}`}>Code on GitHub</a>}
-      </div>
+    {withCase && (
+      <a class="case" href={`/projects/${project.id}/`} aria-label={`Read the case: ${title}`}>
+        Read the case
+      </a>
+    )}
+    {links?.site && <a class="ext" href={links.site}>{new URL(links.site).hostname}</a>}
+    {links?.code && (
+      <a class="ext" href={links.code} aria-label={`Code on GitHub: ${title}`}>
+        GitHub
+      </a>
     )}
   </div>
 )}
@@ -25,32 +29,37 @@ const { title, links } = project.data;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.6rem 1.8rem;
-    margin-top: 1.7rem;
-    font-weight: 600;
-  }
-  /* The links out of the site go to the next line together, so that no link stands alone there on phones. */
-  .outside {
-    display: flex;
-    gap: 1.8rem;
-    white-space: nowrap;
-  }
-  .outside a {
-    padding-block: 0.7rem;
-    text-decoration-color: var(--accent);
-    text-decoration-thickness: 4px;
-  }
-  .outside a:hover {
-    text-decoration-color: currentColor;
+    gap: 0.75rem 1.35rem;
+    margin-top: 1.5rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
   }
   .case {
-    background: var(--accent);
-    color: var(--color-ink);
-    padding: 0.8rem 1.3rem;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.55rem 1rem;
+    border-radius: 7px;
+    background: var(--color-ink);
+    color: var(--color-ground);
+    font-weight: 600;
     text-decoration: none;
+    transition: transform 150ms var(--ease-snappy), background-color 160ms ease;
   }
   .case:hover {
-    background: var(--button-hover, var(--color-ink));
-    color: var(--button-hover-ink, #fff);
+    background: #ffffff;
+  }
+  .case:active {
+    transform: scale(0.97);
+  }
+  .ext {
+    padding-block: 0.35rem;
+    color: var(--color-ink-soft);
+    text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent);
+    text-decoration-thickness: 1.5px;
+    transition: color 160ms ease, text-decoration-color 160ms ease;
+  }
+  .ext:hover {
+    color: var(--color-ink);
+    text-decoration-color: var(--accent);
   }
 </style>

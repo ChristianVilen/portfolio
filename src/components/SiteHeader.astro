@@ -1,67 +1,84 @@
 ---
-import { getProjects } from "../data/projects";
+import { getProjects, type ProjectId } from "../data/projects";
 
+interface Props {
+	activeProject?: ProjectId;
+}
+const { activeProject } = Astro.props;
 const projects = await getProjects();
+const isHome = Astro.url.pathname === "/";
 ---
-<header class="wrap">
-  <a class="name" href="/">Christian Vilen</a>
-  <nav aria-label="Main">
-    <ul>
-      {projects.map(({ id, data }) => <li><a href={`/#${id}`}>{data.title}</a></li>)}
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
+<header class="site-header">
+  <div class="wrap inner">
+    <a class="name" href="/" aria-current={isHome ? "page" : undefined}>Christian Vilen</a>
+    <nav aria-label="Main">
+      <ul>
+        {projects.map(({ id, data }) => {
+          const isCurrent = activeProject === id;
+          const href = activeProject ? `/projects/${id}/` : `/#${id}`;
+          return (
+            <li>
+              <a href={href} aria-current={isCurrent ? "page" : undefined}>{data.title}</a>
+            </li>
+          );
+        })}
+        <li><a href="#contact">Get in touch</a></li>
+      </ul>
+    </nav>
+  </div>
 </header>
 
 <style>
-  /* The header has no background: it lies on the coloured top of each page, which leaves --header-height free. */
-  header {
-    position: absolute;
-    z-index: 2;
-    inset: 0 0 auto;
-    padding-top: 28px;
+  .site-header {
+    border-bottom: 1px solid var(--color-border);
+  }
+  .inner {
+    min-height: 4.5rem;
+    padding-block: 0.9rem;
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
-    gap: 4px 36px;
-    color: var(--band-ink, var(--color-ink));
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
   }
   .name {
-    font-weight: 700;
-    font-size: 1.25rem;
+    display: inline-block;
+    padding-block: 0.35rem;
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: -0.01em;
+    color: var(--color-ink);
     text-decoration: none;
   }
   ul {
     display: flex;
     flex-wrap: wrap;
-    gap: 0 22px;
+    gap: 0.25rem 1.5rem;
+    font-size: 0.9375rem;
+    color: var(--color-ink-soft);
   }
   li a {
     display: inline-block;
-    padding-block: 8px;
-    text-decoration-color: transparent;
+    padding-block: 0.4rem;
+    text-decoration: none;
   }
-  li a:hover {
-    text-decoration-color: currentColor;
+  li a:hover,
+  li a[aria-current="page"] {
+    color: var(--color-ink);
   }
-  @media (max-width: 760px) {
-    header {
-      padding-top: 16px;
-      gap: 0 18px;
-    }
-    .name {
-      flex-basis: 100%;
+  li a[aria-current="page"] {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-underline-offset: 0.35em;
+    text-decoration-thickness: 1.5px;
+  }
+  @media (max-width: 640px) {
+    .inner {
+      gap: 0.25rem 1rem;
     }
     ul {
-      gap: 0 clamp(10px, 4vw, 16px);
-      font-size: clamp(1rem, 4.4vw, 1.0625rem);
-    }
-  }
-  /* Keeps the menu on one row down to 320px. A second row would cover the title of the page. */
-  @media (max-width: 350px) {
-    ul {
-      gap: 0 10px;
-      font-size: 0.9375rem;
+      gap: 0.1rem 1rem;
+      font-size: 0.875rem;
     }
   }
 </style>

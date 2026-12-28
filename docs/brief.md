@@ -4,7 +4,7 @@ This is the source for the text and the facts on the site. Do not add a claim ab
 
 ## Goal
 
-The site shows what Christian can do. After ten seconds, a visitor must remember: **this person takes products from idea to release, on any platform.** The projects prove it.
+Show the real products Christian builds across macOS, iOS, watchOS, and the web, without pitch slogans or gimmicks.
 
 - Language: English, first person, plain words, sentence case.
 - Address: `christian.getmysli.app`, on GitHub Pages.
@@ -13,27 +13,28 @@ The site shows what Christian can do. After ten seconds, a visitor must remember
 
 ## Pages
 
-- **Home:** opening, Mysli, Swolemate, Motori, Rekku, about, contact. Mysli and Swolemate are the two that Christian is most proud of, so they get the most space.
+- **Home:** intro, Mysli, Swolemate, Motori and Rekku side by side, about, contact. Mysli leads on the first screen, and Mysli and Swolemate get the most space.
 - **One case page for each project:** the problem, what I built, and the result. Do not add a section about a hard decision or problem. Christian does not like it.
 
 ## Design
 
-Christian chose prototype D with the night version of Mysli (`prototypes/d-mix/index.html?mysli=night`) on 2026-12-26.
+Christian chose a blend of ideas 3 and 7 from `prototypes/ideas/index.html` on 2026-12-28.
 
-- **Opening:** sky blue, with an Apple Watch that visitors can use. It follows the real screens of the Swolemate Watch app: the set, the rest timer, the effort question, and the value editor. It uses the app's demo program. After a moment, an iPhone moves in beside the watch, once. It shows the real live workout view and stays in step with the watch.
-- **Projects:** each one starts with the need that it answers, in very large type. The product touches the sentence and completes it.
-  - Mysli: "I can listen, or I can take notes."
-  - Swolemate: "My phone should stay in the gym bag."
-  - Motori: "The bike, the gear and the parts belong in one place."
-  - Rekku: "An agent is waiting, and I'm not at my desk."
-- **Mysli:** the sky of the opening turns to night, with an aurora in the colours of the app (`#ff6b8b`, `#ffa45b`, `#7b8cff`, `#5de4c7`). The aurora and the opening with the watch and the phone are the only things on the site that move by themselves.
-- **Type:** Familjen Grotesk only. Each line of a sentence fills the full width through its size.
+- **Ground:** low-glare darkroom graphite (`#0a0b0e`) across the home page and all four case pages, so the dark native apps (Mysli, Swolemate, Rekku) sit naturally without looking like black boxes pasted on white.
+- **Opening:** plain role headline ("Full-stack developer at Reaktor.") and two short factual sentences, placing Mysli immediately visible in the first viewport.
+- **Surfaces:** each product sits in a stage suited to its material.
+  - **Mysli:** dark anodized aluminum stage with a native dark-mode macOS screenshot (`mysli-meetings.png` on home, `mysli-home.png` on its case page) and the dictation pill.
+  - **Swolemate:** pure OLED black stage (`#040506`) with non-interactive real Watch and iPhone captures inside machined dark titanium hardware frames (`DeviceWatch.astro` and `DevicePhone.astro`), plus a silent looping watchOS demo recording (`public/media/swolemate-watch.mp4`) with static poster fallback for reduced motion, laid out so a real wrist photograph can replace the watch frame later.
+  - **Motori:** darkroom card framing the sunlit Finnish forest road photograph (`motorcycle-forest-road-1600w.webp`), paired with `motori-listings.png` on the case page.
+  - **Rekku:** deep terminal slate stage framing the real iPhone command approval screen (`rekku-approval.png`).
+- **Motion:** subtle CSS motion on Mysli's dictation pill, cross-document View Transitions into case pages, one-shot glass sheen and depth on home card hover, and a silent watchOS demo loop on Swolemate that loads and plays only when reduced motion is off and autoplay succeeds.
+- **Type:** Familjen Grotesk for headings and body, system monospace for small platform metadata.
 
 ## About text
 
-I'm a full-stack developer at Reaktor, where I work on in-flight connectivity for one of the world's leading airlines. I build new features from the ground up and improve the old code along the way. I talk with teammates and stakeholders early.
+I'm a full-stack developer at Reaktor, where I work on in-flight connectivity for one of the world's leading airlines. I build new features from the ground up, improve old code along the way, and talk with teammates and stakeholders early.
 
-AI is a big part of how I work. I build agentic workflows, internal tools and validation loops, and I help teams use them day to day.
+AI is a big part of how I work. I build agentic workflows, internal tools, and validation loops, and I help teams use them day to day.
 
 ## Contact
 

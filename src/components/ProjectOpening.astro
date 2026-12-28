@@ -1,132 +1,209 @@
 ---
-import motoriScreen from "../assets/motori-listings.png";
-import swolemateScreen from "../assets/swolemate-claude-update.png";
-import { lineStyle } from "../data/line-style";
-import type { Project } from "../data/projects";
-import ApprovalCard from "./ApprovalCard.astro";
-import Aurora from "./Aurora.astro";
-import AuroraToggle from "./AuroraToggle.astro";
-import OpeningBowl from "./OpeningBowl.astro";
-import OpeningPhone from "./OpeningPhone.astro";
+import { Image } from "astro:assets";
+import roadPhoto from "../assets/motorcycle-forest-road-1600w.webp";
+import motoriListings from "../assets/motori-listings.png";
+import mysliHome from "../assets/mysli-home.png";
+import rekkuApproval from "../assets/rekku-approval.png";
+import swolemateClaude from "../assets/swolemate-claude-update.png";
+import swolemateWatch from "../assets/swolemate-watch-set.png";
+import { isProjectId, type Project } from "../data/projects";
+import DevicePhone from "./DevicePhone.astro";
+import DeviceWatch from "./DeviceWatch.astro";
+import MacWindow from "./MacWindow.astro";
 import ProjectLinks from "./ProjectLinks.astro";
 
 interface Props {
 	project: Project;
 }
 const { project } = Astro.props;
-const { title, titleLine, summary, platforms, status } = project.data;
-
-type Opening = { hasAurora?: boolean } & (
-	| { Art: typeof OpeningBowl; phone?: never }
-	| { Art?: never; phone: { screen: ImageMetadata; alt: string } }
-);
-const openings: Record<string, Opening> = {
-	mysli: { Art: OpeningBowl, hasAurora: true },
-	swolemate: {
-		phone: {
-			screen: swolemateScreen,
-			alt: "Swolemate on iPhone with a Claude Update that raises the overhead press by 1 kg and gives the trap bar more rest",
-		},
-	},
-	motori: {
-		phone: {
-			screen: motoriScreen,
-			alt: "Motori on a phone with search, filters and example listings for a Ducati Scrambler Icon and a Yamaha YZF-R6",
-		},
-	},
-	rekku: { Art: ApprovalCard },
-};
-const opening = openings[project.id];
-if (!opening) throw new Error(`No art for the project "${project.id}" in ProjectOpening.astro`);
-const { Art, phone, hasAurora = false } = opening;
+const { title, summary, platforms, status } = project.data;
+if (!isProjectId(project.id)) {
+	throw new Error(`No case stage configured for project "${project.id}" in ProjectOpening.astro`);
+}
 ---
-<div class="band" data-aurora-scene={hasAurora ? "" : undefined}>
-  {hasAurora && <Aurora calm />}
-  <div class="stand wrap">
-    <div class="@container"><h1 class="display-line on-edge" style={lineStyle(titleLine)}>{title}</h1></div>
-    <div class="art">
-      <div class="@container">
-        {phone ? <OpeningPhone {...phone} priority /> : <Art priority />}
-      </div>
+<section class="wrap opening" aria-labelledby="project-title">
+  <div class="head">
+    <div>
+      <a class="back" href="/">All projects</a>
+      <p class="kicker meta">{platforms.join(", ")} · {status}</p>
+      <h1 id="project-title">{title}</h1>
+    </div>
+    <div class="intro">
+      <p class="summary">{summary}</p>
+      <ProjectLinks project={project} withCase={false} />
     </div>
   </div>
-</div>
-<div class="facts wrap">
-  <div>
-    <ul>
-      <li>{platforms.join(", ")}</li>
-      <li>{status}</li>
-    </ul>
-    {hasAurora && <AuroraToggle />}
+
+  <div class:list={["surface-stage", `surface-${project.id}`, "stage"]}>
+    {project.id === "mysli" && (
+      <div class="mysli-frame">
+        <MacWindow
+          screen={mysliHome}
+          width={980}
+          priority
+          alt="Mysli workspace Home view on macOS showing upcoming meetings, recent meeting summaries, and the last dictation"
+        />
+      </div>
+    )}
+
+    {project.id === "swolemate" && (
+      <div class="swole-pair">
+        <DeviceWatch
+          class="watch"
+          screen={swolemateWatch}
+          video="/media/swolemate-watch.mp4"
+          width={210}
+          priority
+          transitionName="project-watch-swolemate"
+          alt="Swolemate on Apple Watch showing set 2 of 3 for dumbbell bench press, 12.5 kg per hand, 10 reps, and a Done button"
+        />
+        <DevicePhone
+          class="phone"
+          screen={swolemateClaude}
+          width={280}
+          priority
+          transitionName="project-phone-swolemate"
+          alt="Swolemate on iPhone showing a Claude Update proposing changes to overhead press weight and trap bar deadlift rest, with an Apply 4 changes button"
+        />
+      </div>
+    )}
+
+    {project.id === "motori" && (
+      <div class="motori-pair">
+        <Image
+          class="road"
+          src={roadPhoto}
+          width={860}
+          widths={[540, 860, 1400]}
+          priority
+          alt="A motorcycle parked beside a quiet paved road in a Finnish forest"
+        />
+        <DevicePhone
+          class="phone"
+          screen={motoriListings}
+          width={260}
+          priority
+          alt="Motori on iPhone with search, category filters, and example motorcycle listings"
+        />
+      </div>
+    )}
+
+    {project.id === "rekku" && (
+      <div class="rekku-frame">
+        <DevicePhone
+          class="phone"
+          screen={rekkuApproval}
+          width={280}
+          priority
+          alt="Rekku on iPhone asking to allow or deny the command swift test --filter Login"
+        />
+      </div>
+    )}
   </div>
-  <div>
-    <p class="summary">{summary}</p>
-    <ProjectLinks project={project} withCase={false} />
-  </div>
-</div>
+</section>
 
 <style>
-  .band {
-    position: relative;
-    isolation: isolate;
-    overflow-x: clip;
-    background: var(--band);
+  .opening {
+    padding-top: clamp(2.25rem, 5vw, 3.75rem);
   }
-  .stand {
+  .head {
     display: grid;
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-    column-gap: clamp(24px, 5vw, 80px);
+    grid-template-columns: var(--case-cols);
+    column-gap: var(--case-gap);
+    row-gap: 1.25rem;
     align-items: end;
-    min-height: clamp(25rem, 40vw, 36rem);
-    padding-top: var(--header-height);
+    padding-bottom: clamp(2rem, 4vw, 3rem);
+  }
+  .back {
+    display: inline-block;
+    padding-block: 0.4rem;
+    font-size: 0.875rem;
+    color: var(--color-ink-soft);
+    text-decoration: none;
+    margin-bottom: 0.85rem;
+  }
+  .back:hover {
+    color: var(--color-ink);
+  }
+  .meta {
+    margin-bottom: 0.55rem;
   }
   h1 {
-    position: relative;
-    top: var(--overlap);
-    --largest: 17rem;
-  }
-  /* Cuts the light of the bowl and the lower part of the phone at the edge. */
-  .art {
-    justify-self: end;
-    width: 90%;
-    clip-path: inset(-100vh -100vw 0);
-  }
-  .facts {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    gap: 1.5rem clamp(24px, 4vw, 72px);
-    padding-top: clamp(3.5rem, 7vw, 6rem);
-  }
-  .facts ul {
+    font-size: clamp(2.5rem, 5vw, 3.75rem);
     font-weight: 600;
-    line-height: 1.6;
+    letter-spacing: -0.035em;
+    line-height: 1.04;
   }
   .summary {
-    font-size: clamp(1.5rem, 2.5vw, 2.25rem);
-    font-weight: 500;
-    letter-spacing: -0.02em;
-    line-height: 1.22;
-    max-width: 26em;
+    font-size: clamp(1.125rem, 1.65vw, 1.375rem);
+    line-height: 1.46;
+    color: var(--color-ink-body);
+    max-width: 48ch;
     text-wrap: pretty;
   }
+  .stage {
+    padding: clamp(1.5rem, 4vw, 3.5rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .mysli-frame {
+    width: min(100%, 920px);
+  }
+  .swole-pair {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(1.5rem, 4vw, 3.25rem);
+  }
+  .swole-pair :global(.watch) {
+    width: clamp(135px, 18vw, 195px);
+    flex: none;
+  }
+  .swole-pair :global(.phone) {
+    width: clamp(205px, 26vw, 272px);
+    flex: none;
+  }
+  .motori-pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(210px, 0.55fr);
+    gap: clamp(1.5rem, 3.5vw, 2.75rem);
+    align-items: center;
+    width: 100%;
+  }
+  .motori-pair :global(.road) {
+    width: 100%;
+    height: 100%;
+    max-height: 520px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid var(--color-border);
+  }
+  .motori-pair :global(.phone) {
+    width: min(100%, 260px);
+    justify-self: center;
+  }
+  .rekku-frame :global(.phone) {
+    width: clamp(220px, 28vw, 276px);
+  }
+  @media (max-width: 900px) {
+    .head {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .motori-pair {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
   @media (max-width: 760px) {
-    .stand {
-      grid-template-columns: minmax(0, 1fr);
-      row-gap: 2.5rem;
-      min-height: 0;
-      padding-top: calc(var(--header-height) + 2rem);
+    .swole-pair {
+      gap: 1rem;
     }
-    /* On phones only the product stands on the edge, and the name stays in the colour. */
-    h1 {
-      --largest: 8rem;
-      color: var(--band-ink);
-      background: none;
+    .swole-pair :global(.watch) {
+      width: 36%;
     }
-    .art {
-      justify-self: center;
-    }
-    .facts {
-      grid-template-columns: minmax(0, 1fr);
+    .swole-pair :global(.phone) {
+      width: 56%;
     }
   }
 </style>

@@ -1,32 +1,42 @@
 ---
+import approvalScreen from "../assets/rekku-approval.png";
 import { getProject } from "../data/projects";
-import ApprovalCard from "./ApprovalCard.astro";
-import NeedLine from "./NeedLine.astro";
-import ProjectText from "./ProjectText.astro";
+import DevicePhone from "./DevicePhone.astro";
+import ProjectCard from "./ProjectCard.astro";
 
 const project = await getProject("rekku");
 ---
-<article id="rekku" class="@container" data-project="rekku" aria-labelledby="rekku-need">
-  <h2 id="rekku-need">
-    <NeedLine em={7.817} only="wide">An agent is waiting,</NeedLine>
-    <NeedLine em={3.598} only="narrow">An agent</NeedLine>
-    <NeedLine em={4.063} only="narrow">is waiting,</NeedLine>
-    <NeedLine em={4.438}>and I’m not</NeedLine>
-    <NeedLine em={4.538}>at my desk.</NeedLine>
-  </h2>
-  <ApprovalCard />
-  <ProjectText project={project} stacked>
-    Rekku shows which coding agent on your Mac needs you, and you approve its command with a tap. It connects privately through Tailscale, with no Rekku cloud service.
-    <Fragment slot="proof">
-      A Swift app and a Go server. {project.data.status}, an unofficial companion to Chasm.
-    </Fragment>
-  </ProjectText>
-</article>
+<ProjectCard project={project} kicker="04 · iPhone & iPad · Swift & Go" hasDevice>
+  <div class="media surface-rekku" slot="media">
+    <DevicePhone
+      class="phone"
+      screen={approvalScreen}
+      width={240}
+      alt="Rekku on iPhone asking to allow or deny the command swift test --filter Login"
+    />
+  </div>
+  An iPhone and iPad app that follows the coding agents running on your Mac. You see which agent needs you, read its chat, and approve a command with a tap over a private Tailscale network.
+  <Fragment slot="proof">
+    {project.data.status}. Unofficial companion to Chasm, with no Rekku cloud service.
+  </Fragment>
+</ProjectCard>
 
 <style>
-  /* The tail of the last line goes over the card. */
-  h2 {
-    position: relative;
-    z-index: 1;
+  .media {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: clamp(1.25rem, 2.5vw, 1.75rem);
+  }
+  .media :global(.phone) {
+    width: clamp(185px, 46%, 228px);
+    transition: transform 380ms var(--ease-snappy);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    :global(#rekku:hover) .media :global(.phone) {
+      transform: translateY(-5px);
+    }
   }
 </style>

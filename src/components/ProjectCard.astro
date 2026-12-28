@@ -1,0 +1,69 @@
+---
+import type { Project } from "../data/projects";
+import ProjectLinks from "./ProjectLinks.astro";
+
+interface Props {
+	project: Project;
+	kicker: string;
+	hasDevice?: boolean;
+}
+const { project, kicker, hasDevice = false } = Astro.props;
+const headingId = `${project.id}-title`;
+---
+<article
+  class="surface-stage surface-motori card"
+  id={project.id}
+  data-project={project.id}
+  data-stage={hasDevice ? "" : undefined}
+  aria-labelledby={headingId}
+>
+  <slot name="media" />
+  <div class="body">
+    <p class="kicker">{kicker}</p>
+    <h2 id={headingId}>{project.data.title}</h2>
+    <p class="summary"><slot /></p>
+    <p class="proof"><slot name="proof" /></p>
+    <ProjectLinks project={project} />
+  </div>
+</article>
+
+<style>
+  .card {
+    display: flex;
+    flex-direction: column;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .card:hover {
+      border-color: var(--color-border-strong);
+    }
+  }
+  .body {
+    padding: clamp(1.5rem, 2.8vw, 2.25rem);
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  h2 {
+    margin-top: 0.6rem;
+    font-size: clamp(1.5rem, 2.3vw, 1.875rem);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+  }
+  .summary {
+    margin-top: 0.75rem;
+    color: var(--color-ink-body);
+    font-size: 0.9875rem;
+    line-height: 1.56;
+    text-wrap: pretty;
+  }
+  .proof {
+    margin-top: 0.75rem;
+    color: var(--color-ink-muted);
+    font-size: 0.9rem;
+  }
+  .body :global(.links) {
+    margin-top: auto;
+    padding-top: 1.4rem;
+  }
+</style>

@@ -1,30 +1,40 @@
 ---
+import { Image } from "astro:assets";
+import roadPhoto from "../assets/motorcycle-forest-road-1600w.webp";
 import { getProject } from "../data/projects";
-import MotorcyclePhoto from "./MotorcyclePhoto.astro";
-import NeedLine from "./NeedLine.astro";
-import ProjectText from "./ProjectText.astro";
+import ProjectCard from "./ProjectCard.astro";
 
 const project = await getProject("motori");
 ---
-<article id="motori" class="@container" data-project="motori" aria-labelledby="motori-need">
-  <h2 id="motori-need">
-    <NeedLine em={7.073} only="wide">The bike, the gear</NeedLine>
-    <NeedLine em={8.237} only="wide">and the parts belong</NeedLine>
-    <NeedLine em={3.595} only="narrow">The bike,</NeedLine>
-    <NeedLine em={5.06} only="narrow">the gear and</NeedLine>
-    <NeedLine em={6.5} only="narrow">the parts belong</NeedLine>
-    <NeedLine em={4.985} class="on-photo">in one place.</NeedLine>
-  </h2>
-  <MotorcyclePhoto />
-  <ProjectText project={project} stacked>
-    Motori is a marketplace for motorcycles, riding gear and parts in Finland, in Finnish and English. I built it with React&nbsp;19, TanStack Start and Postgres, on a Hetzner server.
-    <Fragment slot="proof">{project.data.status}.</Fragment>
-  </ProjectText>
-</article>
+<ProjectCard project={project} kicker="03 · Web · React 19 · TanStack Start">
+  <div class="media" slot="media">
+    <Image
+      src={roadPhoto}
+      width={720}
+      widths={[480, 720, 1200]}
+      alt="A motorcycle parked at the edge of a quiet paved road winding through a Finnish forest"
+    />
+  </div>
+  A marketplace for motorcycles, riding gear, and parts in Finland, in Finnish and English. Separate search and filters for each category, built with Postgres on a Hetzner server.
+  <Fragment slot="proof">{project.data.status}.</Fragment>
+</ProjectCard>
 
 <style>
-  /* 0.165em is the length of the tail of the p, so the tail ends at the top of the photo. The forest there is dark, and would hide it. */
-  h2 :global(.on-photo) {
-    margin-bottom: 0.165em;
+  .media {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #0d1016;
+  }
+  .media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 520ms var(--ease-snappy);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    :global(#motori:hover) .media :global(img) {
+      transform: scale(1.028);
+    }
   }
 </style>

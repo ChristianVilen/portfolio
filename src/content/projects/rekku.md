@@ -1,8 +1,6 @@
 ---
 title: Rekku
-titleLine:
-  em: 2.558
-summary: An iPhone and iPad app that follows the coding agents that run on your Mac. You see which agent needs you, read its chat, and approve a command with a tap.
+summary: An iPhone and iPad app that follows coding agents running on your Mac. See which agent needs you, read its chat, and approve a command with a tap.
 order: 4
 platforms: [iPhone, iPad]
 status: Early software, open source
@@ -12,16 +10,14 @@ links:
 
 ## The problem
 
-A coding agent can work alone for a long time and then stop to ask one question. If you are not at your desk, it waits. You should be able to answer from your phone, but nobody else should be able to approve commands on your Mac.
+A coding agent can work alone for a long time and then pause to ask one question. Away from your desk, it sits idle. You want to answer from your phone without exposing command approval on your Mac to the public internet.
 
 ## What I built
 
-Rekku shows all your agents and marks the ones that need you in yellow. You can read the chat, allow or deny a command, or dictate the next prompt. The speech recognition runs on the phone. When you are away from the Mac, you get a push, and the lock screen shows how many agents are waiting.
+Rekku is an unofficial companion to Chasm. It lists your agents and highlights the ones waiting on you in yellow. You can read the chat, allow or deny a command, or dictate the next prompt using on-device speech recognition. When you are away from the Mac, a push arrives and the lock screen shows how many agents are waiting.
 
-The app is written in Swift and talks to a Go server on your own Mac through your private Tailscale network. There is no Rekku cloud service. The server checks the owner's Tailscale login and a token for each device.
-
-When a new approval appears, its buttons ignore taps for half a second, so a fast second tap can't approve a command that you haven't read.
+The app is written in Swift and connects to a Go server on your Mac over your private Tailscale network. There is no Rekku cloud service. The server checks the owner’s Tailscale login and a per-device token. When a new approval appears, its buttons ignore taps for half a second so a fast second tap cannot approve an unread command.
 
 ## The result
 
-I went from a design document to an open source app in two weeks, in December 2026. The repository explains the design decisions and has a security policy. For now, you build the app yourself with your own Apple Developer account.
+I went from a design document to an open-source app in two weeks in December 2026. The repository documents the design decisions and includes a security policy. For now, you build the app with your own Apple Developer account.

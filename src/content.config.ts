@@ -6,11 +6,6 @@ const projects = defineCollection({
 	loader: glob({ pattern: "*.md", base: "./src/content/projects" }),
 	schema: z.object({
 		title: z.string(),
-		/** The measurements of the title in em, for display-line and on-edge in global.css. Measure them again when it changes. */
-		titleLine: z.object({
-			em: z.number(),
-			tails: z.object({ start: z.number(), end: z.number() }).optional(),
-		}),
 		summary: z.string(),
 		order: z.number(),
 		platforms: z.array(z.string()),

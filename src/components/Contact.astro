@@ -1,32 +1,57 @@
 ---
-import { lineStyle } from "../data/line-style";
 import { contact } from "../data/site";
 ---
-<footer class="wrap" id="contact">
-  <h2 class="title">Get in touch</h2>
-  <div class="@container"><a class="display-line mail" style={lineStyle({ em: contact.emailEm })} href={`mailto:${contact.email}`}>{contact.email}</a></div>
-  <a class="linkedin" href={contact.linkedIn}>LinkedIn</a>
+<footer class="wrap footer" id="contact">
+  <div class="inner">
+    <div>
+      <p class="kicker">Contact</p>
+      <h2 class="section-title">Get in touch</h2>
+    </div>
+    <div class="channels">
+      <a class="mail" href={`mailto:${contact.email}`}>{contact.email}</a>
+      <a class="linkedin" href={contact.linkedIn}>LinkedIn</a>
+    </div>
+  </div>
 </footer>
 
 <style>
-  footer {
-    padding-block: var(--between) clamp(6rem, 8vw, 8rem);
+  .footer {
+    padding-block: var(--section-gap) clamp(3.5rem, 6vw, 5.5rem);
+  }
+  .inner {
+    padding-top: clamp(2.5rem, 4.5vw, 3.5rem);
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.5rem 2.5rem;
+  }
+  h2 {
+    margin-top: 0.5rem;
+  }
+  .channels {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.75rem 1.75rem;
   }
   .mail {
-    line-height: 1.15;
-    margin-top: 0.2em;
-    text-decoration: none;
-  }
-  .mail:hover {
-    text-decoration: underline;
-    text-decoration-thickness: 0.06em;
-    text-underline-offset: 0.12em;
+    display: inline-block;
+    padding-block: 0.35rem;
+    font-size: clamp(1.125rem, 1.9vw, 1.5rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
   }
   .linkedin {
     display: inline-block;
-    font-weight: 600;
-    font-size: var(--text-large);
-    padding-block: 0.6rem;
-    margin-top: 1rem;
+    padding-block: 0.35rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--color-ink-soft);
+  }
+  .linkedin:hover {
+    color: var(--color-ink);
   }
 </style>

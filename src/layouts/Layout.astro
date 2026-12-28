@@ -3,20 +3,20 @@ import "../styles/global.css";
 import { Font } from "astro:assets";
 import Contact from "../components/Contact.astro";
 import SiteHeader from "../components/SiteHeader.astro";
+import type { ProjectId } from "../data/projects";
 
 interface Props {
 	title: string;
 	description: string;
-	skipLink?: { href: string; label: string };
-	/** Gives the page the colours of this project from projects.css. */
-	projectId?: string;
+	projectId?: ProjectId;
+	ogImageAlt?: string;
 	noindex?: boolean;
 }
 const {
 	title,
 	description,
-	skipLink = { href: "#content", label: "Skip to content" },
 	projectId,
+	ogImageAlt = "Christian Vilen, full-stack developer at Reaktor",
 	noindex = false,
 } = Astro.props;
 const pageUrl = new URL(Astro.url.pathname, Astro.site);
@@ -27,26 +27,33 @@ const shareImageUrl = new URL("/share.png", Astro.site);
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0b0e" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={pageUrl} />}
+    {noindex ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <>
+        <link rel="canonical" href={pageUrl} />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Christian Vilen" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={pageUrl} />
+        <meta property="og:image" content={shareImageUrl} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={ogImageAlt} />
+        <meta name="twitter:card" content="summary_large_image" />
+      </>
+    )}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Christian Vilen" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={pageUrl} />
-    <meta property="og:image" content={shareImageUrl} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="I take products from idea to release. Christian Vilen, with the Swolemate app on a watch and an iPhone" />
-    <meta name="twitter:card" content="summary_large_image" />
     <Font cssVariable="--font-familjen" preload />
   </head>
   <body data-project={projectId}>
-    <a class="skip" href={skipLink.href}>{skipLink.label}</a>
-    <SiteHeader />
-    <main id="content">
+    <a class="skip" href="#content">Skip to content</a>
+    <SiteHeader activeProject={projectId} />
+    <main id="content" tabindex="-1">
       <slot />
     </main>
     <Contact />
@@ -55,15 +62,19 @@ const shareImageUrl = new URL("/share.png", Astro.site);
 
 <style>
   .skip {
-    position: absolute;
+    position: fixed;
     left: var(--gutter);
-    top: -80px;
-    z-index: 9;
+    top: 12px;
+    z-index: 50;
+    transform: translateY(-200%);
     background: var(--color-ink);
-    color: #fff;
-    padding: 12px 16px;
+    color: var(--color-ground);
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-weight: 600;
+    text-decoration: none;
   }
   .skip:focus {
-    top: 12px;
+    transform: translateY(0);
   }
 </style>

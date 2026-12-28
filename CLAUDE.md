@@ -15,22 +15,22 @@ Christian's portfolio site, at `christian.getmysli.app`. Astro and Tailwind, on 
 
 ## Layout
 
-- `src/content/projects/`: one Markdown file for each project. The schema is in `src/content.config.ts`. A new project also needs an entry in the map in `ProjectOpening.astro`, and the build fails without it. `titleLine` has the measured width of the title, so measure it again when the title changes.
-- `src/pages/`: the home page, the case page template (`projects/[slug].astro`) and the 404 page.
-- `src/components/`: one component for each section or drawn object. A sentence line (`NeedLine.astro`) fits its width through `em`, so measure `em` again when its words change.
-- `src/scripts/`: plain TypeScript for the demo devices and the aurora. All text and links must work without it.
-- `src/components/Devices.astro`: the watch and the iPhone of the first screen, and their opening move, which is CSS. `devices.ts` starts them with one `Workout` (`workout.ts`), which has the state and all the rules. `watch.ts` and `phone.ts` only draw it and send presses to it.
-- `src/scripts/workout-program.ts`: the data and text formats of the demo. The two components use it too, so that the first screens are complete in the HTML.
-- `src/components/Watch.astro` and `WorkoutPhone.astro`: follow the real screens of the Swolemate apps (`SwolemateWatch/Features/Workout/` and `Swolemate/Features/LiveWorkout/` in its repository). `stick-figure.ts` has a copy of the poses. Do not invent a layout or data.
-- `src/assets/`: the app screenshots are from the real apps with invented data. Never use real training data or real listings.
-  - Swolemate: the simulator, with the launch argument `-demo`. For the rest screen, add `-demo-live-workout rest`.
-  - Rekku: the simulator, with `-demo -demoOpen a-fix-login`.
-  - Motori: the local app in English at 402 px wide, with a separate database. Scroll past the number of listings, because the site must not claim one. The top 62 px are empty, for the status bar.
-- `src/components/AuroraToggle.astro`: the pause button of the aurora. Each page with an aurora needs it. On case pages, `hasAurora` in `ProjectOpening.astro` adds both.
+- `src/content/projects/`: one Markdown file for each project. The schema is in `src/content.config.ts`. A new project also needs a stage entry in `ProjectOpening.astro`, and the build fails without it.
+- `src/pages/`: the home page (`index.astro`), the case page template (`projects/[slug].astro`), and the 404 page.
+- `src/components/`: one component per section or device frame. All content and links work without JavaScript; `DeviceWatch.astro` uses a small progressive-enhancement script to load and play the silent Watch video only when reduced motion is off and autoplay succeeds.
+  - `DevicePhone.astro`, `DeviceWatch.astro`, and `MacWindow.astro`: machined dark hardware and macOS window frames around real app captures, with one-shot desktop hover glass sheen and View Transition names where geometry matches. `DeviceWatch.astro` supports a silent looping MP4 (`public/media/swolemate-watch.mp4`) over its static poster.
+  - `ProjectCard.astro`: shared card shell used by `Motori.astro` and `Rekku.astro`.
+  - `DictationPill.astro`: CSS representation of Mysli's dictation waveform pill with gentle breathing bars and rotating rim (paused under reduced motion), paired with the native Mysli macOS screenshot.
+  - `Swolemate.astro`: pure OLED black stage with a two-device rig structured so a real Apple Watch wrist photograph can drop into the watch slot later without changing the layout.
+- `src/assets/`: real app screenshots with invented sample data only. Never use real training data, client names, or real listings.
+  - Mysli: native macOS dark-mode captures from `scripts/snapshots.sh meeting-viewer` (`library-dark.png` -> `mysli-meetings.png`) and `scripts/snapshots.sh workspace` (`workspace-home-dark.png` -> `mysli-home.png`). Check captures for any private vault names before adding.
+  - Swolemate: watchOS simulator with `-demo -demoWorkout` (`swolemate-watch-set.png`), and iOS simulator with `-demo` and `-demo-live-workout rest` (`swolemate-phone-rest.png`, `swolemate-claude-update.png`).
+  - Rekku: simulator with `-demo -demoOpen a-fix-login` (`rekku-approval.png`).
+  - Motori: local app in English at 402 px wide with a separate database (`motori-listings.png`), scrolled past the listing count.
 - `public/share.png`: the link preview image. Its source is `docs/share-image/index.html`, with the render command. Render it again when the first screen changes.
-- `src/styles/projects.css`: the colours of each project. `src/styles/global.css`: shared colours, sizes and type.
-- `src/data/site.ts`: the contact addresses, and the measured width of the email address.
-- `prototypes/`: old HTML design prototypes. `d-mix` in its night version is the one the user chose. They are not part of the build.
+- `src/styles/global.css`: darkroom graphite ground, surface tokens, and shared utilities. `src/styles/projects.css`: subtle per-project accent colours.
+- `src/data/site.ts`: contact email and LinkedIn URL.
+- `prototypes/`: archived design prototypes. Not part of the build.
 - `.github/workflows/deploy.yml`: deploy to GitHub Pages, started by hand.
 
 ## Publishing

@@ -1,22 +1,92 @@
-/* The colours of each project.
-   --accent: buttons and underlines. --band and --band-ink: the coloured part of the case page. */
 [data-project="mysli"] {
-  --accent: var(--color-rose);
-  --band: var(--color-night);
-  --band-ink: #fff;
+	--accent: var(--color-teal);
+	--stage-rim: rgb(255 255 255 / 0.18);
 }
 [data-project="swolemate"] {
-  --accent: var(--color-lime);
-  --band: var(--color-lime);
-  --band-ink: var(--color-ink);
+	--accent: var(--color-lime);
+	--stage-rim: rgb(184 255 44 / 0.18);
 }
 [data-project="motori"] {
-  --accent: var(--color-sky);
-  --band: var(--color-sky);
-  --band-ink: var(--color-ink);
+	--accent: var(--color-sky);
+	--stage-rim: rgb(255 255 255 / 0.2);
 }
 [data-project="rekku"] {
-  --accent: var(--color-amber);
-  --band: var(--color-slate);
-  --band-ink: #fff;
+	--accent: var(--color-amber);
+	--stage-rim: rgb(240 197 102 / 0.22);
+}
+
+.surface-stage {
+	position: relative;
+	overflow: hidden;
+	border-radius: var(--radius-stage);
+	border: 1px solid var(--color-border);
+	transition: border-color 260ms ease;
+}
+.surface-stage::before {
+	content: "";
+	position: absolute;
+	z-index: 2;
+	inset: 0 8% auto;
+	height: 1px;
+	background: linear-gradient(90deg, transparent, var(--stage-rim, rgb(255 255 255 / 0.18)) 50%, transparent);
+	pointer-events: none;
+}
+
+.surface-mysli {
+	background:
+		radial-gradient(ellipse 68% 60% at 70% 16%, rgb(93 228 199 / 0.065), transparent 60%),
+		radial-gradient(ellipse 85% 65% at 60% 0%, #181e2c 0%, #0f1118 70%);
+}
+.surface-swolemate {
+	background:
+		radial-gradient(circle at 58% 58%, rgb(184 255 44 / 0.085), transparent 44%),
+		radial-gradient(circle at 78% 45%, rgb(184 255 44 / 0.055), transparent 52%),
+		var(--color-oled);
+	border-color: #1a1e28;
+}
+.surface-motori {
+	background: var(--color-surface);
+}
+.surface-rekku {
+	background:
+		radial-gradient(circle at 50% 10%, rgb(240 197 102 / 0.08), transparent 55%),
+		radial-gradient(circle at 50% 0%, #1d2136, var(--color-slate) 72%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.surface-stage[data-stage]:hover {
+		border-color: var(--color-border-strong);
+	}
+}
+
+.device-sheen {
+	position: absolute;
+	inset: -20% -60%;
+	pointer-events: none;
+	background: linear-gradient(114deg, transparent 42%, rgb(255 255 255 / var(--sheen-alpha, 0.13)) 50%, transparent 58%);
+	transform: translateX(-60%);
+	opacity: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	[data-stage]:hover .device-sheen {
+		animation: sheen-sweep 680ms var(--ease-snappy) forwards;
+	}
+}
+
+@keyframes sheen-sweep {
+	0% {
+		transform: translateX(-60%);
+		opacity: 0;
+	}
+	18% {
+		opacity: 1;
+	}
+	82% {
+		opacity: 1;
+	}
+	100% {
+		transform: translateX(60%);
+		opacity: 0;
+	}
 }

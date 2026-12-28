@@ -1,82 +1,116 @@
 ---
+import phoneRestScreen from "../assets/swolemate-phone-rest.png";
+import watchSetScreen from "../assets/swolemate-watch-set.png";
 import { getProject } from "../data/projects";
-import GymBag from "./GymBag.astro";
-import NeedLine from "./NeedLine.astro";
-import ProjectText from "./ProjectText.astro";
+import DevicePhone from "./DevicePhone.astro";
+import DeviceWatch from "./DeviceWatch.astro";
+import ProjectLinks from "./ProjectLinks.astro";
 
 const project = await getProject("swolemate");
-/* From the y of "My" to the stem of the p in "phone". */
-const tails = { start: 0.88, end: 1.69 };
 ---
-<section id="swolemate" data-project="swolemate" aria-labelledby="swolemate-need">
-  <div class="wrap">
-    <div class="@container">
-      <div class="gym">
-        <h2 id="swolemate-need">
-          <span class="night">
-            <NeedLine em={6.895} tails={tails} only="wide" standsOnEdge>My phone should</NeedLine>
-            <NeedLine em={4.015} tails={tails} only="narrow" standsOnEdge>My phone</NeedLine>
-          </span>
-          <NeedLine em={2.725} only="narrow">should</NeedLine>
-          <span class="column @container"><NeedLine em={4.038}>stay in the</NeedLine></span>
-          <NeedLine em={3.723} class="print">gym bag.</NeedLine>
-        </h2>
-        <GymBag />
-      </div>
+<section class="wrap" id="swolemate" data-project="swolemate" aria-labelledby="swolemate-title">
+  <div class="surface-stage surface-swolemate stage" data-stage>
+    <div class="copy">
+      <p class="kicker">02 · Apple Watch &amp; iPhone · Swift</p>
+      <h2 class="section-title" id="swolemate-title">{project.data.title}</h2>
+      <p class="summary">
+        A gym tracker built with Swift and HealthKit. You log each set on Apple Watch while a rest timer runs between sets. Workout data saves as plain files in your own iCloud Drive so Claude can suggest program changes, and nothing changes until you tap Apply.
+      </p>
+      <p class="proof">{project.data.status}. The code is not public yet.</p>
+      <ProjectLinks project={project} />
     </div>
-    <div class="text">
-      <ProjectText project={project}>
-        You log each set on Apple Watch, like the one at the top of this page, and a rest timer starts between sets. Claude can suggest changes to the program, and nothing changes until you tap Apply.
-        <Fragment slot="proof">
-          {project.data.status} for Apple Watch and iPhone, in Swift and HealthKit. The code is not public yet.
-        </Fragment>
-      </ProjectText>
+    <div class="rig">
+      <DeviceWatch
+        class="watch"
+        screen={watchSetScreen}
+        video="/media/swolemate-watch.mp4"
+        width={190}
+        transitionName="project-watch-swolemate"
+        alt="Swolemate on Apple Watch showing set 2 of 3 for dumbbell bench press, 12.5 kg per hand, 10 reps, and a Done button"
+      />
+      <DevicePhone
+        class="phone"
+        screen={phoneRestScreen}
+        width={260}
+        transitionName="project-phone-swolemate"
+        alt="Swolemate on iPhone during rest showing 1:07 left, heart rate 129, effort buttons, and trap bar deadlift set up next at 70 kg"
+      />
     </div>
   </div>
 </section>
 
 <style>
   section {
-    position: relative;
-    isolation: isolate;
-    overflow: clip;
-    padding-top: clamp(1rem, 3vw, 2.75rem);
+    margin-top: clamp(1.5rem, 2.8vw, 2.25rem);
   }
-  .night {
-    display: block;
-    --band: var(--color-night);
-    --band-ink: #fff;
+  .stage {
+    padding: clamp(1.5rem, 3.6vw, 3.25rem);
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(2rem, 4.5vw, 3.5rem);
+    align-items: center;
   }
-  /* These sizes put the words on the parts of the bag in GymBag.astro. Change them together. */
-  .gym {
-    position: relative;
-    padding-bottom: 6.75cqi;
+  .copy {
+    display: flex;
+    flex-direction: column;
   }
-  .column {
-    display: block;
-    width: 57%;
-    margin-top: 3.2cqi;
+  h2 {
+    margin-top: 0.65rem;
   }
-  .night + :global(.line) {
-    margin-top: 0.2em;
+  .summary {
+    margin-top: 1rem;
+    color: var(--color-ink-body);
+    font-size: 1.03125rem;
+    line-height: 1.58;
+    text-wrap: pretty;
   }
-  .gym :global(.print) {
-    margin: 9.9cqi 0 0 10cqi;
-    font-size: calc(66.6cqi / var(--em));
+  .proof {
+    margin-top: 0.9rem;
+    color: var(--color-ink-muted);
+    font-size: 0.9375rem;
   }
-  .text {
-    margin-top: clamp(2.5rem, 5vw, 5rem);
+  .rig {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+    padding-block: 0.5rem;
   }
-  @media (max-width: 760px) {
-    .gym {
-      padding-bottom: 15.3cqi;
+  .rig :global(.watch) {
+    width: clamp(128px, 16vw, 184px);
+    flex: none;
+    transition: transform 380ms var(--ease-snappy);
+  }
+  .rig :global(.phone) {
+    width: clamp(190px, 23vw, 256px);
+    flex: none;
+    transition: transform 420ms var(--ease-snappy);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .stage:hover .rig :global(.watch) {
+      transform: translate3d(-4px, -4px, 0);
     }
-    .column {
-      width: 100%;
+    .stage:hover .rig :global(.phone) {
+      transform: translate3d(4px, -6px, 0);
     }
-    .gym :global(.print) {
-      margin: 104.5cqi 0 0 14.9cqi;
-      font-size: calc(70.2cqi / var(--em));
+  }
+  @media (max-width: 960px) {
+    .stage {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .rig {
+      order: -1;
+    }
+  }
+  @media (max-width: 480px) {
+    .rig {
+      gap: 1rem;
+    }
+    .rig :global(.watch) {
+      width: 36%;
+    }
+    .rig :global(.phone) {
+      width: 56%;
     }
   }
 </style>

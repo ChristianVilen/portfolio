@@ -1,52 +1,55 @@
 ---
-import { lineStyle } from "../data/line-style";
 import type { Project } from "../data/projects";
 
 interface Props {
 	project: Project;
 }
 const { project } = Astro.props;
-const { title, titleLine } = project.data;
+const { title, platforms } = project.data;
 ---
-<nav data-project={project.id} aria-label="Next project">
+<nav class="wrap next" aria-label="Next project">
   <a href={`/projects/${project.id}/`}>
-    <span class="wrap">
-      <span class="label">Next project</span>
-      <span class="@container"><span class="display-line on-edge name" style={lineStyle(titleLine)}>{title}</span></span>
-    </span>
+    <div>
+      <span class="kicker">Next project</span>
+      <span class="name">{title}</span>
+    </div>
+    <span class="meta">{platforms.join(", ")}</span>
   </a>
 </nav>
 
 <style>
-  nav {
-    margin-top: var(--between);
-    background: var(--band);
-  }
-  a,
-  a > span,
-  a > span > span {
-    display: block;
+  .next {
+    padding-top: var(--section-gap);
   }
   a {
-    color: var(--band-ink);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    border-radius: var(--radius-stage);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
     text-decoration: none;
+    transition: border-color 150ms ease, background-color 150ms ease;
   }
-  a:focus-visible {
-    outline-offset: -8px;
-  }
-  .label {
-    padding-block: clamp(2rem, 4vw, 3.5rem) clamp(3rem, 6vw, 6rem);
-    font-size: var(--text-large);
-    font-weight: 600;
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-  }
-  a:hover .label {
-    text-decoration-thickness: 4px;
+  a:hover {
+    background: var(--color-surface-raised);
+    border-color: var(--color-border-strong);
   }
   .name {
-    position: relative;
-    top: var(--overlap);
-    --largest: 17rem;
+    display: block;
+    margin-top: 0.4rem;
+    font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    color: var(--color-ink);
+  }
+  .meta {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--color-ink-soft);
   }
 </style>

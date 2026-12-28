@@ -3,6 +3,7 @@ import { defineConfig, fontProviders } from "astro/config";
 
 export default defineConfig({
 	site: "https://christian.getmysli.app",
+	trailingSlash: "always",
 	fonts: [
 		{
 			provider: fontProviders.google(),

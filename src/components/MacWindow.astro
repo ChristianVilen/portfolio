@@ -1,0 +1,52 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+	screen: ImageMetadata;
+	alt: string;
+	/** The largest rendered width of the window, in px. */
+	width: number;
+	priority?: boolean;
+	class?: string;
+	transitionName?: string;
+}
+const { screen, alt, width, priority, class: className, transitionName } = Astro.props;
+---
+<div class:list={["mac-window", className]} style={transitionName ? `view-transition-name: ${transitionName}` : undefined}>
+  <Image
+    src={screen}
+    alt={alt}
+    width={width}
+    widths={[Math.round(width * 0.6), width, Math.min(width * 2, screen.width)]}
+    priority={priority}
+  />
+  <span class="device-sheen" style="--sheen-alpha: 0.08" aria-hidden="true"></span>
+</div>
+
+<style>
+  .mac-window {
+    position: relative;
+    min-width: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #14161c;
+    border: 1px solid rgb(255 255 255 / 0.14);
+    box-shadow:
+      0 28px 64px rgb(0 0 0 / 0.62),
+      0 6px 18px rgb(0 0 0 / 0.34),
+      inset 0 1px 0 rgb(255 255 255 / 0.16);
+    transition: transform 360ms var(--ease-snappy), border-color 260ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    :global([data-stage]:hover) .mac-window {
+      transform: translateY(-3px);
+      border-color: rgb(255 255 255 / 0.22);
+    }
+  }
+  .mac-window :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>
