@@ -31,11 +31,11 @@ Christian's portfolio site, at `christian.getmysli.app`. Astro and Tailwind, on 
 - `src/styles/global.css`: darkroom graphite ground, surface tokens, and shared utilities. `src/styles/projects.css`: subtle per-project accent colours.
 - `src/data/site.ts`: contact email and LinkedIn URL.
 - `prototypes/`: archived design prototypes. Not part of the build.
-- `.github/workflows/deploy.yml`: deploy to GitHub Pages, started by hand.
+- `.github/workflows/deploy.yml`: deploys to GitHub Pages on push to `main`, or manually via `workflow_dispatch`.
 
 ## Publishing
 
-A push does not publish the site. Run the workflow: `gh workflow run deploy.yml --repo ChristianVilen/portfolio`.
+Pushes and merges to `main` deploy automatically to GitHub Pages. To trigger a deploy manually, run `gh workflow run deploy.yml --repo ChristianVilen/portfolio`.
 
 The address is set in two places outside this repository. GitHub ignores a `CNAME` file when a workflow deploys the site.
 
