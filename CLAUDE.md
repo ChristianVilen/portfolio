@@ -30,7 +30,6 @@ Christian's portfolio site, at `christian.getmysli.app`. Astro and Tailwind, on 
 - `public/share.png`: the link preview image. Its source is `docs/share-image/index.html`, with the render command. Render it again when the first screen changes.
 - `src/styles/global.css`: darkroom graphite ground, surface tokens, and shared utilities. `src/styles/projects.css`: subtle per-project accent colours.
 - `src/data/site.ts`: contact email and LinkedIn URL.
-- `prototypes/`: archived design prototypes. Not part of the build.
 - `.github/workflows/deploy.yml`: deploys to GitHub Pages on push to `main`, or manually via `workflow_dispatch`.
 
 ## Publishing

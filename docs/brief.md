@@ -18,7 +18,7 @@ Show the real products Christian builds across macOS, iOS, watchOS, and the web,
 
 ## Design
 
-Christian chose a blend of ideas 3 and 7 from `prototypes/ideas/index.html` on 2026-12-28.
+Darkroom surface design chosen on 2026-12-28.
 
 - **Ground:** low-glare darkroom graphite (`#0a0b0e`) across the home page and all four case pages, so the dark native apps (Mysli, Swolemate, Rekku) sit naturally without looking like black boxes pasted on white.
 - **Opening:** plain role headline ("Full-stack developer at Reaktor.") and two short factual sentences, placing Mysli immediately visible in the first viewport.

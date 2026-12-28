@@ -1,4 +1,3 @@
-/* Without source(), Tailwind also reads class names from prototypes/ into the build. */
 @import "tailwindcss" source("../");
 @import "./projects.css";
 

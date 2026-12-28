@@ -6,7 +6,7 @@
 		"useIgnoreFile": false
 	},
 	"files": {
-		"includes": ["src/**/*.ts", "src/**/*.astro", "*.json", "!prototypes"]
+		"includes": ["src/**/*.ts", "src/**/*.astro", "*.json"]
 	},
 	"formatter": {
 		"enabled": true,
