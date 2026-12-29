@@ -9,7 +9,7 @@ Show the real products Christian builds across macOS, iOS, watchOS, and the web,
 - Language: English, first person, plain words, sentence case.
 - Address: `christian.getmysli.app`, on GitHub Pages.
 - The call to action is "Get in touch", and nothing more.
-- Name Reaktor. Describe client work without client names.
+- Name Reaktor and past employers (SOK, Siili, PHZ Full Stack). Describe airline and retail client work without client names. Public-sector projects (LUDOS for the Finnish National Agency for Education, Natural Resources Institute Finland, and Business Finland's Visit Finland DataHub) and satellite connectivity providers (Starlink, Viasat, SES) can be named.
 
 ## Pages
 
@@ -32,14 +32,38 @@ Darkroom surface design chosen on 2026-12-28.
 
 ## About text
 
-I'm a full-stack developer at Reaktor, where I work on in-flight connectivity for one of the world's leading airlines. I build new features from the ground up, improve old code along the way, and talk with teammates and stakeholders early.
+### Intro
 
-AI is a big part of how I work. I build agentic workflows, internal tools, and validation loops, and I help teams use them day to day.
+I'm a full-stack developer at Reaktor in Helsinki, with six years of consulting work across airlines, retail, and the Finnish public sector. I build new products from scratch, improve existing code in small steps, and talk plainly with teammates and stakeholders early.
+
+Outside client work, I design and ship my own software across macOS, iOS, watchOS, and the web.
+
+### What I do
+
+- **Full-stack web development:** I work across the frontend, backend, database, and cloud infrastructure, from early prototypes to production systems. I set up automated end-to-end tests and CI checks so teams catch problems before release. Keywords: TypeScript, React, Node.js, Postgres, AWS, Azure, Cloudflare, Playwright.
+- **In-flight connectivity:** I build passenger Wi-Fi portals and wireless in-flight entertainment for major airlines across Starlink, Viasat, and SES satellite networks. The work requires high-availability distributed systems and close coordination with designers, product owners, architects, and airline operations. Keywords: Wi-Fi portals, W-IFE, Starlink, Viasat, SES, Distributed systems.
+- **Consulting and ways of working:** I work directly inside client teams instead of behind a ticket queue. As a Certified Scrum Master who also uses Kanban, I help cross-functional teams improve how they plan, split work, and ship in steady steps. In a new domain I ask questions early, mentor teammates, and join workshops and user interviews. Keywords: Kanban, Scrum, Cross-functional teams, Mentoring, Workshops.
+- **AI workflows:** AI coding agents are part of my daily work, and I review their output as strictly as my own. I use spec-first planning, parallel agents in git worktrees, project rules and skills, and automated checks as the gate, and I help teams put these workflows into daily use. Keywords: Claude, Spec-first planning, Parallel worktrees, Automated gates.
+
+### Experience
+
+- **Reaktor, Full-stack software engineer (2026 to present):** In-flight Wi-Fi portal and wireless in-flight entertainment for a major airline.
+- **SOK (S-Group), Full-stack engineer (2025 to 2026):** Space Apps team, owning three web applications for store spaces, layouts, and logistics across Prisma, S-Market, and Sokos Hotels.
+- **Reaktor, Software developer (2023 to 2025):** In-flight Wi-Fi portals for major airlines, a Google Analytics 4 migration for a large European retailer, and [LUDOS](https://github.com/Opetushallitus/ludos), a content management system for the Finnish National Agency for Education built from scratch to pilot.
+- **Siili, Software consultant (2021 to 2023):** Full-stack web apps and Azure infrastructure for the Natural Resources Institute Finland, where I also mentored teammates and improved team processes, and admin, curation, and acceptance testing tools for Business Finland's Visit Finland DataHub.
+- **PHZ Full Stack, Software consultant (2020 to 2021):** Started as a three-month intern and continued full time on client consulting and internal web projects.
+
+### Certificates and education
+
+- Certified Scrum Master (2023)
+- AWS Certified Solutions Architect, Associate (2020)
+- Bachelor of Business Administration in Business Information Technology, Laurea University of Applied Sciences (2017 to 2020)
 
 ## Contact
 
 - Email: `christian@getmysli.app`
 - LinkedIn: <https://www.linkedin.com/in/christianvilen>
+- GitHub: <https://github.com/ChristianVilen>
 - Photo: `src/assets/christian-vilen.webp`, in the about section. Christian sent it on 2026-12-26.
 
 ## Projects
